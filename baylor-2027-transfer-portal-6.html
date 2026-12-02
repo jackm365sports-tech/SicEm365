@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Baylor Football Transfer Portal Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body style="margin:0">
+<div id="tp27"></div>
+<style>
+#tp27{box-sizing:border-box;font:14px 'Open Sans',Arial,Helvetica,sans-serif;color:#222;background:#fff;width:100%;container-type:inline-size;border:1px solid #ddd;border-radius:10px;overflow:hidden}
+#tp27 header{background:#154734;color:#fff;padding:14px 16px;border-bottom:5px solid #ffb81c}
+#tp27 .tp-hl{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#tp27 .tp-hc{flex:1;min-width:0;font-size:13px;color:#e8efe9}
+#tp27 header h2{margin:0 0 5px;color:#fff;font-size:clamp(17px,3cqw,24px);line-height:1.2}
+#tp27 .tp-hm{display:flex;flex-wrap:wrap;gap:6px 20px;color:#ffdf85;font-size:12px;margin-top:8px}
+#tp27 .tp-build{opacity:.75}
+#tp27 .tp-counters{display:flex;gap:8px;flex:none}
+#tp27 .tp-counter{display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #ffb81c;border-radius:8px;padding:7px 14px;background:rgba(255,255,255,.06);color:#ffdf85;line-height:1.2;text-align:center;min-width:84px}
+#tp27 .tp-counter span{font-size:11px;font-weight:600}
+#tp27 .tp-counter strong{font-size:clamp(24px,4cqw,36px);color:#ffb81c;line-height:1.15}
+#tp27 .tp-counter small{font-size:10px;color:#fff}
+#tp27 .tp-body{padding:4px 12px 12px}
+@container (max-width:520px){#tp27 header{padding:10px 12px}#tp27 .tp-counter{padding:5px 8px;min-width:64px}#tp27 .tp-counter span{font-size:10px}#tp27 .tp-body{padding:2px 8px 8px}}
+#tp27 *{box-sizing:border-box}
+#tp27 .tp-status{padding:24px;text-align:center;color:#536257}
+
+/* Toolbar */
+#tp27 .tp-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 0 12px}
+#tp27 .tp-seg{display:inline-flex;border:1px solid #154734;border-radius:7px;overflow:hidden}
+#tp27 .tp-seg button{border:0;background:#fff;color:#154734;padding:8px 14px;font:700 13px 'Open Sans',Arial,sans-serif;cursor:pointer}
+#tp27 .tp-seg button+button{border-left:1px solid #154734}
+#tp27 .tp-seg button.on{background:#154734;color:#fff}
+#tp27 select,#tp27 input[type=search],#tp27 .tp-reset{border:1px solid #ccd6cd;border-radius:7px;background:#fff;color:#1f3328;padding:8px 10px;font:13px 'Open Sans',Arial,sans-serif;height:36px}
+#tp27 input[type=search]{flex:1 1 180px;min-width:150px}
+#tp27 select:focus,#tp27 input:focus,#tp27 button:focus-visible{outline:2px solid #ffb81c;outline-offset:1px}
+#tp27 .tp-reset{cursor:pointer;color:#154734;font-weight:700}
+#tp27 .tp-count{width:100%;font-size:12px;color:#536257}
+#tp27 .tp-sort{display:none}
+
+/* Table (sizes scale with the width of the embed, like last year's images) */
+#tp27 .tp-table{width:100%;border-collapse:collapse;table-layout:fixed}
+#tp27 thead th{background:#0f5240;color:#fff;font:700 clamp(11px,1.6cqw,16px)/1.2 'Open Sans',Arial,sans-serif;text-transform:uppercase;letter-spacing:.01em;padding:0;vertical-align:middle}
+#tp27 thead th button{all:unset;display:flex;align-items:center;justify-content:center;gap:4px;width:100%;padding:clamp(10px,1.6cqw,16px) 6px;cursor:pointer;text-align:center;line-height:1.2;box-sizing:border-box}
+#tp27 thead th.tp-left button{justify-content:flex-start}
+#tp27 thead th button:focus-visible{outline:2px solid #ffb81c;outline-offset:-3px}
+#tp27 thead th:nth-child(2){width:12%}#tp27 thead th:nth-child(3){width:10%}#tp27 thead th:nth-child(4){width:14%}#tp27 thead th:nth-child(5){width:14%}#tp27 thead th:nth-child(6){width:16%}
+#tp27 .tp-arrow{color:#ffb81c;font-size:.7em;min-width:8px}
+#tp27 tbody td{padding:clamp(10px,1.5cqw,16px) 6px;border-bottom:2px solid #e4ebe7;text-align:center;vertical-align:middle;color:#7a7a7a;font-size:clamp(13px,1.75cqw,17px);font-weight:400}
+#tp27 tbody tr:hover{background:#f7f9f7}
+#tp27 .tp-player{display:flex;align-items:center;gap:clamp(8px,2cqw,20px);text-align:left;padding-left:clamp(4px,1.4cqw,14px)}
+#tp27 .tp-head{width:clamp(44px,6.6cqw,66px);height:clamp(44px,6.6cqw,66px);border-radius:50%;object-fit:cover;object-position:top;background:#ececec;flex:none;box-shadow:0 0 0 1px #dfe4e0}
+#tp27 .tp-name{font-size:clamp(14px,2.2cqw,22px);font-weight:700;color:#111;line-height:1.15}
+#tp27 .tp-home{font-size:clamp(11px,1.5cqw,15px);color:#7a7a7a;margin-top:2px}
+#tp27 .tp-school{display:flex;flex-direction:column;align-items:center}
+#tp27 .tp-school img{width:clamp(44px,7.4cqw,74px);height:clamp(34px,5.4cqw,54px);object-fit:contain}
+#tp27 .tp-school span{display:none}
+#tp27 .tp-school span.tp-noimg{display:block;font-size:12px;color:#555}
+#tp27 .tp-stars{position:relative;display:inline-block;font-size:clamp(16px,2.6cqw,26px);line-height:1;letter-spacing:1px;color:#d9d9d9;white-space:nowrap}
+#tp27 .tp-stars i{position:absolute;inset:0 auto 0 0;overflow:hidden;color:#ffc107;font-style:normal}
+#tp27 .tp-note{color:#7a7a7a}
+#tp27 .tp-arrows{--aw:clamp(84px,13.4cqw,134px);position:relative;display:inline-block;width:var(--aw);line-height:0;vertical-align:middle}
+#tp27 .tp-arrows svg{display:block;width:var(--aw);height:auto}
+#tp27 .tp-arrows i{position:absolute;inset:0 auto 0 0;overflow:hidden}
+#tp27 .tp-key .tp-arrows{--aw:88px}
+#tp27 .tp-arrows i{color:#c8102e}
+#tp27 .tp-out{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;color:#fff;background:#8a8f8b;border-radius:4px;padding:2px 6px;vertical-align:middle}
+#tp27 .tp-empty{padding:30px;text-align:center;color:#536257}
+
+/* Key */
+#tp27 .tp-key{margin:16px 0 4px;background:#f4f6f3;border:1px solid #d9dfda;border-radius:8px;overflow:hidden}
+#tp27 .tp-key h3{margin:0;padding:9px 12px;background:#154734;color:#fff;font-size:14px;border-bottom:3px solid #ffb81c}
+#tp27 .tp-key dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px 16px;margin:0;padding:12px}
+#tp27 .tp-key div{display:flex;gap:8px;align-items:center;font-size:13px}
+#tp27 .tp-key dt{flex:none}
+#tp27 .tp-key .tp-stars{font-size:16px;letter-spacing:1px}
+#tp27 .tp-key dd{margin:0;color:#333}
+
+/* Narrow screens: rows become cards */
+@container (max-width:560px){
+  #tp27 .tp-sort{display:block}
+  #tp27 .tp-table thead{display:none}
+  #tp27 .tp-table,#tp27 .tp-table tbody{display:block}
+  #tp27 .tp-table tr{display:grid;grid-template-columns:auto auto 1fr 64px;align-items:center;gap:6px 14px;padding:12px 4px;border-bottom:1px solid #e3e8e4}
+  #tp27 .tp-table td{display:block;border:0;padding:0;text-align:left;font-size:13px;white-space:nowrap}
+  #tp27 .tp-table td.c-player{grid-column:1/4;grid-row:1;min-width:0;white-space:normal}
+  #tp27 .tp-table td.c-school{grid-column:4;grid-row:1;justify-self:center}
+  #tp27 .tp-table td.tp-meta{grid-row:2}
+  #tp27 .tp-table td.tp-meta:nth-child(5){grid-column:3/5}
+  #tp27 .tp-table td.c-rating{grid-column:1/-1;grid-row:3}
+  #tp27 .tp-head{width:58px;height:58px}
+  #tp27 .tp-name{font-size:18px}
+  #tp27 .tp-player{gap:12px}
+  #tp27 .tp-school img{width:58px;height:40px}
+  #tp27 .tp-school span{display:none}
+  
+  #tp27 .tp-meta b{color:#154734}
+  
+  #tp27 .tp-stars{font-size:19px}
+}
+@container (min-width:561px){#tp27 .tp-meta b{display:none}}
+</style>
+<script>
+(() => {
+// ---- Settings ----------------------------------------------------------
+// Increase the build number every time this file changes.
+const APP_BUILD = '1.1.05';
+// The Google Sheet must be shared as "Anyone with the link: Viewer".
+const SHEET_ID = '179xNOFQ3mCaaZwfld6IanC7PR-IB1VVS8oWLGkSaiXk';
+const PLAYERS_GID = '0';      // "Players" tab
+const SCHOOLS_GID = '1';      // "Schools" tab
+const LOGO_BASE = 'logos/';   // folder in the GitHub repo that holds the school logos
+const HEADSHOT_BASE = 'headshots/'; // folder in the GitHub repo that holds player headshots
+// With the Headshot cell blank, the page looks for headshots/firstname-lastname.jpg (e.g. dj-lagway.jpg, drelon-miller.jpg).
+const DEFAULT_DIRECTION = 'Incoming';
+// Depth chart Google Sheet (same one the depth chart tracker reads). Used for "Remaining at Pos." on the Outgoing tab.
+const ROSTER_SHEET_ID = '1Xv6yp9b48O1bQMma5WVEcnYWsOTtZ07Qy0JuJiVHDH4';
+const ROSTER_GID = '1555465011';
+// Same statuses the depth chart counts as on the roster.
+const ROSTER_ACTIVE = ['Returning','Potential exit','Portal addition','Incoming HS','Incoming JUCO'];
+// Tracker position -> depth chart positions it covers.
+const POS_MAP = {QB:['QB'],RB:['RB'],WR:['WR'],TE:['TE'],OL:['LT','LG','C','RG','RT','OL','OT','OG'],DL:['DT','NT','DE','DL'],EDGE:['EDGE'],LB:['MLB','WLB','SLB','LB','ILB','OLB'],CB:['CB','NB'],S:['SS','FS','S'],K:['K','PK'],P:['P'],LS:['LS']};
+const TITLE = '2027 Baylor Football Transfer Portal Tracker';
+const SUBTITLE = 'Transfer portal commitments · Impact ratings · Updated live';
+const IMPACT_KEY = [
+  [5, 'Best player at his position for Baylor next season'],
+  [4, 'Projected starter'],
+  [3, 'Depth piece'],
+  [2, 'Developmental or special teams depth piece']
+];
+const OUT_KEY = [
+  [5, 'Lost the best player at his position'],
+  [4, 'Lost a projected starter'],
+  [3, 'Lost a depth piece'],
+  [2, 'Lost a developmental or special teams depth piece']
+];
+const GROUPS = {
+  Offense: ['QB','RB','WR','TE','OL'],
+  Defense: ['DL','EDGE','LB','CB','S'],
+  'Special Teams': ['K','P','LS']
+};
+const POS_ORDER = [].concat(GROUPS.Offense, GROUPS.Defense, GROUPS['Special Teams']);
+
+// ---- State -------------------------------------------------------------
+const root = document.getElementById('tp27');
+let players = null, logos = {}, loadError = '', syncedAt = null, rosterCounts = null;
+const state = { dir: DEFAULT_DIRECTION, pos: '', elig: '', rating: '', q: '', sort: 'rating', asc: false };
+
+// ---- Helpers -----------------------------------------------------------
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = v => { const n = parseFloat(v); return isNaN(n) ? null : n; };
+function parseDate(cell) {
+  if (!cell) return null;
+  const v = cell.v;
+  if (typeof v === 'string') {
+    const m = v.match(/^Date\((\d+),(\d+),(\d+)/);
+    if (m) return new Date(+m[1], +m[2], +m[3]);
+    const d = new Date(v); return isNaN(d) ? null : d;
+  }
+  return null;
+}
+const fmtDate = d => d ? String(d.getMonth()+1).padStart(2,'0') + '/' + String(d.getDate()).padStart(2,'0') + '/' + d.getFullYear() : '—';
+function stars(r, cls) {
+  const pct = Math.max(0, Math.min(5, r || 0)) / 5 * 100;
+  return `<span class="tp-stars ${cls||''}" role="img" aria-label="${r || 0} out of 5 stars">★★★★★<i style="width:${pct}%">★★★★★</i></span>`;
+}
+const SILHOUETTE = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><rect width="80" height="80" fill="#e4e8e5"/><circle cx="40" cy="31" r="15" fill="#b9c2bc"/><path d="M12 80c2-18 14-28 28-28s26 10 28 28z" fill="#b9c2bc"/></svg>');
+// Down arrow with a stem, five in a row
+const ARROW_SVG = color => `<svg viewBox="0 0 120 26" aria-hidden="true">${[0,1,2,3,4].map(i => { const x = i * 24 + 2; return `<polygon points="${x+6},1.5 ${x+14},1.5 ${x+14},11 ${x+20},11 ${x+10},24.5 ${x},11 ${x+6},11" fill="${color}" stroke="${color}" stroke-width="1.5" stroke-linejoin="round"/>`; }).join('')}</svg>`;
+function arrows(r) {
+  const pct = Math.max(0, Math.min(5, r || 0)) / 5 * 100;
+  return `<span class="tp-arrows" role="img" aria-label="Impact ${r || 0} out of 5">${ARROW_SVG('#d9d9d9')}<i style="width:${pct}%">${ARROW_SVG('#c8102e')}</i></span>`;
+}
+const slug = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/['’.]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+function headshotSrc(p) {
+  const v = p.headshot;
+  if (!v) return HEADSHOT_BASE + slug(p.first + ' ' + p.last) + '.jpg';
+  return /^https?:\/\//i.test(v) ? v : HEADSHOT_BASE + v;
+}
+
+// Turns a Google Visualization response into an array of objects keyed by header text.
+function tableRows(resp) {
+  const t = resp && resp.table;
+  if (!t) return [];
+  const labels = t.cols.map(c => (c.label || '').trim());
+  return t.rows.map(r => {
+    const o = {};
+    labels.forEach((l, i) => { o[l] = r.c[i]; });
+    return o;
+  });
+}
+const val = c => c == null ? '' : (c.v == null ? '' : c.v);
+const txt = c => c == null ? '' : String(c.f != null ? c.f : (c.v == null ? '' : c.v)).trim();
+
+function buildPlayers(resp) {
+  return tableRows(resp).map(r => ({
+    first: txt(r['First Name']),
+    last: txt(r['Last Name']),
+    home: txt(r['Hometown']),
+    school: txt(r['Previous School']),
+    pos: txt(r['Position']).toUpperCase(),
+    date: parseDate(r['Commit Date']),
+    elig: num(val(r['Eligibility'])),
+    note: txt(r['Eligibility Note']),
+    rating: num(val(r['Impact Rating'])),
+    dir: txt(r['Direction']) || 'Incoming',
+    headshot: txt(r['Headshot']),
+    newSchool: txt(r['New School']),
+    depart: parseDate(r['Departure Date'])
+  })).filter(p => p.first || p.last);
+}
+function buildRosterCounts(resp) {
+  const m = {};
+  tableRows(resp).forEach(r => {
+    const pos = txt(r['Position']).toUpperCase();
+    if (pos && ROSTER_ACTIVE.includes(txt(r['Status']))) m[pos] = (m[pos] || 0) + 1;
+  });
+  return m;
+}
+function remainingAt(pos) {
+  if (!rosterCounts) return null;
+  return (POS_MAP[pos] || [pos]).reduce((n, code) => n + (rosterCounts[code] || 0), 0);
+}
+// What each column shows depends on the tab: incoming players come FROM a school, outgoing players go TO one.
+const isOut = () => state.dir === 'Outgoing';
+const schoolOf = p => isOut() ? p.newSchool : p.school;
+const dateOf = p => isOut() ? (p.depart || p.date) : p.date;
+function buildLogos(resp) {
+  const m = {};
+  tableRows(resp).forEach(r => { const s = txt(r['School']); if (s) m[s.toLowerCase()] = txt(r['Logo']); });
+  return m;
+}
+
+// ---- Filtering and sorting ----------------------------------------------
+function visible() {
+  const q = state.q.trim().toLowerCase();
+  let list = players.filter(p => {
+    if (p.dir !== state.dir) return false;
+    if (state.pos) {
+      if (GROUPS[state.pos]) { if (!GROUPS[state.pos].includes(p.pos)) return false; }
+      else if (p.pos !== state.pos) return false;
+    }
+    if (state.elig && !isOut()) {
+      if (state.elig === '4') { if (!(p.elig >= 4)) return false; }
+      else if (p.elig !== +state.elig) return false;
+    }
+    if (state.rating && !((p.rating || 0) >= +state.rating)) return false;
+    if (q && !`${p.first} ${p.last} ${p.school} ${p.newSchool} ${p.home} ${p.pos}`.toLowerCase().includes(q)) return false;
+    return true;
+  });
+  const key = {
+    name: p => (p.last + ' ' + p.first).toLowerCase(),
+    school: p => schoolOf(p) ? schoolOf(p).toLowerCase() : null,
+    pos: p => { const i = POS_ORDER.indexOf(p.pos); return i < 0 ? 99 : i; },
+    date: p => dateOf(p) ? dateOf(p).getTime() : null,
+    elig: p => isOut() ? remainingAt(p.pos) : p.elig,
+    rating: p => p.rating
+  }[state.sort];
+  const dir = state.asc ? 1 : -1;
+  list.sort((a, b) => {
+    const x = key(a), y = key(b);
+    if (x == null && y != null) return 1;
+    if (y == null && x != null) return -1;
+    if (x < y) return -1 * dir;
+    if (x > y) return 1 * dir;
+    // Ties: highest rating first, then last name
+    if ((b.rating||0) !== (a.rating||0)) return (b.rating||0) - (a.rating||0);
+    return (a.last + a.first).localeCompare(b.last + b.first);
+  });
+  return list;
+}
+
+// ---- Rendering ----------------------------------------------------------
+const cols = () => [
+  ['name', 'Name &amp; Location', 'tp-left'],
+  ['school', isOut() ? 'New School' : 'Previous School'],
+  ['pos', 'Position'],
+  ['date', isOut() ? 'Departure Date' : 'Commit Date'],
+  ['elig', isOut() ? 'Remaining at Pos.' : 'Eligibility Remaining'],
+  ['rating', 'Impact Rating']
+];
+const sortLabels = () => ({ rating: 'Impact rating', date: isOut() ? 'Departure date' : 'Commit date', name: 'Last name', school: isOut() ? 'New school' : 'Previous school', pos: 'Position', elig: isOut() ? 'Remaining at position' : 'Eligibility' });
+const DEFAULT_ASC = { name: true, school: true, pos: true, date: false, elig: false, rating: false };
+
+function header() {
+  const inc = players ? players.filter(p => p.dir !== 'Outgoing').length : null;
+  const out = players ? players.filter(p => p.dir === 'Outgoing').length : 0;
+  const latest = players ? players.reduce((m, p) => p.date && (!m || p.date > m) ? p.date : m, null) : null;
+  const time = syncedAt ? new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', hour: 'numeric', minute: '2-digit', hour12: true }).format(syncedAt) + ' CT' : '';
+  const counter = (label, n, small) => `<div class="tp-counter"><span>${label}</span><strong>${n == null ? '–' : n}</strong><small>${small}</small></div>`;
+  return `<header><div class="tp-hl"><div class="tp-hc"><h2>${esc(TITLE)}</h2>${esc(SUBTITLE)}<div class="tp-hm">${
+    loadError ? '<span>Live sync unavailable</span>' : !players ? '<span>Loading…</span>' :
+    `${latest ? `<span>Latest commitment: ${fmtDate(latest)}</span>` : ''}<span>Synced: ${time}</span>`
+  }<span class="tp-build">Build ${APP_BUILD}</span></div></div><div class="tp-counters">${counter('Incoming', inc, 'Transfers')}${counter('Outgoing', out, 'Transfers')}</div></div></header>`;
+}
+
+function render() {
+  if (loadError || !players) {
+    root.innerHTML = header() + `<p class="tp-status">${esc(loadError || 'Loading transfer portal tracker…')}</p>`;
+    reportHeight(); return;
+  }
+  const list = visible();
+  const posPresent = POS_ORDER.filter(p => players.some(x => x.pos === p));
+  const extraPos = [...new Set(players.map(p => p.pos).filter(p => p && !POS_ORDER.includes(p)))];
+  const dirCounts = { Incoming: players.filter(p => p.dir !== 'Outgoing').length, Outgoing: players.filter(p => p.dir === 'Outgoing').length };
+  const opt = (v, l, cur) => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(l)}</option>`;
+  const focused = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.ctl : null;
+  const caret = root.querySelector('input[type=search]') ? root.querySelector('input[type=search]').selectionStart : null;
+
+  const bar = `
+  <div class="tp-bar">
+    <div class="tp-seg" role="group" aria-label="Incoming or outgoing">
+      ${['Incoming','Outgoing'].map(d => `<button type="button" data-dir="${d}" class="${state.dir===d?'on':''}" aria-pressed="${state.dir===d}">${d} (${dirCounts[d]})</button>`).join('')}
+    </div>
+    <select data-ctl="pos" aria-label="Filter by position">
+      ${opt('', 'All positions', state.pos)}
+      ${Object.keys(GROUPS).filter(g => GROUPS[g].some(p => posPresent.includes(p))).map(g => opt(g, g, state.pos)).join('')}
+      ${posPresent.concat(extraPos).map(p => opt(p, p, state.pos)).join('')}
+    </select>
+    ${isOut() ? '' : `<select data-ctl="elig" aria-label="Filter by eligibility remaining">
+      ${opt('', 'Any eligibility', state.elig)}${opt('1','1 year left',state.elig)}${opt('2','2 years left',state.elig)}${opt('3','3 years left',state.elig)}${opt('4','4+ years left',state.elig)}
+    </select>`}
+    <select data-ctl="rating" aria-label="Filter by impact rating">
+      ${opt('', 'Any impact rating', state.rating)}${opt('5','Impact: 5',state.rating)}${opt('4','Impact: 4+',state.rating)}${opt('3','Impact: 3+',state.rating)}${opt('2','Impact: 2+',state.rating)}
+    </select>
+    <select data-ctl="sort" class="tp-sort" aria-label="Sort by">
+      ${Object.entries(sortLabels()).map(([k, l]) => opt(k, 'Sort: ' + l, state.sort)).join('')}
+    </select>
+    <input type="search" data-ctl="q" placeholder="Search player, school or hometown" aria-label="Search" value="${esc(state.q)}">
+    <button type="button" class="tp-reset" data-reset>Reset</button>
+    <div class="tp-count" aria-live="polite">Showing ${list.length} of ${dirCounts[state.dir]} players</div>
+  </div>`;
+
+  const head = `<thead><tr><th style="width:34%" class="tp-left" aria-sort="${state.sort==='name'?(state.asc?'ascending':'descending'):'none'}"><button type="button" data-sort="name" style="padding-left:calc(clamp(4px,1.4cqw,14px) + clamp(44px,6.6cqw,66px) + clamp(8px,2cqw,20px) + 6px)">Name &amp; Location <span class="tp-arrow">${state.sort==='name'?(state.asc?'▲':'▼'):''}</span></button></th>${
+    cols().slice(1).map(([k, l]) => `<th aria-sort="${state.sort===k?(state.asc?'ascending':'descending'):'none'}"><button type="button" data-sort="${k}">${l} <span class="tp-arrow">${state.sort===k?(state.asc?'▲':'▼'):''}</span></button></th>`).join('')
+  }</tr></thead>`;
+
+  const rows = list.map(p => {
+    const out = isOut();
+    const school = schoolOf(p) || (out ? 'Undecided' : '');
+    const logoFile = schoolOf(p) ? logos[schoolOf(p).toLowerCase()] : null;
+    const logo = logoFile ? `<img src="${esc(LOGO_BASE + logoFile)}" alt="${esc(school)}" title="${esc(school)}" loading="lazy" onerror="this.nextElementSibling.className='tp-noimg';this.remove()">` : '';
+    const rem = remainingAt(p.pos);
+    const elig = out ? (rem == null ? '—' : rem)
+      : p.elig == null ? '—' : `${p.elig}${p.note ? `<span class="tp-note">${esc(p.note)}</span>` : ''} Year${p.elig === 1 ? '' : 's'}`;
+    return `<tr>
+      <td class="c-player"><div class="tp-player"><img class="tp-head" src="${esc(headshotSrc(p))}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${SILHOUETTE}'"><div><div class="tp-name">${esc(p.first)} ${esc(p.last)}</div><div class="tp-home">${esc(p.home)}</div></div></div></td>
+      <td class="c-school"><div class="tp-school">${logo}<span${logoFile ? '' : ' class="tp-noimg"'}>${esc(school)}</span></div></td>
+      <td class="tp-meta tp-m1"><span class="c-pos"><b>Pos:</b> ${esc(p.pos) || '—'}</span></td>
+      <td class="tp-meta"><span class="c-date"><b>${out ? 'Left' : 'Commit'}:</b> ${fmtDate(dateOf(p))}</span></td>
+      <td class="tp-meta"><span class="c-elig"><b>${out ? 'Left at pos:' : 'Elig:'}</b> ${elig}</span></td>
+      <td class="c-rating">${p.rating == null ? '—' : out ? arrows(p.rating) : stars(p.rating)}</td>
+    </tr>`;
+  }).join('');
+
+  const key = `<div class="tp-key"><h3>Impact Rating key</h3><dl>${(isOut() ? OUT_KEY : IMPACT_KEY).map(([n, d]) => `<div><dt>${isOut() ? arrows(n) : stars(n)}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl></div>`;
+
+  root.innerHTML = header() + '<div class="tp-body">' + bar + (list.length
+    ? `<table class="tp-table">${head}<tbody>${rows}</tbody></table>`
+    : `<p class="tp-empty">${dirCounts[state.dir] ? 'No players match these filters.' : isOut() ? 'No outgoing transfers yet.' : 'No incoming transfers yet.'}</p>`) + key + '</div>';
+
+  if (focused) {
+    const el = root.querySelector(`[data-ctl="${focused}"]`);
+    if (el) { el.focus(); if (focused === 'q' && caret != null) el.setSelectionRange(caret, caret); }
+  }
+  reportHeight();
+}
+
+// ---- Events --------------------------------------------------------------
+root.addEventListener('click', e => {
+  const s = e.target.closest('[data-sort]');
+  if (s) {
+    const k = s.dataset.sort;
+    if (state.sort === k) state.asc = !state.asc; else { state.sort = k; state.asc = DEFAULT_ASC[k]; }
+    return render();
+  }
+  const d = e.target.closest('[data-dir]');
+  if (d) { state.dir = d.dataset.dir; return render(); }
+  if (e.target.closest('[data-reset]')) {
+    Object.assign(state, { pos: '', elig: '', rating: '', q: '', sort: 'rating', asc: false });
+    return render();
+  }
+});
+root.addEventListener('change', e => {
+  const c = e.target.dataset.ctl;
+  if (!c || c === 'q') return;
+  if (c === 'sort') { state.sort = e.target.value; state.asc = DEFAULT_ASC[state.sort]; }
+  else state[c] = e.target.value;
+  render();
+});
+root.addEventListener('input', e => {
+  if (e.target.dataset.ctl === 'q') { state.q = e.target.value; render(); }
+});
+
+// ---- Embed support: tells the SicEm365 page how tall the iframe should be ----
+const EMBED = window.parent !== window;
+let lastHeight = 0;
+function reportHeight() {
+  if (!EMBED) return;
+  const h = Math.ceil(root.getBoundingClientRect().bottom + window.scrollY);
+  if (Math.abs(h - lastHeight) > 1) { lastHeight = h; try { window.parent.postMessage({ type: 'tp27:height', height: h }, '*'); } catch (e) {} }
+}
+if (EMBED) {
+  if (window.ResizeObserver) new ResizeObserver(reportHeight).observe(root);
+  window.addEventListener('load', reportHeight);
+  window.addEventListener('message', e => { if (e.source === window.parent && e.data && e.data.type === 'tp27:hello') { lastHeight = 0; reportHeight(); } });
+}
+
+// ---- Data: read-only feeds from the Google Sheet (JSONP, same as the depth chart) ----
+function requestSheet(gid, kind, sheetId) {
+  return new Promise((resolve, reject) => {
+    const cb = 'tp27Feed_' + kind + '_' + Math.random().toString(36).slice(2);
+    const script = document.createElement('script');
+    let done = false;
+    const finish = () => { if (done) return false; done = true; clearTimeout(timer); delete window[cb]; script.remove(); return true; };
+    window[cb] = resp => { if (finish()) resp && resp.status === 'error' ? reject(new Error(kind)) : resolve(resp); };
+    script.onerror = () => { if (finish()) reject(new Error(kind)); };
+    const timer = setTimeout(() => { if (finish()) reject(new Error(kind)); }, 15000);
+    script.src = 'https://docs.google.com/spreadsheets/d/' + (sheetId || SHEET_ID) + '/gviz/tq?gid=' + gid + '&headers=1&tqx=' + encodeURIComponent('out:json;responseHandler:' + cb) + '&_=' + Date.now();
+    document.head.appendChild(script);
+  });
+}
+function loadRoster(resp) { rosterCounts = buildRosterCounts(resp); if (players) render(); }
+function load(playersResp, schoolsResp) {
+  players = buildPlayers(playersResp);
+  logos = buildLogos(schoolsResp);
+  syncedAt = new Date();
+  if (!players.some(p => p.dir === state.dir) && players.length) state.dir = players[0].dir;
+  render();
+}
+render();
+if (window.TP27_TEST) { if (window.TP27_TEST.roster) rosterCounts = buildRosterCounts(window.TP27_TEST.roster); load(window.TP27_TEST.players, window.TP27_TEST.schools); }
+else {
+  Promise.all([requestSheet(PLAYERS_GID, 'Players'), requestSheet(SCHOOLS_GID, 'Schools')])
+    .then(([p, s]) => load(p, s))
+    .catch(() => { loadError = 'The transfer portal tracker could not load right now. Please refresh the page.'; render(); });
+  // The depth chart count is optional: if it can't load, that column shows a dash.
+  requestSheet(ROSTER_GID, 'Roster', ROSTER_SHEET_ID).then(loadRoster).catch(() => {});
+}
+})();
+</script>
+</body>
+</html>
