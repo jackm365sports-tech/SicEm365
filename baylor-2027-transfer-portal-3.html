@@ -4,11 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Baylor Football Transfer Portal Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body style="margin:0">
 <div id="tp27"></div>
 <style>
-#tp27{font:14px Arial,Helvetica,sans-serif;color:#222;background:#fff;width:100%;container-type:inline-size;border:1px solid #ddd;border-radius:10px;overflow:hidden}
+#tp27{box-sizing:border-box;font:14px 'Open Sans',Arial,Helvetica,sans-serif;color:#222;background:#fff;width:100%;container-type:inline-size;border:1px solid #ddd;border-radius:10px;overflow:hidden}
 #tp27 header{background:#154734;color:#fff;padding:14px 16px;border-bottom:5px solid #ffb81c}
 #tp27 .tp-hl{display:flex;align-items:center;justify-content:space-between;gap:12px}
 #tp27 .tp-hc{flex:1;min-width:0;font-size:13px;color:#e8efe9}
@@ -28,35 +30,37 @@
 /* Toolbar */
 #tp27 .tp-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 0 12px}
 #tp27 .tp-seg{display:inline-flex;border:1px solid #154734;border-radius:7px;overflow:hidden}
-#tp27 .tp-seg button{border:0;background:#fff;color:#154734;padding:8px 14px;font:700 13px Arial,sans-serif;cursor:pointer}
+#tp27 .tp-seg button{border:0;background:#fff;color:#154734;padding:8px 14px;font:700 13px 'Open Sans',Arial,sans-serif;cursor:pointer}
 #tp27 .tp-seg button+button{border-left:1px solid #154734}
 #tp27 .tp-seg button.on{background:#154734;color:#fff}
-#tp27 select,#tp27 input[type=search],#tp27 .tp-reset{border:1px solid #ccd6cd;border-radius:7px;background:#fff;color:#1f3328;padding:8px 10px;font:13px Arial,sans-serif;height:36px}
+#tp27 select,#tp27 input[type=search],#tp27 .tp-reset{border:1px solid #ccd6cd;border-radius:7px;background:#fff;color:#1f3328;padding:8px 10px;font:13px 'Open Sans',Arial,sans-serif;height:36px}
 #tp27 input[type=search]{flex:1 1 180px;min-width:150px}
 #tp27 select:focus,#tp27 input:focus,#tp27 button:focus-visible{outline:2px solid #ffb81c;outline-offset:1px}
 #tp27 .tp-reset{cursor:pointer;color:#154734;font-weight:700}
 #tp27 .tp-count{width:100%;font-size:12px;color:#536257}
 #tp27 .tp-sort{display:none}
 
-/* Table */
-#tp27 .tp-table{width:100%;border-collapse:collapse}
-#tp27 thead th{background:#154734;color:#fff;font:700 13px Arial,sans-serif;text-transform:uppercase;letter-spacing:.02em;padding:0;border-bottom:4px solid #ffb81c;vertical-align:middle}
-#tp27 thead th button{all:unset;display:flex;align-items:center;justify-content:center;gap:5px;width:100%;padding:14px 8px;cursor:pointer;text-align:center;line-height:1.2}
+/* Table (sizes scale with the width of the embed, like last year's images) */
+#tp27 .tp-table{width:100%;border-collapse:collapse;table-layout:fixed}
+#tp27 thead th{background:#0f5240;color:#fff;font:700 clamp(11px,1.6cqw,16px)/1.2 'Open Sans',Arial,sans-serif;text-transform:uppercase;letter-spacing:.01em;padding:0;vertical-align:middle}
+#tp27 thead th button{all:unset;display:flex;align-items:center;justify-content:center;gap:4px;width:100%;padding:clamp(10px,1.6cqw,16px) 6px;cursor:pointer;text-align:center;line-height:1.2;box-sizing:border-box}
 #tp27 thead th.tp-left button{justify-content:flex-start}
 #tp27 thead th button:focus-visible{outline:2px solid #ffb81c;outline-offset:-3px}
-#tp27 .tp-arrow{color:#ffb81c;font-size:11px;min-width:9px}
-#tp27 tbody td{padding:12px 8px;border-bottom:1px solid #e3e8e4;text-align:center;vertical-align:middle;color:#555;font-size:17px}
-#tp27 tbody tr:hover{background:#f6f8f5}
-#tp27 .tp-player{display:flex;align-items:center;gap:16px;text-align:left}
-#tp27 .tp-head{width:72px;height:72px;border-radius:50%;object-fit:cover;object-position:top;background:#e9ece9;flex:none}
-#tp27 .tp-name{font-size:21px;font-weight:700;color:#111;line-height:1.15}
-#tp27 .tp-home{font-size:14px;color:#666;margin-top:3px}
-#tp27 .tp-school{display:flex;flex-direction:column;align-items:center;gap:4px}
-#tp27 .tp-school img{width:84px;height:56px;object-fit:contain}
-#tp27 .tp-school span{font-size:11px;color:#777}
-#tp27 .tp-stars{position:relative;display:inline-block;font-size:24px;line-height:1;letter-spacing:2px;color:#d6d6d6;white-space:nowrap}
-#tp27 .tp-stars i{position:absolute;inset:0 auto 0 0;overflow:hidden;color:#ffb81c;font-style:normal}
-#tp27 .tp-note{color:#154734;font-weight:700}
+#tp27 thead th:nth-child(2){width:12%}#tp27 thead th:nth-child(3){width:10%}#tp27 thead th:nth-child(4){width:14%}#tp27 thead th:nth-child(5){width:14%}#tp27 thead th:nth-child(6){width:16%}
+#tp27 .tp-arrow{color:#ffb81c;font-size:.7em;min-width:8px}
+#tp27 tbody td{padding:clamp(10px,1.5cqw,16px) 6px;border-bottom:2px solid #e4ebe7;text-align:center;vertical-align:middle;color:#7a7a7a;font-size:clamp(13px,1.75cqw,17px);font-weight:400}
+#tp27 tbody tr:hover{background:#f7f9f7}
+#tp27 .tp-player{display:flex;align-items:center;gap:clamp(8px,2cqw,20px);text-align:left;padding-left:clamp(4px,1.4cqw,14px)}
+#tp27 .tp-head{width:clamp(44px,6.6cqw,66px);height:clamp(44px,6.6cqw,66px);border-radius:50%;object-fit:cover;object-position:top;background:#ececec;flex:none}
+#tp27 .tp-name{font-size:clamp(14px,2.2cqw,22px);font-weight:700;color:#111;line-height:1.15}
+#tp27 .tp-home{font-size:clamp(11px,1.5cqw,15px);color:#7a7a7a;margin-top:2px}
+#tp27 .tp-school{display:flex;flex-direction:column;align-items:center}
+#tp27 .tp-school img{width:clamp(44px,7.4cqw,74px);height:clamp(34px,5.4cqw,54px);object-fit:contain}
+#tp27 .tp-school span{display:none}
+#tp27 .tp-school span.tp-noimg{display:block;font-size:12px;color:#555}
+#tp27 .tp-stars{position:relative;display:inline-block;font-size:clamp(16px,2.6cqw,26px);line-height:1;letter-spacing:1px;color:#d9d9d9;white-space:nowrap}
+#tp27 .tp-stars i{position:absolute;inset:0 auto 0 0;overflow:hidden;color:#ffc107;font-style:normal}
+#tp27 .tp-note{color:#7a7a7a}
 #tp27 .tp-out{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;color:#fff;background:#8a8f8b;border-radius:4px;padding:2px 6px;vertical-align:middle}
 #tp27 .tp-empty{padding:30px;text-align:center;color:#536257}
 
@@ -70,7 +74,7 @@
 #tp27 .tp-key dd{margin:0;color:#333}
 
 /* Narrow screens: rows become cards */
-@container (max-width:720px){
+@container (max-width:560px){
   #tp27 .tp-sort{display:block}
   #tp27 .tp-table thead{display:none}
   #tp27 .tp-table,#tp27 .tp-table tbody{display:block}
@@ -91,13 +95,13 @@
   
   #tp27 .tp-stars{font-size:19px}
 }
-@container (min-width:721px){#tp27 .tp-meta b{display:none}}
+@container (min-width:561px){#tp27 .tp-meta b{display:none}}
 </style>
 <script>
 (() => {
 // ---- Settings ----------------------------------------------------------
 // Increase the build number every time this file changes.
-const APP_BUILD = '1.1.01';
+const APP_BUILD = '1.1.02';
 // The Google Sheet must be shared as "Anyone with the link: Viewer".
 const SHEET_ID = '179xNOFQ3mCaaZwfld6IanC7PR-IB1VVS8oWLGkSaiXk';
 const PLAYERS_GID = '0';      // "Players" tab
@@ -285,17 +289,17 @@ function render() {
     <div class="tp-count" aria-live="polite">Showing ${list.length} of ${hasDirections() ? dirCounts[state.dir] : players.length} players</div>
   </div>`;
 
-  const head = `<thead><tr><th style="width:34%" class="tp-left" aria-sort="${state.sort==='name'?(state.asc?'ascending':'descending'):'none'}"><button type="button" data-sort="name" style="padding-left:96px">Name &amp; Location <span class="tp-arrow">${state.sort==='name'?(state.asc?'▲':'▼'):''}</span></button></th>${
+  const head = `<thead><tr><th style="width:34%" class="tp-left" aria-sort="${state.sort==='name'?(state.asc?'ascending':'descending'):'none'}"><button type="button" data-sort="name" style="padding-left:calc(clamp(4px,1.4cqw,14px) + clamp(44px,6.6cqw,66px) + clamp(8px,2cqw,20px) + 6px)">Name &amp; Location <span class="tp-arrow">${state.sort==='name'?(state.asc?'▲':'▼'):''}</span></button></th>${
     COLS.slice(1).map(([k, l]) => `<th aria-sort="${state.sort===k?(state.asc?'ascending':'descending'):'none'}"><button type="button" data-sort="${k}">${l} <span class="tp-arrow">${state.sort===k?(state.asc?'▲':'▼'):''}</span></button></th>`).join('')
   }</tr></thead>`;
 
   const rows = list.map(p => {
     const logoFile = logos[p.school.toLowerCase()];
-    const logo = logoFile ? `<img src="${esc(LOGO_BASE + logoFile)}" alt="${esc(p.school)}" loading="lazy" onerror="this.remove()">` : '';
+    const logo = logoFile ? `<img src="${esc(LOGO_BASE + logoFile)}" alt="${esc(p.school)}" title="${esc(p.school)}" loading="lazy" onerror="this.nextElementSibling.className='tp-noimg';this.remove()">` : '';
     const elig = p.elig == null ? '—' : `${p.elig}${p.note ? `<span class="tp-note">${esc(p.note)}</span>` : ''} Year${p.elig === 1 ? '' : 's'}`;
     return `<tr>
       <td class="c-player"><div class="tp-player"><img class="tp-head" src="${esc(headshotSrc(p.headshot))}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${SILHOUETTE}'"><div><div class="tp-name">${esc(p.first)} ${esc(p.last)}${p.dir==='Outgoing'?'<span class="tp-out">Outgoing</span>':''}</div><div class="tp-home">${esc(p.home)}</div></div></div></td>
-      <td class="c-school"><div class="tp-school">${logo}<span>${esc(p.school)}</span></div></td>
+      <td class="c-school"><div class="tp-school">${logo}<span${logoFile ? '' : ' class="tp-noimg"'}>${esc(p.school)}</span></div></td>
       <td class="tp-meta tp-m1"><span class="c-pos"><b>Pos:</b> ${esc(p.pos) || '—'}</span></td>
       <td class="tp-meta"><span class="c-date"><b>Commit:</b> ${fmtDate(p.date)}</span></td>
       <td class="tp-meta"><span class="c-elig"><b>Elig:</b> ${elig}</span></td>
