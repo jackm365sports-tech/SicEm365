@@ -26,6 +26,10 @@
 #b12s .st-counter small{font-size:10px;color:#fff}
 #b12s .st-body{padding:12px}
 #b12s .st-status{padding:28px;text-align:center;color:#536257}
+#b12s .st-bar{display:flex;align-items:center;gap:8px;margin:0 0 10px}
+#b12s .st-bar label{font-weight:700;color:#154734;font-size:13px}
+#b12s .st-bar select{border:1px solid #ccd6cd;border-radius:7px;background:#fff;color:#1f3328;padding:6px 10px;font:600 13px 'Open Sans',Arial,sans-serif;height:36px;cursor:pointer}
+#b12s .st-bar select:focus{outline:2px solid #ffb81c;outline-offset:1px}
 #b12s .st-notice{margin:0 0 10px;padding:8px 12px;background:#f4f6f3;border:1px solid #d9dfda;border-radius:8px;font-size:12.5px;color:#41524a}
 
 /* Table (sizes scale with the width of the embed) */
@@ -123,9 +127,9 @@
 <script>
 (() => {
 // ---- Settings (this is the only part that differs between the five standings pages) ----
-const CONFIG = {"id": "wbb", "title": "Big 12 Women's Basketball Standings", "mode": "espn", "subtitle": "Conference standings · Updated automatically", "espnPath": "basketball/womens-college-basketball", "group": 8, "ties": false, "columns": ["conf", "cpct", "gb", "ovr", "home", "away", "streak"], "cutoff": {"n": 4, "label": "Top 4 earn a double bye in the Big 12 Tournament"}, "clinch": {"title": true, "spot": {"n": 4, "sym": "BYE x2", "label": "Clinched a top-4 seed and a double bye in the Big 12 Tournament"}}, "preseasonNote": "Big 12 play has not started yet. Teams are listed by overall record until conference games begin.", "footnote": "Teams with the same conference record are listed in the order ESPN uses for the Big 12 standings (tiebreakers)."};
+const CONFIG = {"id": "wbb", "title": "Big 12 Women's Basketball Standings", "mode": "espn", "seasons": {"first": 2001, "span": true, "skip": [2014, 2018]}, "subtitle": "Conference standings · Updated automatically", "espnPath": "basketball/womens-college-basketball", "group": 8, "ties": false, "columns": ["conf", "cpct", "gb", "ovr", "home", "away", "streak"], "cutoff": {"n": 4, "label": "Top 4 earn a double bye in the Big 12 Tournament"}, "clinch": {"title": true, "spot": {"n": 4, "sym": "BYE x2", "label": "Clinched a top-4 seed and a double bye in the Big 12 Tournament"}}, "preseasonNote": "Big 12 play has not started yet. Teams are listed by overall record until conference games begin.", "footnote": "Teams with the same conference record are listed in the order ESPN uses for the Big 12 standings (tiebreakers)."};
 // Increase the build number every time this file changes.
-const APP_BUILD = '1.2.6';
+const APP_BUILD = '1.3.0';
 const LOGO_BASE = 'logos/';            // same logo folder the transfer portal tracker uses
 const MY_TEAM = 'Baylor';              // row that gets highlighted, and the team in the header box
 const REFRESH_MINUTES = 5;             // re-checks ESPN this often while the page is open
@@ -178,7 +182,7 @@ function fromStandings(d) {
 // so these count the finished Big 12 vs Big 12 games on every team's schedule.
 const schedUrl = (id, season, post) => `${API}/site/v2/sports/${CONFIG.espnPath}/teams/${id}/schedule` +
   '?' + [season ? 'season=' + season : '', post ? 'seasontype=3' : ''].filter(Boolean).join('&');
-const schedCache = {};   // team id -> regular-season schedule, reused by the schedule pop-up
+const schedCache = {};   // 'team id|season' -> regular-season schedule, reused by the schedule pop-up
 // ESPN's soccer neutral-site flags are unreliable (many campus games are flagged, some neutral games are not).
 // Soccer instead goes by stadium: a team that hosts 3+ games has a known home field, and any game it "hosts"
 // elsewhere is neutral (e.g. an NCAA Tournament game at another school). For a team with few games in the data,
@@ -205,7 +209,7 @@ function isNeutral(c) {
 }
 function loadSchedules(ids, season) {
   return Promise.all(ids.map(id => getJson(schedUrl(id, season))
-    .then(d => { schedCache[id] = d; return { id, d }; }).catch(() => ({ id, d: null }))));
+    .then(d => { schedCache[id + '|' + (season || '')] = d; return { id, d }; }).catch(() => ({ id, d: null }))));
 }
 function gamesFrom(scheds) {
   const games = new Map(), info = {};
@@ -302,37 +306,42 @@ function addRemaining(teams, scheds) {
 const confGameIds = new Set();
 function seasonYear(label) { const m = String(label).match(/(\d{4})(?:-(\d{2}))?/); return m ? (m[2] ? +(m[1].slice(0, 2) + m[2]) : +m[1]) : null; }
 
-function loadData() {
+// past: a season year picked from the dropdown (null = the current season)
+function loadData(past) {
   const now = new Date(), yr = now.getFullYear();
   if (CONFIG.mode === 'soccer') {
-    return loadSchedules(Object.values(CONFIG.teams)).then(s => {
+    return loadSchedules(Object.values(CONFIG.teams), past).then(s => {
+      Object.keys(homeFields).forEach(k => delete homeFields[k]);
       learnHomeFields(s);
       const out = buildSoccer(s);
-      const yr2 = (() => { const d = s.find(x => x.d && x.d.season); return d ? d.d.season.year : yr; })();
-      if (out.partial) out.teams.forEach(t => { t.rem = null; });
-      return { teams: out.teams, season: String(yr2), partial: out.partial };
+      const yr2 = past || (() => { const d = s.find(x => x.d && x.d.season); return d ? d.d.season.year : yr; })();
+      if (out.partial || past) out.teams.forEach(t => { t.rem = null; });
+      return { teams: out.teams, season: String(yr2), year: +yr2, past: !!past, partial: out.partial };
     });
   }
   // Baseball's feed sticks on an old season unless one is asked for; it falls back to the latest it has.
-  const season = CONFIG.mode === 'baseball' ? '&season=' + (now.getMonth() >= 6 ? yr + 1 : yr) : '';
+  const season = past ? '&season=' + past : CONFIG.mode === 'baseball' ? '&season=' + (now.getMonth() >= 6 ? yr + 1 : yr) : '';
   return getJson(`${API}/v2/sports/${CONFIG.espnPath}/standings?group=${CONFIG.group}${season}`).then(d => {
     const out = fromStandings(d);
+    out.past = !!past;
     if (CONFIG.mode !== 'baseball') {
-      if (!CONFIG.clinch || !CONFIG.clinch.title) return out;
+      out.year = past || seasonYear(out.season);
+      if (past) out.teams.forEach(t => { t.rem = null; });
+      if (past || !CONFIG.clinch || !CONFIG.clinch.title) return out;
       // Basketball: each team's schedule says how many Big 12 games are left (for the clinch marks).
       return loadSchedules(out.teams.map(t => t.id)).then(s => {
         if (s.every(x => x.d)) addRemaining(out.teams, s); else out.teams.forEach(t => { t.rem = null; });
         return out;
       });
     }
-    const y = seasonYear(out.season);
+    const y = past || seasonYear(out.season);
     out.season = y ? String(y) : out.season;
     out.year = y;
     return loadSchedules(out.teams.map(t => t.id), y).then(s => {
       if (!s.some(x => x.d)) { out.teams.forEach(t => { t.cw = t.cl = 0; t.rem = null; }); out.confMissing = true; return out; }
       addBaseballConf(out.teams, s);
       out.partial = s.some(x => !x.d);
-      if (out.partial) out.teams.forEach(t => { t.rem = null; });
+      if (out.partial || past) out.teams.forEach(t => { t.rem = null; });
       return out;
     });
   });
@@ -457,6 +466,7 @@ const badge = k => { const b = CLINCH[k]; if (!b) return ''; const sym = typeof 
   return `<span class="st-badge st-b-${b.cls}" title="${esc(b.text())}">${esc(sym)}</span>`; };
 function clinchKeys() {
   const c = CONFIG.clinch; if (!c) return [];
+  if (data && data.past) return c.bowl ? ['bowl'] : [];
   return c.bowl ? ['bowl'] : ['title', 'share'].concat(c.spot ? ['spot'] : []);
 }
 
@@ -503,8 +513,8 @@ function headerHtml(o) {
   }
   return `<header><div class="st-hl"><div class="st-hc">
     <h2>${esc((season ? season + ' ' : '') + CONFIG.title)}</h2>
-    <div>${esc(CONFIG.subtitle)}</div>
-    <div class="st-hm"><span>Updated ${esc(time)}</span><span>All times listed in CT</span><span class="st-build">Build ${APP_BUILD}</span></div>
+    <div>${esc(data && data.past ? 'Final conference standings' : CONFIG.subtitle)}</div>
+    <div class="st-hm">${data && data.past ? '' : `<span>Updated ${esc(time)}</span>`}<span>All times listed in CT</span><span class="st-build">Build ${APP_BUILD}</span></div>
   </div>${box}</div></header>`;
 }
 function tableHtml(o) {
@@ -512,7 +522,7 @@ function tableHtml(o) {
   const hc = c => c.hide ? ' st-c' + c.hide : '';
   const head = '<tr><th class="st-left">#</th><th class="st-left">Team</th>' + cols.map(c => `<th class="${hc(c)}" title="${esc(KEY_TEXT[c.k])}">${esc(c.label)}</th>`).join('') + '</tr>';
   const firstOfGroup = new Set(cols.filter((c, i) => i > 0 && cols[i - 1].group !== c.group).map(c => c.k));
-  const cut = o.confStarted && CONFIG.cutoff ? CONFIG.cutoff.n : 0;
+  const cut = o.confStarted && CONFIG.cutoff && !data.past ? CONFIG.cutoff.n : 0;
   const rows = o.list.map((t, i) => {
     const local = LOGO_BASE + slug(t.name) + '.png';
     const logo = `<img src="${esc(local)}" alt="" loading="lazy" onerror="if(this.dataset.f||!this.dataset.alt){this.style.visibility='hidden'}else{this.dataset.f=1;this.src=this.dataset.alt}" data-alt="${esc(t.espnLogo || '')}">`;
@@ -528,24 +538,37 @@ function keyHtml(o) {
   clinchKeys().forEach(k => items.push(`<div><dt>${badge(k)}</dt><dd>${esc(CLINCH[k].text())}</dd></div>`));
   items.push(`<div><dt><span class="st-swatch me"></span></dt><dd>Baylor</dd></div>`);
   items.push(`<div><dt><span class="st-tap">Tap</span></dt><dd>Tap a team for its schedule and results</dd></div>`);
-  if (CONFIG.cutoff) items.push(`<div><dt><span class="st-swatch"></span></dt><dd>${esc(CONFIG.cutoff.label)}</dd></div>`);
+  if (CONFIG.cutoff && !data.past) items.push(`<div><dt><span class="st-swatch"></span></dt><dd>${esc(CONFIG.cutoff.label)}</dd></div>`);
   return `<div class="st-key-box"><h3>Key</h3><dl>${items.join('')}</dl></div>`;
+}
+// ---- Season dropdown ----------------------------------------------------------
+let viewSeason = null, currentYear = null;   // viewSeason: a past season year, or null for the current season
+const seasonLabel = y => CONFIG.seasons && CONFIG.seasons.span ? (y - 1) + '-' + String(y).slice(2) : String(y);
+function seasonPicker() {
+  const sc = CONFIG.seasons; if (!sc || !currentYear) return '';
+  const years = [];
+  for (let y = currentYear; y >= sc.first; y--) if (!(sc.skip || []).includes(y)) years.push(y);
+  if (years.length < 2) return '';
+  const sel = viewSeason || currentYear;
+  return `<div class="st-bar"><label for="b12s-season">Season</label><select id="b12s-season" data-act="season">${years.map(y =>
+    `<option value="${y}"${y === sel ? ' selected' : ''}>${esc(seasonLabel(y))}${y === currentYear ? ' (current)' : ''}</option>`).join('')}</select></div>`;
 }
 function render() {
   if (cardDialog) { pendingRender = true; return; } // the auto-refresh waits until the pop-up is closed
   const o = data ? order(data.teams) : null;
   let body;
   if (!data && loadError) body = `<div class="st-status">${esc(loadError)}</div>`;
-  else if (!data) body = '<div class="st-status">Loading standings…</div>';
+  else if (!data) body = `<div class="st-status">Loading ${viewSeason ? esc(seasonLabel(viewSeason)) + ' ' : ''}standings…</div>`;
   else {
     const notes = [];
-    if (!o.confStarted) notes.push(CONFIG.preseasonNote);
+    if (data.past) notes.push(`Final standings for the ${seasonLabel(data.year)} season. Clinch marks and tournament cutoffs are shown for the current season only.`);
+    else if (!o.confStarted) notes.push(CONFIG.preseasonNote);
     if (data.partial) notes.push('Some team schedules did not load, so a few records may be incomplete. They will fill in on the next update.');
     if (data.confMissing) notes.push('Conference records could not load right now. Showing overall records.');
     body = notes.map(n => `<p class="st-notice">${esc(n)}</p>`).join('') + tableHtml(o) + keyHtml(o);
   }
-  const foot = `<div class="st-foot">${esc(CONFIG.footnote)} Data: ESPN. Updates automatically.<button type="button" class="st-refresh" data-act="refresh">${loading ? 'Updating…' : 'Refresh'}</button></div>`;
-  root.innerHTML = headerHtml(o) + `<div class="st-body">${body}</div>` + (data ? foot : '');
+  const foot = `<div class="st-foot">${esc(CONFIG.footnote)} Data: ESPN.${data && data.past ? '' : ` Updates automatically.<button type="button" class="st-refresh" data-act="refresh">${loading ? 'Updating…' : 'Refresh'}</button>`}</div>`;
+  root.innerHTML = headerHtml(o) + `<div class="st-body">${seasonPicker()}${body}</div>` + (data ? foot : '');
   reportHeight();
 }
 
@@ -557,8 +580,9 @@ const fmtTime = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', 
 const logoImg = (name, espn, cls) => `<img${cls ? ` class="${cls}"` : ''} src="${esc(LOGO_BASE + slug(name) + '.png')}" alt="" loading="lazy" onerror="if(this.dataset.f||!this.dataset.alt){this.style.visibility='hidden'}else{this.dataset.f=1;this.src=this.dataset.alt}" data-alt="${esc(espn || '')}">`;
 // Regular season plus postseason (bowls, conference and NCAA tournaments), oldest first.
 function teamGames(id) {
-  const season = data && data.year;
-  const reg = schedCache[id] ? Promise.resolve(schedCache[id]) : getJson(schedUrl(id, season)).then(d => (schedCache[id] = d));
+  // Past seasons (and baseball, whose feed needs one) ask for the season by year; the current season uses ESPN's default.
+  const season = data && (data.past || CONFIG.mode === 'baseball') ? data.year : undefined, key = id + '|' + (season || '');
+  const reg = schedCache[key] ? Promise.resolve(schedCache[key]) : getJson(schedUrl(id, season)).then(d => (schedCache[key] = d));
   const post = CONFIG.mode === 'soccer' ? Promise.resolve(null) : getJson(schedUrl(id, season, true)).catch(() => null);
   return Promise.all([reg, post]).then(([a, b]) => {
     const seen = new Set(), list = [];
@@ -652,19 +676,33 @@ function placeCard(m, trigger) {
 }
 
 // ---- Loading and auto-refresh ------------------------------------------------
+let loadReq = 0;
 function refresh() {
-  if (loading) return;
-  loading = true; if (data) render();
-  loadData().then(d => { data = d; syncedAt = new Date(); loadError = ''; })
-    .catch(() => { if (!data) loadError = 'The standings could not load right now. Please refresh the page.'; })
-    .then(() => { loading = false; render(); });
+  const req = ++loadReq, want = viewSeason;
+  loading = true; render();
+  loadData(want).then(d => {
+    if (req !== loadReq) return;
+    data = d; syncedAt = new Date(); loadError = '';
+    if (!d.past && d.year) currentYear = d.year;
+  }).catch(() => {
+    if (req !== loadReq) return;
+    if (!data) loadError = `The ${want ? seasonLabel(want) + ' ' : ''}standings could not load right now. Please try again.`;
+  }).then(() => { if (req === loadReq) { loading = false; render(); } });
 }
+root.addEventListener('change', e => {
+  if (e.target.dataset.act !== 'season') return;
+  const y = +e.target.value;
+  viewSeason = y === currentYear ? null : y;
+  data = null; loadError = '';
+  refresh();
+});
 root.addEventListener('click', e => {
   if (e.target.closest('[data-act="refresh"]')) return refresh();
   const t = e.target.closest('[data-team]'); if (t && !cardDialog) openTeam(t.dataset.team, t);
 });
-setInterval(() => { if (!document.hidden) refresh(); }, REFRESH_MINUTES * 60000);
-document.addEventListener('visibilitychange', () => { if (!document.hidden && syncedAt && Date.now() - syncedAt > REFRESH_MINUTES * 60000) refresh(); });
+// Only the current season changes, so past seasons aren't re-checked.
+setInterval(() => { if (!document.hidden && !viewSeason && !loading) refresh(); }, REFRESH_MINUTES * 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !viewSeason && !loading && syncedAt && Date.now() - syncedAt > REFRESH_MINUTES * 60000) refresh(); });
 
 // ---- Embed support: tells the SicEm365 page how tall the iframe should be ----
 const EMBED = window.parent !== window;
