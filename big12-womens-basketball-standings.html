@@ -68,14 +68,8 @@
 #b12s .st-game.away .st-ha{color:#fff;font-weight:700}
 #b12s .st-away-key{display:inline-block;width:14px;height:10px;background:#47665a;border:1px solid #ffffff55;border-radius:2px;margin:0 4px 0 10px;vertical-align:-1px}
 #b12s .st-card h4 small{font-weight:400;color:#d9e6dd;font-size:11px}
-#b12s .st-game.neutral{background:#e4e4e4;border-bottom-color:#ffffff33}
-#b12s .st-game.neutral .st-gdate{color:#154734}
-#b12s .st-game.neutral .st-gdate small,#b12s .st-game.neutral .st-gnote,#b12s .st-game.neutral .st-ha{color:#4a4a4a}
-#b12s .st-game.neutral .st-gname{color:#111}
-#b12s .st-game.neutral .st-gname i{color:#8a6d00}
-#b12s .st-game.neutral .st-gres.w{color:#1d7a46}#b12s .st-game.neutral .st-gres.l{color:#c8102e}#b12s .st-game.neutral .st-gres.t{color:#8a6d00}
-#b12s .st-game.neutral .st-gres.up{color:#222}#b12s .st-game.neutral .st-gres.live{color:#8a6d00}
-#b12s .st-neutral-key{display:inline-block;width:14px;height:10px;background:#e4e4e4;border:1px solid #ffffff55;border-radius:2px;margin:0 4px 0 10px;vertical-align:-1px}
+#b12s .st-game.neutral{background:#4a4a4a;border-bottom-color:#ffffff33}
+#b12s .st-neutral-key{display:inline-block;width:14px;height:10px;background:#4a4a4a;border:1px solid #ffffff55;border-radius:2px;margin:0 4px 0 10px;vertical-align:-1px}
 #b12s .st-game:last-child{border-bottom:0}
 #b12s .st-gdate{color:#ffdf85;font-weight:700;font-size:12px;line-height:1.2}
 #b12s .st-gdate small{display:block;font-weight:400;color:#d9e6dd;font-size:11px}
@@ -131,7 +125,7 @@
 // ---- Settings (this is the only part that differs between the five standings pages) ----
 const CONFIG = {"id": "wbb", "title": "Big 12 Women's Basketball Standings", "mode": "espn", "subtitle": "Conference standings · Updated automatically", "espnPath": "basketball/womens-college-basketball", "group": 8, "ties": false, "columns": ["conf", "cpct", "gb", "ovr", "home", "away", "streak"], "cutoff": {"n": 4, "label": "Top 4 earn a double bye in the Big 12 Tournament"}, "clinch": {"title": true, "spot": {"n": 4, "sym": "BYE x2", "label": "Clinched a top-4 seed and a double bye in the Big 12 Tournament"}}, "preseasonNote": "Big 12 play has not started yet. Teams are listed by overall record until conference games begin.", "footnote": "Teams with the same conference record are listed in the order ESPN uses for the Big 12 standings (tiebreakers)."};
 // Increase the build number every time this file changes.
-const APP_BUILD = '1.2.2';
+const APP_BUILD = '1.2.3';
 const LOGO_BASE = 'logos/';            // same logo folder the transfer portal tracker uses
 const MY_TEAM = 'Baylor';              // row that gets highlighted, and the team in the header box
 const REFRESH_MINUTES = 5;             // re-checks ESPN this often while the page is open
