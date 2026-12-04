@@ -125,7 +125,7 @@
 // ---- Settings (this is the only part that differs between the five standings pages) ----
 const CONFIG = {"id": "soccer", "title": "Big 12 Soccer Standings", "mode": "soccer", "subtitle": "Conference standings · Updated automatically", "espnPath": "soccer/usa.ncaa.w.1", "ties": true, "confGames": 11, "teams": {"Arizona": "20503", "Arizona State": "20529", "Baylor": "20522", "BYU": "20516", "Cincinnati": "20392", "Colorado": "20528", "Houston": "20610", "Iowa State": "20535", "Kansas": "20494", "Kansas State": "18357", "Oklahoma State": "20501", "TCU": "20518", "Texas Tech": "20540", "UCF": "20504", "Utah": "20520", "West Virginia": "20382"}, "columns": ["sw", "sl", "sd", "pts", "gf", "ga", "ovr", "streak"], "cutoff": {"n": 8, "label": "Top 8 qualify for the Big 12 Tournament"}, "clinch": {"title": true, "spot": {"n": 8, "sym": "Q", "label": "Clinched a spot in the Big 12 Tournament (top 8)"}}, "preseasonNote": "Big 12 play has not started yet. Teams are listed by overall record until conference matches begin.", "footnote": "Points: 3 for a win, 1 for a tie. Ties on points use the Big 12 soccer tiebreakers (head-to-head, then results against common opponents, then results against teams down the standings); teams still level after that share a place (T-), since disciplinary points aren't available. Conference records are counted from each team's results and do not include the Big 12 Tournament."};
 // Increase the build number every time this file changes.
-const APP_BUILD = '1.2.5';
+const APP_BUILD = '1.2.6';
 const LOGO_BASE = 'logos/';            // same logo folder the transfer portal tracker uses
 const MY_TEAM = 'Baylor';              // row that gets highlighted, and the team in the header box
 const REFRESH_MINUTES = 5;             // re-checks ESPN this often while the page is open
@@ -179,6 +179,27 @@ function fromStandings(d) {
 const schedUrl = (id, season, post) => `${API}/site/v2/sports/${CONFIG.espnPath}/teams/${id}/schedule` +
   '?' + [season ? 'season=' + season : '', post ? 'seasontype=3' : ''].filter(Boolean).join('&');
 const schedCache = {};   // team id -> regular-season schedule, reused by the schedule pop-up
+// ESPN marks many campus soccer games as neutral-site. A soccer game only counts as neutral when its stadium
+// is also used by some other team as a home field (e.g. another school's stadium, or Mansfield for the Big 12 Tournament).
+const homeFields = {};   // team id -> { venue name: games hosted there }
+function learnHomeFields(scheds) {
+  const seen = new Set();
+  scheds.forEach(({ d }) => (d && d.events || []).forEach(ev => {
+    const c = ev.competitions && ev.competitions[0]; if (!c || seen.has(ev.id)) return; seen.add(ev.id);
+    const v = c.venue && c.venue.fullName, h = c.competitors.find(x => x.homeAway === 'home');
+    if (!v || !h) return;
+    const id = h.team.id || h.id, f = homeFields[id] || (homeFields[id] = {});
+    f[v] = (f[v] || 0) + 1;
+  }));
+}
+function isNeutral(c) {
+  if (!c.neutralSite) return false;
+  if (CONFIG.mode !== 'soccer') return true;
+  const v = c.venue && c.venue.fullName, h = c.competitors.find(x => x.homeAway === 'home');
+  if (!v || !h) return true;
+  const host = h.team.id || h.id;
+  return Object.keys(homeFields).some(id => id !== host && homeFields[id][v]);
+}
 function loadSchedules(ids, season) {
   return Promise.all(ids.map(id => getJson(schedUrl(id, season))
     .then(d => { schedCache[id] = d; return { id, d }; }).catch(() => ({ id, d: null }))));
@@ -282,6 +303,7 @@ function loadData() {
   const now = new Date(), yr = now.getFullYear();
   if (CONFIG.mode === 'soccer') {
     return loadSchedules(Object.values(CONFIG.teams)).then(s => {
+      learnHomeFields(s);
       const out = buildSoccer(s);
       const yr2 = (() => { const d = s.find(x => x.d && x.d.season); return d ? d.d.season.year : yr; })();
       if (out.partial) out.teams.forEach(t => { t.rem = null; });
@@ -479,7 +501,7 @@ function headerHtml(o) {
   return `<header><div class="st-hl"><div class="st-hc">
     <h2>${esc((season ? season + ' ' : '') + CONFIG.title)}</h2>
     <div>${esc(CONFIG.subtitle)}</div>
-    <div class="st-hm"><span>Updated ${esc(time)}</span><span class="st-build">Build ${APP_BUILD}</span></div>
+    <div class="st-hm"><span>Updated ${esc(time)}</span><span>All times listed in CT</span><span class="st-build">Build ${APP_BUILD}</span></div>
   </div>${box}</div></header>`;
 }
 function tableHtml(o) {
@@ -548,11 +570,12 @@ function gameRow(ev, id, confIds) {
   const ot = op.team, oname = ot.location || ot.shortDisplayName || ot.displayName || 'TBA';
   const ologo = ot.logos && ot.logos[0] ? ot.logos[0].href : ot.logo;
   const rank = op.curatedRank && op.curatedRank.current > 0 && op.curatedRank.current <= 25 ? op.curatedRank.current : 0;
-  const ha = c.neutralSite ? 'vs' : me.homeAway === 'home' ? 'vs' : 'at';
+  const neutral = isNeutral(c);
+  const ha = neutral ? 'vs' : me.homeAway === 'home' ? 'vs' : 'at';
   const notes = (c.notes || []).map(n => n.headline).filter(Boolean).join(' · ');
-  const isConf = confIds.has(ev.id) || (CONFIG.mode !== 'soccer' && CONFIG.mode !== 'baseball' && !c.neutralSite &&
+  const isConf = confIds.has(ev.id) || (CONFIG.mode !== 'soccer' && CONFIG.mode !== 'baseball' && !neutral &&
     !/tournament|championship/i.test(notes) && !/post/i.test(ev.seasonType && ev.seasonType.name || '') && data.teams.some(t => t.id === (ot.id || op.id)));
-  const sub = [notes, c.neutralSite && !notes ? 'Neutral site' : ''].filter(Boolean).join(' · ');
+  const sub = [notes, neutral && !notes ? 'Neutral site' : ''].filter(Boolean).join(' · ');
   let res;
   if (st.state === 'post' && st.completed) {
     const g = { sides: c.competitors.map(x => ({ id: x.team.id || x.id, score: score(x), winner: x.winner === true })) };
@@ -562,7 +585,7 @@ function gameRow(ev, id, confIds) {
   } else if (st.state === 'in') res = `<div class="st-gres live">LIVE ${score(me) != null ? score(me) + '-' + score(op) : ''}</div>`;
   else if (st.state === 'post') res = `<div class="st-gres up">${esc(st.shortDetail || st.description || '')}</div>`;
   else res = `<div class="st-gres up">${ev.timeValid === false || c.timeValid === false ? 'TBA' : esc(fmtTime.format(d))}</div>`;
-  return `<div class="st-game${c.neutralSite ? ' neutral' : ha === 'at' ? ' away' : ''}"><div class="st-gdate">${esc(fmtMD.format(d))}<small>${esc(fmtDay.format(d))}</small></div>
+  return `<div class="st-game${neutral ? ' neutral' : ha === 'at' ? ' away' : ''}"><div class="st-gdate">${esc(fmtMD.format(d))}<small>${esc(fmtDay.format(d))}</small></div>
     <div class="st-gopp"><span class="st-ha">${ha}</span>${logoImg(oname, ologo)}<div><div class="st-gname">${rank ? `<i>#${rank}</i>` : ''}${esc(oname)}${isConf ? '<span class="st-conf">BIG 12</span>' : ''}</div>${sub ? `<div class="st-gnote">${esc(sub)}</div>` : ''}</div></div>${res}</div>`;
 }
 function cardHtml(t, body) {
@@ -574,7 +597,7 @@ function cardHtml(t, body) {
     <div class="st-card-top">${logoImg(t.name, t.espnLogo)}<div><h2>${esc(t.name)}${badge(row.clinch)}</h2>
       <div class="st-facts"><div>Big 12 place<b>${esc(place)}</b></div><div>Big 12<b>${esc(conf)}</b></div><div>Overall<b>${esc(rec(row.ow, row.ol, row.ot))}</b></div>${row.streak ? `<div>Streak<b>${esc(row.streak)}</b></div>` : ''}</div>
       ${row.clinch ? `<div class="st-gnote" style="margin-top:6px;color:#ffdf85">${esc(CLINCH[row.clinch].text())}</div>` : ''}</div></div>
-    <h4>Schedule &amp; Results<small><span class="st-away-key"></span>Road games<span class="st-neutral-key"></span>Neutral site</small></h4>${body}
+    <h4>Schedule &amp; Results<small><span class="st-away-key"></span>Road games<span class="st-neutral-key"></span>Neutral site<span style="margin-left:10px;white-space:nowrap">All times CT</span></small></h4>${body}
     <button type="button" class="st-back">Back to standings</button></div>`;
 }
 function openTeam(id, trigger) {
