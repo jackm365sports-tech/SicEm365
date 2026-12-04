@@ -75,7 +75,7 @@
 // ---- Settings (this is the only part that differs between the five standings pages) ----
 const CONFIG = {"id": "mbb", "title": "Big 12 Men's Basketball Standings", "mode": "espn", "subtitle": "Conference standings · Updated automatically", "espnPath": "basketball/mens-college-basketball", "group": 8, "ties": false, "columns": ["conf", "cpct", "gb", "ovr", "home", "away", "streak"], "cutoff": {"n": 4, "label": "Top 4 earn a double bye in the Big 12 Tournament"}, "preseasonNote": "Big 12 play has not started yet. Teams are listed by overall record until conference games begin.", "footnote": "Teams with the same conference record are listed in the order ESPN uses for the Big 12 standings (tiebreakers)."};
 // Increase the build number every time this file changes.
-const APP_BUILD = '1.0.0';
+const APP_BUILD = '1.1.0';
 const LOGO_BASE = 'logos/';            // same logo folder the transfer portal tracker uses
 const MY_TEAM = 'Baylor';              // row that gets highlighted, and the team in the header box
 const REFRESH_MINUTES = 5;             // re-checks ESPN this often while the page is open
@@ -168,7 +168,7 @@ function buildSoccer(scheds) {
   const ids = Object.keys(CONFIG.teams).map(k => CONFIG.teams[k]);
   const name = {}; Object.keys(CONFIG.teams).forEach(k => { name[CONFIG.teams[k]] = k; });
   const { games, info } = gamesFrom(scheds);
-  const T = {}; ids.forEach(id => { T[id] = { id, name: name[id], espnLogo: info[id] && info[id].espnLogo, cw: 0, cl: 0, ct: 0, ow: 0, ol: 0, ot: 0, gf: 0, ga: 0, cg: 0, form: [], h2h: {} }; });
+  const T = {}; ids.forEach(id => { T[id] = { id, name: name[id], espnLogo: info[id] && info[id].espnLogo, cw: 0, cl: 0, ct: 0, ow: 0, ol: 0, ot: 0, gf: 0, ga: 0, cg: 0, form: [], games: [] }; });
   const inConf = new Set(ids);
   games.forEach(g => {
     if (!g.done) return;
@@ -183,7 +183,7 @@ function buildSoccer(scheds) {
         const op = g.sides.find(o => o.id !== s.id);
         t.cg++; if (r === 'W') t.cw++; else if (r === 'L') t.cl++; else t.ct++;
         t.gf += s.score || 0; t.ga += op.score || 0;
-        t.h2h[op.id] = (t.h2h[op.id] || 0) + (r === 'W' ? 3 : r === 'T' ? 1 : 0);
+        t.games.push({ opp: op.id, r, gf: s.score || 0, ga: op.score || 0 });
       }
     });
   });
@@ -236,22 +236,77 @@ function loadData() {
 }
 
 // ---- Ordering and ranks ----------------------------------------------------
+// Big 12 soccer tiebreakers, as SicEm365 reads the conference's procedure:
+//  Two teams: 1 head-to-head, 2 points vs common opponents, 3 wins vs common opponents,
+//    4 goal difference vs common opponents, 5 goals scored vs common opponents,
+//    6-8 results, then goal difference, then goals scored vs the highest-placed common opponent, working down the table
+//    (a group of opponents level on points is taken together as a group).
+//  Three or more teams: start at step 2. When a step splits them, a pair left over restarts at step 1
+//    and a group of three or more restarts at step 2.
+//  Step 9 (fewest disciplinary points) and step 10 (draw) can't be worked out from game results,
+//    so teams still level after step 8 share a place (T-).
+const gPts = g => g.r === 'W' ? 3 : g.r === 'T' ? 1 : 0;
+function vs(t, oppIds) {
+  const o = { pts: 0, w: 0, gd: 0, gf: 0 };
+  t.games.forEach(g => { if (oppIds.has(g.opp)) { o.pts += gPts(g); o.w += g.r === 'W' ? 1 : 0; o.gd += g.gf - g.ga; o.gf += g.gf; } });
+  return o;
+}
+// Splits a group on one measure (higher is better). Returns null when it doesn't separate anyone.
+function splitBy(group, val) {
+  const v = new Map(group.map(t => [t, val(t)]));
+  const sorted = group.slice().sort((a, b) => v.get(b) - v.get(a));
+  if (v.get(sorted[0]) === v.get(sorted[sorted.length - 1])) return null;
+  const tiers = [];
+  sorted.forEach(t => { const last = tiers[tiers.length - 1]; if (last && v.get(last[0]) === v.get(t)) last.push(t); else tiers.push([t]); });
+  return tiers;
+}
+const playedAll = (group, oppId) => group.every(t => t.games.some(g => g.opp === oppId));
+function soccerTiebreak(group, table) {
+  if (group.length < 2) return [group];
+  const resolve = tiers => [].concat(...tiers.map(tier => soccerTiebreak(tier, table)));
+  // Step 1 (two teams only): head-to-head
+  if (group.length === 2) {
+    const [a, b] = group;
+    if (a.games.some(g => g.opp === b.id)) {
+      const tiers = splitBy(group, t => vs(t, new Set([t === a ? b.id : a.id])).pts);
+      if (tiers) return tiers;
+    }
+  }
+  // Steps 2-5: common conference opponents (teams every tied team played)
+  const common = new Set(table.filter(o => !group.includes(o) && playedAll(group, o.id)).map(o => o.id));
+  for (const k of ['pts', 'w', 'gd', 'gf']) {
+    const tiers = splitBy(group, t => vs(t, common)[k]);
+    if (tiers) return resolve(tiers);
+  }
+  // Steps 6-8: down the table from the top, one placing at a time (teams level on points taken as a group)
+  const others = table.filter(o => !group.includes(o));
+  for (let i = 0; i < others.length;) {
+    let j = i; while (j < others.length && others[j].pts === others[i].pts) j++;
+    const level = new Set(others.slice(i, j).filter(o => playedAll(group, o.id)).map(o => o.id));
+    i = j;
+    if (!level.size) continue;
+    for (const k of ['pts', 'gd', 'gf']) {
+      const tiers = splitBy(group, t => vs(t, level)[k]);
+      if (tiers) return resolve(tiers);
+    }
+  }
+  return [group]; // still level: shares a place
+}
 function order(teams) {
   const confStarted = teams.some(t => t.cw + t.cl + t.ct > 0);
   const list = teams.slice();
   if (CONFIG.mode === 'soccer') {
-    list.sort((a, b) => b.pts - a.pts || pct(b.cw, b.cl, b.ct) - pct(a.cw, a.cl, a.ct) || (b.gf - b.ga) - (a.gf - a.ga) || b.gf - a.gf || a.name.localeCompare(b.name));
-    // Two teams level on points: head-to-head decides it. Anything else level on points shares a place (T-).
+    list.sort((a, b) => b.pts - a.pts || a.name.localeCompare(b.name));
+    const ordered = [];
     for (let i = 0; i < list.length;) {
       let j = i; while (j < list.length && list[j].pts === list[i].pts) j++;
-      const grp = list.slice(i, j);
-      if (grp.length === 2) {
-        const [a, b] = grp, ha = a.h2h[b.id] || 0, hb = b.h2h[a.id] || 0;
-        if (ha !== hb) { if (hb > ha) { list[i] = b; list[i + 1] = a; } list[i].rank = i + 1; list[i + 1].rank = i + 2; list[i].tied = list[i + 1].tied = false; i = j; continue; }
-      }
-      grp.forEach(t => { t.rank = i + 1; t.tied = grp.length > 1; });
+      soccerTiebreak(list.slice(i, j), list).forEach(tier => {
+        const rank = ordered.length + 1;
+        tier.forEach(t => { t.rank = rank; t.tied = tier.length > 1; ordered.push(t); });
+      });
       i = j;
     }
+    list.length = 0; ordered.forEach(t => list.push(t));
   } else {
     list.sort((a, b) => confStarted
       ? pct(b.cw, b.cl) - pct(a.cw, a.cl) || b.cw - a.cw || a.seed - b.seed || pct(b.ow, b.ol, b.ot) - pct(a.ow, a.ol, a.ot)
