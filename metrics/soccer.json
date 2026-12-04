@@ -1,0 +1,58 @@
+{
+ "sources": {
+  "rpi": {
+   "asof": "2026-11-15",
+   "teams": {
+    "Arizona": {
+     "r": 120
+    },
+    "Arizona State": {
+     "r": 60
+    },
+    "BYU": {
+     "r": 17
+    },
+    "Baylor": {
+     "r": 5
+    },
+    "Cincinnati": {
+     "r": 134
+    },
+    "Colorado": {
+     "r": 10
+    },
+    "Houston": {
+     "r": 30
+    },
+    "Iowa State": {
+     "r": 232
+    },
+    "Kansas": {
+     "r": 15
+    },
+    "Kansas State": {
+     "r": 88
+    },
+    "Oklahoma State": {
+     "r": 114
+    },
+    "TCU": {
+     "r": 94
+    },
+    "Texas Tech": {
+     "r": 8
+    },
+    "UCF": {
+     "r": 37
+    },
+    "Utah": {
+     "r": 210
+    },
+    "West Virginia": {
+     "r": 39
+    }
+   },
+   "updated": "2026-12-04T20:37Z"
+  }
+ }
+}
