@@ -45,7 +45,7 @@
 #b12s .st-mtable tbody tr:not(.st-me){background:#fff}
 #b12s .st-mtable tbody tr:not(.st-me):hover{background:#f7f9f7}
 #b12s .st-mtable .st-stick{position:sticky;left:var(--st-num);z-index:1;background:inherit;box-shadow:2px 0 0 #e4ebe7}
-#b12s .st-mtable{--st-num:36px}
+#b12s .st-mtable{--st-num:40px}
 #b12s .st-mtable .st-num{position:sticky;left:0;z-index:1;background:inherit;width:var(--st-num);min-width:var(--st-num);max-width:var(--st-num);box-sizing:border-box;padding-left:0;padding-right:0;text-align:center}
 #b12s .st-mtable td.st-num{font-weight:700;color:#154734}
 #b12s .st-mtable thead .st-stick,#b12s .st-mtable thead .st-num{background:#0f5240;z-index:2;box-shadow:none}
@@ -54,7 +54,7 @@
 #b12s .st-sort.on{color:#ffdf85}
 #b12s td.st-sorted{background:rgba(21,71,52,.07);color:#111;font-weight:700}
 #b12s .st-mnote{margin:8px 0 0;font-size:12px;color:#536257}
-@container (max-width:460px){#b12s .st-mtable{--st-num:28px}#b12s .st-mtable .st-stick{max-width:128px}#b12s .st-mtable .st-name{white-space:normal;font-size:13px;line-height:1.15}#b12s .st-mtable .st-team img{width:24px;height:24px}}
+@container (max-width:460px){#b12s .st-mtable{--st-num:34px}#b12s .st-mtable .st-stick{max-width:128px}#b12s .st-mtable .st-name{white-space:normal;font-size:13px;line-height:1.15}#b12s .st-mtable .st-team img{width:24px;height:24px}}
 #b12s .st-notice{margin:0 0 10px;padding:8px 12px;background:#f4f6f3;border:1px solid #d9dfda;border-radius:8px;font-size:12.5px;color:#41524a}
 
 /* Table (sizes scale with the width of the embed) */
@@ -158,7 +158,7 @@
 // ---- Settings (this is the only part that differs between the five standings pages) ----
 const CONFIG = {"id": "wbb", "title": "Big 12 Women's Basketball Standings", "mode": "espn", "metrics": {"file": "wbb", "credit": "NCAA (NET).", "col": {"src": "net", "label": "NET", "name": "NCAA NET"}}, "phone": ["conf", "ovr", "mcol"], "seasons": {"first": 2001, "span": true, "skip": [2014, 2018]}, "subtitle": "Conference standings · Updated automatically", "espnPath": "basketball/womens-college-basketball", "group": 8, "ties": false, "columns": ["move", "conf", "cpct", "gb", "mcol", "ovr", "home", "away", "streak"], "cutoff": {"n": 4, "label": "Top 4 earn a double bye in the Big 12 Tournament"}, "clinch": {"title": true, "spot": {"n": 4, "sym": "BYE x2", "label": "Clinched a top-4 seed and a double bye in the Big 12 Tournament"}}, "preseasonNote": "Big 12 play has not started yet. Teams are listed by overall record until conference games begin.", "footnote": "Teams with the same conference record are listed in the order ESPN uses for the Big 12 standings (tiebreakers)."};
 // Increase the build number every time this file changes.
-const APP_BUILD = '1.5.1';
+const APP_BUILD = '1.5.2';
 const LOGO_BASE = 'logos/';            // same logo folder the transfer portal tracker uses
 const MY_TEAM = 'Baylor';              // row that gets highlighted, and the team in the header box
 const REFRESH_MINUTES = 5;             // re-checks ESPN this often while the page is open
@@ -686,14 +686,21 @@ function metricsHtml(o) {
     return (va - vb) * msort.dir || a.rank - b.rank;
   });
   else if (msort.dir < 0) rows.reverse();
+  // #: rank within the Big 12 on the sorted column (1 = best, whichever way it is sorted); equal numbers share a place
+  const keyOf = t => sc ? metricVal(sc.g.s, t, sc.p) : t.rank;
+  const place = t => {
+    const v = keyOf(t); if (v == null) return '—';
+    const vals = rows.map(keyOf).filter(x => x != null);
+    return (vals.filter(x => x === v).length > 1 ? 'T-' : '') + (1 + vals.filter(x => x < v).length);
+  };
   const sortBtn = (k, label, title) => `<button type="button" class="st-sort${msort.k === k ? ' on' : ''}" data-act="msort" data-k="${esc(k)}" title="${esc(title)}"` +
     `${msort.k === k ? ` aria-label="${esc(title)}, sorted ${msort.dir > 0 ? 'best first' : 'worst first'}"` : ''}>${esc(label)}${msort.k === k ? (msort.dir > 0 ? ' ▾' : ' ▴') : ''}</button>`;
-  const head = `<tr><th class="st-num" rowspan="2" title="Row number in the current sort">#</th><th class="st-left st-stick" rowspan="2">Team</th><th rowspan="2">${sortBtn('b12', 'Big 12', 'Sort by Big 12 standings place')}</th>` +
+  const head = `<tr><th class="st-num" rowspan="2" title="Rank within the Big 12 on the sorted column">#</th><th class="st-left st-stick" rowspan="2">Team</th><th rowspan="2">${sortBtn('b12', 'Big 12', 'Sort by Big 12 standings place')}</th>` +
     groups.map(g => `<th class="st-first" colspan="${g.parts.length}" title="${esc(metricStatus(g))}">${esc(g.label)}</th>`).join('') + '</tr><tr>' +
     cols.map(c => `<th class="${c.first ? 'st-first' : ''}">${sortBtn(c.k, c.g.parts.length === 1 ? 'Rank' : PART[c.p], 'Sort by ' + c.g.label + ' ' + (c.g.parts.length === 1 ? 'rank' : { r: 'overall', off: 'offense', def: 'defense' }[c.p] + ' rank'))}</th>`).join('') + '</tr>';
   const body = rows.map((t, i) => {
     const logo = `<img src="${esc(LOGO_BASE + slug(t.name) + '.png')}" alt="" loading="lazy" onerror="if(this.dataset.f||!this.dataset.alt){this.style.visibility='hidden'}else{this.dataset.f=1;this.src=this.dataset.alt}" data-alt="${esc(t.espnLogo || '')}">`;
-    return `<tr${t.name === MY_TEAM ? ' class="st-me"' : ''}><td class="st-num">${i + 1}</td><td class="st-stick"><button type="button" class="st-team" data-team="${esc(t.id)}" aria-label="${esc(t.name)} schedule and results">${logo}<span class="st-name">${esc(t.name)}</span></button></td>` +
+    return `<tr${t.name === MY_TEAM ? ' class="st-me"' : ''}><td class="st-num">${place(t)}</td><td class="st-stick"><button type="button" class="st-team" data-team="${esc(t.id)}" aria-label="${esc(t.name)} schedule and results">${logo}<span class="st-name">${esc(t.name)}</span></button></td>` +
       `<td class="st-key${msort.k === 'b12' ? ' st-sorted' : ''}">${t.tied ? 'T-' : ''}${t.rank}</td>` +
       cols.map(c => { const v = metricVal(c.g.s, t, c.p); return `<td class="${[c.first ? 'st-first' : '', msort.k === c.k ? 'st-sorted' : ''].filter(Boolean).join(' ')}">${v == null ? '—' : v}</td>`; }).join('') + '</tr>';
   }).join('');
@@ -701,6 +708,7 @@ function metricsHtml(o) {
 }
 function metricsKeyHtml() {
   const items = CONFIG.metrics.tab.map(g => `<div><dt>${esc(g.label)}</dt><dd>${esc(metricStatus(g))}</dd></div>`);
+  items.push(`<div><dt>#</dt><dd>Rank within the Big 12 on the column the table is sorted by (T- when tied)</dd></div>`);
   items.push(`<div><dt>Big 12</dt><dd>Current place in the Big 12 standings</dd></div>`);
   items.push(`<div><dt>Ovr / Off / Def</dt><dd>National rank overall, on offense and on defense (1 is best)</dd></div>`);
   items.push(`<div><dt><span class="st-tap">Sort</span></dt><dd>Tap a column heading to sort by it; tap again to reverse</dd></div>`);
