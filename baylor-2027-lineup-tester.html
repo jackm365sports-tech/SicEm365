@@ -383,7 +383,17 @@ async function downloadJpeg(){
  ctx.fillStyle=gold;ctx.fillRect(0,FY+FH,W,4);ctx.fillStyle='#56635a';ctx.font='600 14px Arial, sans-serif';
  ctx.fillText('Unofficial fan lineup · Grades and snaps from the 2026 season · Not an official Baylor depth chart',34,H-25);
  const name=`baylor-lineup-${f.key}.jpg`;
- canvas.toBlob(blob=>{if(!blob){notice='Could not create the image';render();return;}const url=URL.createObjectURL(blob);const a=document.createElement('a');a.download=name;a.href=url;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);notice='JPEG downloaded';render();},'image/jpeg',0.95);
+ canvas.toBlob(async blob=>{
+  if(!blob){notice='Could not create the image';render();return;}
+  // Inside a Claude artifact the frame cannot download directly; use its downloads capability.
+  const dl=window.claude?.use?await window.claude.use('downloads').catch(()=>null):null;
+  if(dl){
+   try{await dl.save({filename:name,data:blob});notice='JPEG saved';}
+   catch(err){notice=err?.code==='declined'?'Download cancelled':'This viewer could not save the file';}
+   render();return;
+  }
+  const url=URL.createObjectURL(blob);const a=document.createElement('a');a.download=name;a.href=url;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);notice='JPEG downloaded';render();
+ },'image/jpeg',0.95);
 }
 // ---------- Render ----------
 function cardHTML(p){
