@@ -37,7 +37,51 @@
 #b12s td.st-rank{width:1%;font-weight:800;color:#154734;padding-left:clamp(6px,1.4cqw,14px);padding-right:2px}
 #b12s td.st-key{font-weight:800;color:#111}
 #b12s td.st-first{border-left:2px solid #e4ebe7}
-#b12s .st-team{display:flex;align-items:center;gap:clamp(8px,1.6cqw,14px);text-align:left;min-width:0}
+#b12s .st-team{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:clamp(8px,1.6cqw,14px);text-align:left;min-width:0;cursor:pointer;border-radius:6px}
+#b12s .st-team:hover .st-name{color:#154734;text-decoration:underline;text-decoration-color:#ffb81c;text-underline-offset:3px}
+#b12s .st-team:focus-visible{outline:2px solid #ffb81c;outline-offset:3px}
+#b12s .st-badge{display:inline-block;margin-left:6px;padding:1px 5px;border-radius:4px;font-size:.68em;font-weight:800;line-height:1.35;vertical-align:2px;text-decoration:none;white-space:nowrap}
+#b12s .st-b-title{background:#ffb81c;color:#154734}
+#b12s .st-b-share{background:#fff;color:#8a6d00;box-shadow:inset 0 0 0 1.5px #ffb81c}
+#b12s .st-b-spot{background:#154734;color:#fff}
+#b12s .st-key-box dt .st-badge{margin-left:0;font-size:12px}
+#b12s .st-tap{display:inline-block;font-size:11px;font-weight:700;color:#154734;text-decoration:underline;text-decoration-color:#ffb81c;text-underline-offset:3px}
+
+/* Team schedule pop-up (same look as the transfer tracker's player card) */
+#b12s{position:relative}
+#b12s .st-overlay{position:absolute;left:0;top:0;width:100%;background:rgba(0,0,0,.56);z-index:50}
+#b12s .st-modal{position:absolute;left:50%;transform:translateX(-50%);width:min(96%,760px);max-height:90vh;border:2px solid #ffb81c;border-radius:14px;background:#154734;color:#fff;overflow:auto;box-shadow:0 12px 45px #0007;overscroll-behavior:contain}
+#b12s .st-card{position:relative;padding:16px 18px;display:grid;gap:10px}
+#b12s .st-kicker{color:#ffb81c;font-weight:800;font-size:11px;letter-spacing:.06em;padding-right:34px;text-transform:uppercase}
+#b12s .st-card-top{display:flex;align-items:center;gap:14px;padding-bottom:10px;border-bottom:2px solid #ffb81c}
+#b12s .st-card-top img{width:62px;height:62px;object-fit:contain;background:#fff;border-radius:50%;padding:7px;box-shadow:0 0 0 3px #ffb81c;flex:none}
+#b12s .st-card-top h2{margin:0;font-size:21px;line-height:1.15;color:#fff}
+#b12s .st-card-top h2 .st-badge{font-size:12px;vertical-align:3px}
+#b12s .st-card .st-b-spot{background:#fff;color:#154734}
+#b12s .st-facts{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:6px}
+#b12s .st-facts div{font-size:11px;color:#d9e6dd}
+#b12s .st-facts b{display:block;font-size:15px;color:#fff}
+#b12s .st-card h4{color:#ffb81c;margin:2px 0 0;font-size:13px}
+#b12s .st-games{display:grid}
+#b12s .st-game{display:grid;grid-template-columns:78px minmax(0,1fr) auto;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid #ffffff26;font-size:13px}
+#b12s .st-game:last-child{border-bottom:0}
+#b12s .st-gdate{color:#ffdf85;font-weight:700;font-size:12px;line-height:1.2}
+#b12s .st-gdate small{display:block;font-weight:400;color:#d9e6dd;font-size:11px}
+#b12s .st-gopp{display:flex;align-items:center;gap:8px;min-width:0}
+#b12s .st-gopp img{width:30px;height:30px;object-fit:contain;background:#fff;border-radius:5px;padding:2px;flex:none}
+#b12s .st-gopp .st-ha{color:#d9e6dd;font-size:11px;width:16px;flex:none}
+#b12s .st-gname{font-weight:700;color:#fff;line-height:1.2}
+#b12s .st-gname i{font-style:normal;color:#ffdf85;font-weight:600;font-size:11px;margin-right:3px}
+#b12s .st-gnote{font-size:11px;color:#d9e6dd;line-height:1.2}
+#b12s .st-conf{display:inline-block;margin-left:5px;font-size:9.5px;font-weight:800;color:#154734;background:#ffb81c;border-radius:3px;padding:0 4px;vertical-align:1px}
+#b12s .st-gres{text-align:right;font-weight:800;white-space:nowrap;font-size:13px}
+#b12s .st-gres.w{color:#7ee2a2}#b12s .st-gres.l{color:#ff8a8a}#b12s .st-gres.t{color:#ffdf85}
+#b12s .st-gres.up{color:#fff;font-weight:600;font-size:12px}
+#b12s .st-gres.live{color:#ffb81c}
+#b12s .st-card .st-close{position:absolute;right:10px;top:10px;width:30px;height:30px;border:1px solid #ffffff70;border-radius:50%;background:transparent;color:#fff;font-size:14px;cursor:pointer}
+#b12s .st-card .st-back{justify-self:start;border:1px solid #ffffff70;background:transparent;color:#fff;font:700 12px 'Open Sans',Arial,sans-serif;padding:7px 12px;border-radius:7px;cursor:pointer}
+#b12s .st-card .st-msg{padding:16px 0;color:#d9e6dd}
+@container (max-width:460px){#b12s .st-game{grid-template-columns:60px minmax(0,1fr) auto;gap:8px}#b12s .st-card{padding:14px 12px}}
 #b12s .st-team img{width:clamp(28px,4.2cqw,40px);height:clamp(28px,4.2cqw,40px);object-fit:contain;flex:none}
 #b12s .st-name{font-size:clamp(14px,2cqw,18px);font-weight:700;color:#111;white-space:normal;line-height:1.15}
 #b12s tr.st-me{background:#fff8e6}
@@ -73,9 +117,9 @@
 <script>
 (() => {
 // ---- Settings (this is the only part that differs between the five standings pages) ----
-const CONFIG = {"id": "baseball", "title": "Big 12 Baseball Standings", "mode": "baseball", "subtitle": "Conference standings · Updated automatically", "espnPath": "baseball/college-baseball", "group": 44, "ties": false, "columns": ["conf", "cpct", "gb", "ovr", "home", "away", "streak"], "cutoff": null, "preseasonNote": "Big 12 play has not started yet. Teams are listed by overall record until conference series begin.", "footnote": "Conference records are counted from Big 12 series results (not midweek games or the Big 12 Tournament); teams with the same record are listed in ESPN's Big 12 order."};
+const CONFIG = {"id": "baseball", "title": "Big 12 Baseball Standings", "mode": "baseball", "subtitle": "Conference standings · Updated automatically", "espnPath": "baseball/college-baseball", "group": 44, "ties": false, "columns": ["conf", "cpct", "gb", "ovr", "home", "away", "streak"], "cutoff": null, "clinch": {"title": true, "spot": {"n": 12, "sym": "Q", "label": "Clinched a spot in the Big 12 Tournament (top 12)"}}, "preseasonNote": "Big 12 play has not started yet. Teams are listed by overall record until conference series begin.", "footnote": "Conference records are counted from Big 12 series results (not midweek games or the Big 12 Tournament); teams with the same record are listed in ESPN's Big 12 order."};
 // Increase the build number every time this file changes.
-const APP_BUILD = '1.1.1';
+const APP_BUILD = '1.2.0';
 const LOGO_BASE = 'logos/';            // same logo folder the transfer portal tracker uses
 const MY_TEAM = 'Baylor';              // row that gets highlighted, and the team in the header box
 const REFRESH_MINUTES = 5;             // re-checks ESPN this often while the page is open
@@ -126,10 +170,12 @@ function fromStandings(d) {
 // ---- Data: conference records worked out from each team's schedule --------
 // Baseball's feed has no conference W-L and soccer has no standings feed at all,
 // so these count the finished Big 12 vs Big 12 games on every team's schedule.
+const schedUrl = (id, season, post) => `${API}/site/v2/sports/${CONFIG.espnPath}/teams/${id}/schedule` +
+  '?' + [season ? 'season=' + season : '', post ? 'seasontype=3' : ''].filter(Boolean).join('&');
+const schedCache = {};   // team id -> regular-season schedule, reused by the schedule pop-up
 function loadSchedules(ids, season) {
-  const q = season ? '?season=' + season : '';
-  return Promise.all(ids.map(id => getJson(`${API}/site/v2/sports/${CONFIG.espnPath}/teams/${id}/schedule${q}`)
-    .then(d => ({ id, d })).catch(() => ({ id, d: null }))));
+  return Promise.all(ids.map(id => getJson(schedUrl(id, season))
+    .then(d => { schedCache[id] = d; return { id, d }; }).catch(() => ({ id, d: null }))));
 }
 function gamesFrom(scheds) {
   const games = new Map(), info = {};
@@ -141,7 +187,7 @@ function gamesFrom(scheds) {
       if (!c || games.has(ev.id)) return;
       const notes = (c.notes || []).map(n => n.headline || '').join(' ');
       games.set(ev.id, {
-        id: ev.id, date: new Date(ev.date), done: isDone(c), notes,
+        id: ev.id, date: new Date(ev.date), done: isDone(c), notes, neutral: !!c.neutralSite, pre: !!(c.status && c.status.type && c.status.type.state === 'pre'),
         post: /post/i.test((ev.seasonType && ev.seasonType.name) || '') || /tournament|championship|ncaa|regional|super/i.test(notes),
         sides: c.competitors.map(x => ({ id: x.team.id || x.id, score: score(x), winner: x.winner === true }))
       });
@@ -174,6 +220,7 @@ function buildSoccer(scheds) {
     if (!g.done) return;
     const conf = g.sides.length === 2 && g.sides.every(s => inConf.has(s.id)) && !g.post &&
       g.sides.every(s => T[s.id].cg < CONFIG.confGames);
+    if (conf) confGameIds.add(g.id);
     g.sides.forEach(s => {
       const t = T[s.id]; if (!t) return;
       const r = result(g, s.id); if (!r) return;
@@ -189,6 +236,7 @@ function buildSoccer(scheds) {
   });
   const loaded = scheds.filter(s => s.d).length;
   if (!loaded) throw new Error('No schedules loaded');
+  ids.forEach(id => { const t = T[id]; t.rem = Math.max(0, CONFIG.confGames - t.cg); });
   return { teams: ids.map(id => Object.assign(T[id], { streak: streakOf(T[id].form), pts: T[id].cw * 3 + T[id].ct })), partial: loaded < ids.length };
 }
 
@@ -196,18 +244,32 @@ function buildSoccer(scheds) {
 // (a single midweek game between two Big 12 teams is a non-conference game).
 function addBaseballConf(teams, scheds) {
   const { games } = gamesFrom(scheds);
-  const byId = {}; teams.forEach(t => { byId[t.id] = t; t.cw = 0; t.cl = 0; });
-  const conf = games.filter(g => g.done && !g.post && g.sides.length === 2 && g.sides.every(s => byId[s.id]));
+  const byId = {}; teams.forEach(t => { byId[t.id] = t; t.cw = 0; t.cl = 0; t.rem = 0; });
+  const conf = games.filter(g => (g.done || g.pre) && !g.post && g.sides.length === 2 && g.sides.every(s => byId[s.id]));
   const pairKey = g => g.sides.map(s => s.id).sort().join('|');
   conf.forEach(g => {
     const k = pairKey(g), day = 864e5;
     const series = conf.some(o => o !== g && pairKey(o) === k && Math.abs(o.date - g.date) <= 3 * day);
     const wd = new Date(g.date.getTime() - 6 * 3600e3).getUTCDay(); // day of week in Central time
     if (!series && wd >= 1 && wd <= 3) return;
+    confGameIds.add(g.id);
+    if (g.pre) { g.sides.forEach(s => { byId[s.id].rem++; }); return; }
     g.sides.forEach(s => { const r = result(g, s.id); if (r === 'W') byId[s.id].cw++; else if (r === 'L') byId[s.id].cl++; });
   });
 }
+// Basketball: Big 12 games still to play. Games against Big 12 teams at a neutral site (early-season
+// events) or in a tournament are not conference games; named rivalry games like the Sunflower Showdown are.
+function addRemaining(teams, scheds) {
+  const { games } = gamesFrom(scheds);
+  const byId = {}; teams.forEach(t => { byId[t.id] = t; t.rem = 0; });
+  games.forEach(g => {
+    if (g.post || g.neutral || g.sides.length !== 2 || !g.sides.every(s => byId[s.id])) return;
+    confGameIds.add(g.id);
+    if (g.pre) g.sides.forEach(s => { byId[s.id].rem++; });
+  });
+}
 
+const confGameIds = new Set();
 function seasonYear(label) { const m = String(label).match(/(\d{4})(?:-(\d{2}))?/); return m ? (m[2] ? +(m[1].slice(0, 2) + m[2]) : +m[1]) : null; }
 
 function loadData() {
@@ -216,6 +278,7 @@ function loadData() {
     return loadSchedules(Object.values(CONFIG.teams)).then(s => {
       const out = buildSoccer(s);
       const yr2 = (() => { const d = s.find(x => x.d && x.d.season); return d ? d.d.season.year : yr; })();
+      if (out.partial) out.teams.forEach(t => { t.rem = null; });
       return { teams: out.teams, season: String(yr2), partial: out.partial };
     });
   }
@@ -223,13 +286,22 @@ function loadData() {
   const season = CONFIG.mode === 'baseball' ? '&season=' + (now.getMonth() >= 6 ? yr + 1 : yr) : '';
   return getJson(`${API}/v2/sports/${CONFIG.espnPath}/standings?group=${CONFIG.group}${season}`).then(d => {
     const out = fromStandings(d);
-    if (CONFIG.mode !== 'baseball') return out;
+    if (CONFIG.mode !== 'baseball') {
+      if (!CONFIG.clinch || !CONFIG.clinch.title) return out;
+      // Basketball: each team's schedule says how many Big 12 games are left (for the clinch marks).
+      return loadSchedules(out.teams.map(t => t.id)).then(s => {
+        if (s.every(x => x.d)) addRemaining(out.teams, s); else out.teams.forEach(t => { t.rem = null; });
+        return out;
+      });
+    }
     const y = seasonYear(out.season);
     out.season = y ? String(y) : out.season;
+    out.year = y;
     return loadSchedules(out.teams.map(t => t.id), y).then(s => {
-      if (!s.some(x => x.d)) { out.teams.forEach(t => { t.cw = t.cl = 0; }); out.confMissing = true; return out; }
+      if (!s.some(x => x.d)) { out.teams.forEach(t => { t.cw = t.cl = 0; t.rem = null; }); out.confMissing = true; return out; }
       addBaseballConf(out.teams, s);
       out.partial = s.some(x => !x.d);
+      if (out.partial) out.teams.forEach(t => { t.rem = null; });
       return out;
     });
   });
@@ -296,7 +368,10 @@ function soccerTiebreak(group, table) {
 function order(teams) {
   const confStarted = teams.some(t => t.cw + t.cl + t.ct > 0);
   const list = teams.slice();
-  if (CONFIG.mode === 'soccer') {
+  if (CONFIG.mode === 'soccer' && !confStarted) {
+    list.sort((a, b) => pct(b.ow, b.ol, b.ot) - pct(a.ow, a.ol, a.ot) || b.ow - a.ow || a.name.localeCompare(b.name));
+    list.forEach((t, i) => { t.rank = i + 1; t.tied = false; });
+  } else if (CONFIG.mode === 'soccer') {
     list.sort((a, b) => b.pts - a.pts || a.name.localeCompare(b.name));
     const ordered = [];
     for (let i = 0; i < list.length;) {
@@ -316,7 +391,42 @@ function order(teams) {
     const lead = list[0];
     list.forEach(t => { const gb = ((lead.cw - t.cw) + (t.cl - lead.cl)) / 2; t.gb = gb <= 0 ? '—' : String(gb).replace('.5', '½'); });
   }
+  clinches(list, confStarted);
   return { list, confStarted };
+}
+
+// ---- Clinch marks ----------------------------------------------------------
+// Worked out from each team's best and worst possible finish (all remaining Big 12 games won or lost).
+// Tiebreakers are ignored: a mark only appears once it holds however every tie is broken.
+function clinches(list, confStarted) {
+  list.forEach(t => { t.clinch = ''; });
+  const c = CONFIG.clinch; if (!c) return;
+  if (c.bowl) list.forEach(t => { if (t.ow >= c.bowl) t.clinch = 'bowl'; });
+  if (!c.title || !confStarted || list.some(t => t.rem == null)) return;
+  const range = t => {
+    if (CONFIG.mode === 'soccer') return { lo: t.pts, hi: t.pts + 3 * t.rem };
+    const g = t.cw + t.cl + t.rem;
+    return g ? { lo: t.cw / g, hi: (t.cw + t.rem) / g } : { lo: 0, hi: 1 };
+  };
+  const r = new Map(list.map(t => [t, range(t)]));
+  list.forEach(t => {
+    const me = r.get(t).lo, others = list.filter(o => o !== t).map(o => r.get(o).hi);
+    if (others.every(h => h < me)) t.clinch = 'title';
+    else if (others.every(h => h <= me)) t.clinch = 'share';
+    else if (c.spot && others.filter(h => h >= me).length < c.spot.n) t.clinch = 'spot';
+  });
+}
+const CLINCH = {
+  title: { sym: '★', cls: 'title', text: () => 'Clinched the Big 12 regular-season title outright' },
+  share: { sym: '☆', cls: 'share', text: () => 'Clinched at least a share of the Big 12 regular-season title' },
+  spot:  { sym: () => CONFIG.clinch.spot.sym, cls: 'spot', text: () => CONFIG.clinch.spot.label },
+  bowl:  { sym: 'BE', cls: 'spot', text: () => 'Bowl eligible (6 or more wins)' }
+};
+const badge = k => { const b = CLINCH[k]; if (!b) return ''; const sym = typeof b.sym === 'function' ? b.sym() : b.sym;
+  return `<span class="st-badge st-b-${b.cls}" title="${esc(b.text())}">${esc(sym)}</span>`; };
+function clinchKeys() {
+  const c = CONFIG.clinch; if (!c) return [];
+  return c.bowl ? ['bowl'] : ['title', 'share'].concat(c.spot ? ['spot'] : []);
 }
 
 // ---- Columns ---------------------------------------------------------------
@@ -356,7 +466,7 @@ function headerHtml(o) {
   let box = '';
   const me = o && o.list.find(t => t.name === MY_TEAM);
   if (me) {
-    const place = o.confStarted ? (me.tied ? '<small style="font-size:.5em;color:#ffdf85">T-</small>' : '') + ordinal(me.rank) : '—';
+    const place = (me.tied ? '<small style="font-size:.5em;color:#ffdf85">T-</small>' : '') + ordinal(me.rank);
     const sub = CONFIG.mode === 'soccer' ? rec(me.cw, me.cl, me.ct) + ' · ' + me.pts + ' pts' : (o.confStarted ? rec(me.cw, me.cl) + ' Big 12' : rec(me.ow, me.ol, me.ot) + ' overall');
     box = `<div class="st-counters"><div class="st-counter"><span>BAYLOR</span><strong>${place}</strong><small>${esc(sub)}</small></div></div>`;
   }
@@ -375,20 +485,23 @@ function tableHtml(o) {
   const rows = o.list.map((t, i) => {
     const local = LOGO_BASE + slug(t.name) + '.png';
     const logo = `<img src="${esc(local)}" alt="" loading="lazy" onerror="if(this.dataset.f||!this.dataset.alt){this.style.visibility='hidden'}else{this.dataset.f=1;this.src=this.dataset.alt}" data-alt="${esc(t.espnLogo || '')}">`;
-    const rank = o.confStarted ? (t.tied ? 'T-' : '') + t.rank : '—';
+    const rank = (t.tied ? 'T-' : '') + t.rank;
     const cls = [t.name === MY_TEAM ? 'st-me' : '', cut && i === cut - 1 && i < o.list.length - 1 ? 'st-cut' : ''].filter(Boolean).join(' ');
-    return `<tr${cls ? ` class="${cls}"` : ''}><td class="st-rank">${rank}</td><td><div class="st-team">${logo}<span class="st-name">${esc(t.name)}</span></div></td>` +
+    return `<tr${cls ? ` class="${cls}"` : ''}><td class="st-rank">${rank}</td><td><button type="button" class="st-team" data-team="${esc(t.id)}" aria-label="${esc(t.name)} schedule and results">${logo}<span class="st-name">${esc(t.name)}${badge(t.clinch)}</span></button></td>` +
       cols.map(c => `<td class="${[hc(c).trim(), c.key ? 'st-key' : '', firstOfGroup.has(c.k) ? 'st-first' : ''].filter(Boolean).join(' ')}">${c.cell(t)}</td>`).join('') + '</tr>';
   }).join('');
   return `<table class="st-table"><thead>${head}</thead><tbody>${rows}</tbody></table>`;
 }
 function keyHtml(o) {
   const items = CONFIG.columns.map(k => `<div><dt>${esc(COLS[k].label)}</dt><dd>${esc(KEY_TEXT[k])}</dd></div>`);
+  clinchKeys().forEach(k => items.push(`<div><dt>${badge(k)}</dt><dd>${esc(CLINCH[k].text())}</dd></div>`));
   items.push(`<div><dt><span class="st-swatch me"></span></dt><dd>Baylor</dd></div>`);
+  items.push(`<div><dt><span class="st-tap">Tap</span></dt><dd>Tap a team for its schedule and results</dd></div>`);
   if (CONFIG.cutoff) items.push(`<div><dt><span class="st-swatch"></span></dt><dd>${esc(CONFIG.cutoff.label)}</dd></div>`);
   return `<div class="st-key-box"><h3>Key</h3><dl>${items.join('')}</dl></div>`;
 }
 function render() {
+  if (cardDialog) { pendingRender = true; return; } // the auto-refresh waits until the pop-up is closed
   const o = data ? order(data.teams) : null;
   let body;
   if (!data && loadError) body = `<div class="st-status">${esc(loadError)}</div>`;
@@ -405,6 +518,107 @@ function render() {
   reportHeight();
 }
 
+// ---- Team schedule pop-up ----------------------------------------------------
+let cardDialog = null, cardTrigger = null, cardTeam = null, pendingRender = false;
+const fmtDay = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', weekday: 'short' });
+const fmtMD = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', month: 'short', day: 'numeric' });
+const fmtTime = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', hour: 'numeric', minute: '2-digit' });
+const logoImg = (name, espn, cls) => `<img${cls ? ` class="${cls}"` : ''} src="${esc(LOGO_BASE + slug(name) + '.png')}" alt="" loading="lazy" onerror="if(this.dataset.f||!this.dataset.alt){this.style.visibility='hidden'}else{this.dataset.f=1;this.src=this.dataset.alt}" data-alt="${esc(espn || '')}">`;
+// Regular season plus postseason (bowls, conference and NCAA tournaments), oldest first.
+function teamGames(id) {
+  const season = data && data.year;
+  const reg = schedCache[id] ? Promise.resolve(schedCache[id]) : getJson(schedUrl(id, season)).then(d => (schedCache[id] = d));
+  const post = CONFIG.mode === 'soccer' ? Promise.resolve(null) : getJson(schedUrl(id, season, true)).catch(() => null);
+  return Promise.all([reg, post]).then(([a, b]) => {
+    const seen = new Set(), list = [];
+    [a, b].forEach(d => (d && d.events || []).forEach(ev => { if (!seen.has(ev.id)) { seen.add(ev.id); list.push(ev); } }));
+    return list.sort((x, y) => new Date(x.date) - new Date(y.date));
+  });
+}
+function gameRow(ev, id, confIds) {
+  const c = ev.competitions[0], me = c.competitors.find(x => (x.team.id || x.id) === id), op = c.competitors.find(x => x !== me);
+  if (!me || !op) return '';
+  const d = new Date(ev.date), st = c.status && c.status.type || {};
+  const ot = op.team, oname = ot.location || ot.shortDisplayName || ot.displayName || 'TBA';
+  const ologo = ot.logos && ot.logos[0] ? ot.logos[0].href : ot.logo;
+  const rank = op.curatedRank && op.curatedRank.current > 0 && op.curatedRank.current <= 25 ? op.curatedRank.current : 0;
+  const ha = c.neutralSite ? 'vs' : me.homeAway === 'home' ? 'vs' : 'at';
+  const notes = (c.notes || []).map(n => n.headline).filter(Boolean).join(' · ');
+  const isConf = confIds.has(ev.id) || (CONFIG.mode !== 'soccer' && CONFIG.mode !== 'baseball' && !c.neutralSite &&
+    !/tournament|championship/i.test(notes) && !/post/i.test(ev.seasonType && ev.seasonType.name || '') && data.teams.some(t => t.id === (ot.id || op.id)));
+  const sub = [notes, c.neutralSite && !notes ? 'Neutral site' : ''].filter(Boolean).join(' · ');
+  let res;
+  if (st.state === 'post' && st.completed) {
+    const g = { sides: c.competitors.map(x => ({ id: x.team.id || x.id, score: score(x), winner: x.winner === true })) };
+    const r = result(g, id) || '';
+    const ms = score(me), os = score(op);
+    res = `<div class="st-gres ${r.toLowerCase()}">${r} ${ms != null ? ms + '-' + os : ''}${st.shortDetail && /OT|PK|\(/.test(st.shortDetail) && !/^Final$/.test(st.shortDetail) ? ' <small>' + esc(st.shortDetail.replace(/^Final\s*\/?\s*/, '')) + '</small>' : ''}</div>`;
+  } else if (st.state === 'in') res = `<div class="st-gres live">LIVE ${score(me) != null ? score(me) + '-' + score(op) : ''}</div>`;
+  else if (st.state === 'post') res = `<div class="st-gres up">${esc(st.shortDetail || st.description || '')}</div>`;
+  else res = `<div class="st-gres up">${ev.timeValid === false || c.timeValid === false ? 'TBA' : esc(fmtTime.format(d))}</div>`;
+  return `<div class="st-game"><div class="st-gdate">${esc(fmtMD.format(d))}<small>${esc(fmtDay.format(d))}</small></div>
+    <div class="st-gopp"><span class="st-ha">${ha}</span>${logoImg(oname, ologo)}<div><div class="st-gname">${rank ? `<i>#${rank}</i>` : ''}${esc(oname)}${isConf ? '<span class="st-conf">BIG 12</span>' : ''}</div>${sub ? `<div class="st-gnote">${esc(sub)}</div>` : ''}</div></div>${res}</div>`;
+}
+function cardHtml(t, body) {
+  const o = order(data.teams), row = o.list.find(x => x.id === t.id) || t;
+  const place = (row.tied ? 'T-' : '') + row.rank;
+  const conf = CONFIG.mode === 'soccer' ? rec(row.cw, row.cl, row.ct) + ' · ' + row.pts + ' pts' : rec(row.cw, row.cl);
+  return `<div class="st-card"><div class="st-kicker">${esc((data.season ? data.season + ' ' : '') + CONFIG.title.replace(/ Standings$/, ''))} · Schedule &amp; Results</div>
+    <button type="button" class="st-close" aria-label="Close">✕</button>
+    <div class="st-card-top">${logoImg(t.name, t.espnLogo)}<div><h2>${esc(t.name)}${badge(row.clinch)}</h2>
+      <div class="st-facts"><div>Big 12 place<b>${esc(place)}</b></div><div>Big 12<b>${esc(conf)}</b></div><div>Overall<b>${esc(rec(row.ow, row.ol, row.ot))}</b></div>${row.streak ? `<div>Streak<b>${esc(row.streak)}</b></div>` : ''}</div>
+      ${row.clinch ? `<div class="st-gnote" style="margin-top:6px;color:#ffdf85">${esc(CLINCH[row.clinch].text())}</div>` : ''}</div></div>
+    <h4>Schedule &amp; Results</h4>${body}
+    <button type="button" class="st-back">Back to standings</button></div>`;
+}
+function openTeam(id, trigger) {
+  const t = data && data.teams.find(x => x.id === id); if (!t) return;
+  closeCard(false);
+  const ov = document.createElement('div');
+  ov.className = 'st-overlay';
+  ov.innerHTML = `<div class="st-modal" role="dialog" aria-modal="true" aria-label="${esc(t.name)} schedule and results">${cardHtml(t, '<div class="st-msg">Loading schedule…</div>')}</div>`;
+  ov.style.height = Math.max(root.scrollHeight, root.offsetHeight) + 'px';
+  root.appendChild(ov);
+  cardDialog = ov; cardTrigger = trigger || null; cardTeam = id;
+  root.querySelectorAll(':scope > header, :scope > .st-body, :scope > .st-foot').forEach(el => el.inert = true);
+  ov.addEventListener('click', e => { if (e.target === ov || e.target.closest('.st-close,.st-back')) closeCard(true); });
+  placeCard(ov.firstElementChild, trigger);
+  const btn = ov.querySelector('.st-close'); if (btn) btn.focus({ preventScroll: true });
+  teamGames(id).then(evs => {
+    if (cardDialog !== ov) return;
+    const rows = evs.map(ev => gameRow(ev, id, confGameIds)).join('');
+    ov.firstElementChild.innerHTML = cardHtml(t, rows ? `<div class="st-games">${rows}</div>` : '<div class="st-msg">No games scheduled yet.</div>');
+  }).catch(() => {
+    if (cardDialog === ov) ov.firstElementChild.innerHTML = cardHtml(t, '<div class="st-msg">The schedule could not load right now. Please try again.</div>');
+  }).then(() => { if (cardDialog === ov) { placeCard(ov.firstElementChild, trigger); const b = ov.querySelector('.st-close'); if (b) b.focus({ preventScroll: true }); } });
+}
+function closeCard(restoreFocus) {
+  if (!cardDialog) return;
+  cardDialog.remove(); cardDialog = null; cardTeam = null;
+  if (pendingRender) { pendingRender = false; render(); }
+  root.querySelectorAll(':scope > header, :scope > .st-body, :scope > .st-foot').forEach(el => el.inert = false);
+  if (restoreFocus && cardTrigger && document.contains(cardTrigger)) cardTrigger.focus({ preventScroll: true });
+  cardTrigger = null;
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && cardDialog) closeCard(true); });
+// Centre the pop-up in the part of the page the reader can see (or on the tapped row when embedded).
+function placeCard(m, trigger) {
+  const rootTop = root.getBoundingClientRect().top + window.scrollY;
+  let top, avail;
+  if (EMBED && trigger) {
+    const r = trigger.getBoundingClientRect();
+    avail = Math.min(window.screen && window.screen.availHeight || 800, 900);
+    top = r.top + window.scrollY + r.height / 2 - avail / 2;
+  } else { top = window.scrollY; avail = window.innerHeight; }
+  const pad = 16, topPad = EMBED ? 64 : 16;
+  top += topPad - pad; avail -= topPad - pad;
+  m.style.maxHeight = Math.max(260, avail - 2 * pad) + 'px';
+  const h = m.offsetHeight;
+  let y = top + Math.max(pad, (avail - h) / 2);
+  y = Math.min(y, root.scrollHeight + rootTop - h - pad);
+  m.style.top = Math.max(pad, y - rootTop) + 'px';
+}
+
 // ---- Loading and auto-refresh ------------------------------------------------
 function refresh() {
   if (loading) return;
@@ -413,7 +627,10 @@ function refresh() {
     .catch(() => { if (!data) loadError = 'The standings could not load right now. Please refresh the page.'; })
     .then(() => { loading = false; render(); });
 }
-root.addEventListener('click', e => { if (e.target.closest('[data-act="refresh"]')) refresh(); });
+root.addEventListener('click', e => {
+  if (e.target.closest('[data-act="refresh"]')) return refresh();
+  const t = e.target.closest('[data-team]'); if (t && !cardDialog) openTeam(t.dataset.team, t);
+});
 setInterval(() => { if (!document.hidden) refresh(); }, REFRESH_MINUTES * 60000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden && syncedAt && Date.now() - syncedAt > REFRESH_MINUTES * 60000) refresh(); });
 
