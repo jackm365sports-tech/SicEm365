@@ -16,6 +16,11 @@
 #blt27 .controls label{font-weight:700;color:#154734;font-size:13px}
 #blt27 .controls select{font-weight:700;min-width:230px}
 #blt27 .controls .spacer{flex:1}
+#blt27 .unit-toggle{display:inline-flex;border:2px solid #154734;border-radius:8px;overflow:hidden}
+#blt27 .unit-toggle button{border:0;border-radius:0;padding:7px 14px;font-weight:800;color:#154734;background:#fff}
+#blt27 .unit-toggle button.on{background:#154734;color:#fff}
+#blt27 .field .ghost{position:absolute;width:3.4cqw;height:3.4cqw;border:2px solid #ffffff70;background:#24603f;border-radius:50%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;color:#ffffffa0;font:800 clamp(7px,1cqw,11px) Arial,sans-serif;pointer-events:none}
+#blt27 .field .ghost-note{position:absolute;left:50%;transform:translateX(-50%);color:#ffffff90;font:700 clamp(8px,1.1cqw,12px) Arial,sans-serif;white-space:nowrap;pointer-events:none}
 #blt27 .hint{font-size:12px;color:#5d6b60;margin:0 0 10px}
 #blt27 .layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:12px;align-items:start}
 #blt27 .bench{border:1px solid #d6dfd4;border-radius:8px;background:#f5f8f5;display:flex;flex-direction:column;max-height:760px;min-height:0}
@@ -89,7 +94,7 @@
 <script data-baylor-lineup>
 (()=>{
 const root=document.getElementById('blt27');if(!root)return;
-const STORAGE_KEY='sicem365:blt27:lineup:v1';
+const STORAGE_KEY='sicem365:blt27:lineup:v2',LEGACY_KEY='sicem365:blt27:lineup:v1';
 const SICEM_LOGO='data:image/webp;base64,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';
 const ROSTER_SHEET_ID='1Xv6yp9b48O1bQMma5WVEcnYWsOTtZ07Qy0JuJiVHDH4',ROSTER_SHEET_GID='1555465011';
 const BUILT_IN=[
@@ -153,14 +158,80 @@ const BUILT_IN=[
 ["TE", "Tony Livingston", "", "356", "61.9", "20 REC; 244 YDS; 4 TD; 27 TGT; drop", "Out of eligibility", "6-6", "255"],
 ["RG", "Cooper Lovelace", "", "512", "57.0", "RG; 53.8 PBLK; 55.2 RBLK; 3 PEN", "Out of eligibility", "6-5", "313"],
 ["LT", "Kaden Sieracki", "", "862", "52.4", "LT; 68.1 PBLK; 50.2 RBLK; 11 PEN", "Out of eligibility", "6-9", "310"],
+["EDGE", "Garrick Ponder", "6Sr.", "488", "74.6", "5.5 SK; 32 PRS; 32 TKL; 2 PD; 2 FF; 22 STP; 22% MIS", "Returning", "6-2", "247"],
+["EDGE", "Ryan Davis", "5Sr.", "466", "63.6", "2.5 SK; 18 PRS; 25 TKL; 2 PD; 15 STP; 16% MIS", "Returning", "6-4", "251"],
+["NT", "Jamaal Whyce", "6Sr.", "329", "70.1", "1.5 SK; HIT; 6 HUR; 24 TKL; 14 STP", "Returning", "6-4", "301"],
+["NT", "Jackson Blackwell", "Jr.", "72", "59.5", "2 TKL; HUR; 2 STP", "Returning", "6-3", "314"],
+["DT", "Devonte Tezino", "6Sr.", "45", "64.2", "2 SK; HIT; 4 TKL; 4 STP", "Returning", "6-5", "284"],
+["DT", "Jae'lin Battle", "So.", "84", "61.9", "SK; 7 TKL; 4 STP", "Returning", "6-2", "303"],
+["MLB", "Kedrick Walker", "5Sr.", "272", "55.8", "35 TKL; FR; 12 PRS; 16 STP; 17% MIS", "Returning", "6-3", "236"],
+["MLB", "Kaleb Arterberry", "Jr.", "35", "83.8", "10 TKL; 2 STP; 0% MIS", "Returning", "6-3", "246"],
+["WLB", "Kaleb Burns", "Jr.", "424", "74.4", "49 TKL; 4.5 SK; 2 PD; FF; 14 PRS; 11 STP; 21% MIS", "Returning", "6-1", "224"],
+["WLB", "Kyland Reed", "Sr.", "448", "58.7", "53 TKL; 3 SK; FR; 5 PRS; 25 STP; 17% MIS", "Returning", "6-1", "222"],
+["WLB", "Anthony Crenshaw", "5Sr.", "46", "60.1", "2 TKL; SK; 3 STP; 0% MIS", "Returning", "6-0", "218"],
+["SS", "Jacob Redding", "5Sr.", "0", "", "Missed year with ACL injury", "Returning", "6-1", "198"],
+["SS", "Colby McCalister", "6Sr.", "449", "55.7", "34 TKL; 2 PD; FR; 10/22 REC/TGT; 12 STP; 2% MIS", "Returning", "5-10", "200"],
+["FS", "Micah Gifford", "5Sr.", "441", "78.3", "72 TKL; PD; 4 INT; 2 FF; 10/16 REC/TGT; 22 STP; 8% MIS", "Returning", "6-3", "205"],
+["FS", "Tyler Turner", "5Sr.", "499", "79.6", "37 TKL; 4 PD; FF; 2/6 REC/TGT; 8 STP; 23% MIS", "Returning", "6-0", "187"],
+["DE", "Jordan Mack", "5Sr.", "371", "72.7", "2.5 SK; 7 HIT; 16 HUR; 13 TKL; 5 STP", "Returning", "6-4", "277"],
+["DE", "Zavion Hardy", "5Sr.", "163", "73.3", "SK; 2 HIT; 7 HUR; 15 TKL; 7 STP", "Returning", "6-5", "281"],
+["DE", "Trent Thomas", "5Sr.", "130", "63.1", "TKL; 2 HUR; 2 STP", "Returning", "6-6", "259"],
+["CB", "Devon Jordan", "Sr.", "781", "80.1", "46 TKL; 5 PD; 5 INT; TD; 35/61 REC/TGT; 10% MIS", "Returning", "5-11", "183"],
+["CB", "LeVar Thornton", "5Sr.", "776", "63.3", "27 TKL; 12 PD; INT; 36/59 REC/TGT; 28% MIS", "Returning", "6-3", "182"],
+["CB", "Stilton McKelvey", "5Sr.", "61", "64.7", "5 TKL; 2 PD; 2 FR; 7/10 REC/TGT; 17% MIS", "Returning", "5-11", "178"],
+["NB", "Daniel Cobbs", "5Sr.", "547", "77.0", "40 TKL; 4.5 SK; 2 PD; 21/32 REC/TGT; 15 STP; 3% MIS", "Returning", "5-11", "199"],
+["NB", "Bo Onu", "Jr.", "413", "75.4", "31 TKL; 3.5 SK; 2 PD; FF; 17/24 REC/TGT; 17 STP; 19% MIS", "Returning", "6-0", "210"],
+["NB", "Leo Almanza", "Jr.", "37", "57.9", "2 TKL; 2/4 REC/TGT; 2 STP; 0% MIS", "Returning", "6-2", "192"],
+["SS", "Demetrius Dunlap", "Sr.", "", "", "50 TKL; 8 TFL; 1 SK; 6 PBU; 2 INT", "Incoming JUCO", "6-1", "200"],
+["SS", "Jordan Davis", "So.", "27", "72.2", "4 TKL; 1/4 REC/TGT; 4 STP; 0% MIS", "Returning", "6-2", "204"],
+["CB", "Calvin Simpson-Hunt", "5Sr.", "4", "60.1", "Special teams player", "Returning", "6-0", "209"],
+["MLB", "Trey Laurence", "5Sr.", "2", "30.1", "Walk-on", "Returning", "6-0", "220"],
+["DT", "Daemian Wimberly", "5Sr.", "3", "67.0", "", "Returning", "6-4", "263"],
+["EDGE", "Jaylin Jones", "Sr.", "0", "", "", "Returning", "6-6", "230"],
+["CB", "Kyler Beaty", "Sr.", "0", "", "Special teams player", "Returning", "6-2", "202"],
+["NT", "Aleki Manutai", "Sr.", "0", "", "", "Returning", "6-0", "280"],
+["DE", "Christopher Johnson", "Jr.", "0", "", "Former three-star; DE", "Returning", "6-3", "265"],
+["MLB", "JJ Shelton", "Jr.", "3", "82.3", "Former three-star", "Returning", "6-0", "204"],
+["FS", "Cole Redding", "Jr.", "0", "", "", "Returning", "5-10", "187"],
+["SS", "Demetrius Brisbon", "Jr.", "0", "", "Former three-star", "Returning", "5-11", "181"],
+["CB", "Kalique Cheeves", "Jr.", "0", "", "", "Returning", "6-1", "155"],
+["FS", "Colin Peacock", "Jr.", "0", "", "Special teams player", "Returning", "6-1", "206"],
+["CB", "Jamarion Richardson", "So.", "0", "", "Former three-star; missed year with injury", "Returning", "5-10", "162"],
+["WLB", "Jamarion Phillips", "So.", "6", "75.5", "Former three-star", "Returning", "6-0", "220"],
+["WLB", "Jahiem Porter", "So.", "0", "", "Former three-star", "Returning", "6-1", "245"],
+["EDGE", "Tyrone Morgan", "So.", "0", "", "Former three-star", "Returning", "6-3", "218"],
+["SS", "Devin Watkins", "Fr.", "", "", "3-star; NAT: 1278 / ST: 152; Poteet High School (Mesquite, TX)", "Incoming HS", "6-0", "180"],
+["FS", "Davontrae Kirkland", "Fr.", "", "", "3-star; NAT: 951 / ST: 109; University High School (Waco, TX)", "Incoming HS", "6-1", "190"],
+["DE", "Cadriann Olds", "Fr.", "", "", "3-star; NAT: 1455 / ST: 21; Booker T. Washington (Tulsa, OK); DE", "Incoming HS", "6-3", "260"],
+["EDGE", "Jake Venuto", "Fr.", "", "", "3-star; NAT: 1852 / ST: 224; Vandegrift (Austin, TX)", "Incoming HS", "6-3", "240"],
+["CB", "Arshawn Spann", "Fr.", "", "", "3-star; NAT: 1636 / ST: 201; Harker Heights High School; DB (projected CB)", "Incoming HS", "5-11.5", "165"],
+["SS", "Quincy Carter", "Fr.", "", "", "3-star; NAT: 1989 / ST: 249; Klein Oak High School (Spring, TX)", "Incoming HS", "6-3", "180"],
+["NT", "Hosea Wheeler", "", "409", "65.0", "1.5 SK; 8 HUR; 26 TKL; 19 STP", "Out of eligibility", "6-3", "306"],
+["DE", "Kamren Washington", "", "305", "62.2", "SK; 2 HIT; 6 HUR; 14 TKL; 5 STP", "Out of eligibility", "6-1", "281"],
+["DT", "Traevon Mitchell", "", "492", "83.5", "4 SK; 4 HIT; 20 HUR; 31 TKL; 23 STP", "Out of eligibility", "", ""],
+["DT", "Braylen Jackson", "", "24", "65.6", "N/A", "Out of eligibility", "6-4", "289"],
+["DE", "Kyler Jordan", "", "311", "73.5", "1.5 SK; HIT; 5 HUR; 16 TKL; 11 STP; DE", "Out of eligibility", "6-2", "251"],
+["MLB", "Travion Barnes", "", "529", "75.2", "86 TKL; 2 SK; PD; PRS; 27 STP; 11% MIS", "Out of eligibility", "6-0", "247"],
+["CB", "Reggie Bush II", "", "189", "60.9", "14 TKL; SK; 4 PD; INT; 13/19 REC/TGT; 13% MIS", "Out of eligibility", "6-0", "190"],
+["FS", "Devin Turner", "", "420", "62.8", "57 TKL; 2 SK; 2 PD; 13/27 REC/TGT; 15 STP; 11% MIS", "Out of eligibility", "6-2", "205"],
 ["LG", "Alessandro Lorenzetti", "", "0", "", "", "Out of eligibility", "6-5", "314"],
-["QB", "Cade Tessier", "", "", "", "", "Out of eligibility", "6-3", "219"]];
+["QB", "Cade Tessier", "", "", "", "", "Out of eligibility", "6-3", "219"],
+["FS", "Michael Allen", "", "", "", "", "Out of eligibility", "5-7", "180"],
+["CB", "Daniel Edeni", "", "", "", "", "Out of eligibility", "6-2", "203"],
+["FS", "Jad Darkazalli", "", "", "", "", "Out of eligibility", "6-0", "190"]];
 const OFFENSE=['QB','RB','WR','TE','LT','LG','C','RG','RT'];
 const OL=['LT','LG','C','RG','RT'];
 const ACTIVE=['Returning','Potential exit','Portal addition','Incoming HS','Incoming JUCO'];
-const group=pos=>OL.includes(pos)?'OL':pos;
-const COLORS={QB:'#ffb81c',RB:'#4f9d69',WR:'#2f6f9f',TE:'#8a5a9e',OL:'#59615c'};
-const ROLE_NAMES={QB:'Quarterback',RB:'Running back',WR:'Receiver',TE:'Tight end',OL:'Offensive line'};
+const DEFENSE=['EDGE','DE','DT','NT','MLB','WLB','CB','NB','SS','FS'];
+const DB_POS=['CB','NB','SS','FS'];
+const GROUP_OF={LT:'OL',LG:'OL',C:'OL',RG:'OL',RT:'OL',DE:'DL',DT:'DL',NT:'DL',MLB:'LB',WLB:'LB',SS:'S',FS:'S'};
+const group=pos=>GROUP_OF[pos]||pos;
+const UNIT_GROUPS={O:['QB','RB','WR','TE','OL'],D:['DL','EDGE','LB','CB','NB','S']};
+const COLORS={QB:'#ffb81c',RB:'#4f9d69',WR:'#2f6f9f',TE:'#8a5a9e',OL:'#59615c',DL:'#7a4b2a',EDGE:'#c0561a',LB:'#2f6f9f',CB:'#4f9d69',NB:'#8a5a9e',S:'#d49a00'};
+const ROLE_NAMES={QB:'Quarterback',RB:'Running back',WR:'Receiver',TE:'Tight end',OL:'Offensive line',DL:'Defensive line',EDGE:'Edge rusher',LB:'Linebacker',CB:'Cornerback',NB:'Nickelback',S:'Safety'};
+const GROUP_PLURAL={QB:'Quarterbacks',RB:'Running backs',WR:'Receivers',TE:'Tight ends',OL:'Offensive line',DL:'Defensive line',EDGE:'Edge rushers',LB:'Linebackers',CB:'Cornerbacks',NB:'Nickelbacks',S:'Safeties'};
+// A slot either lists the exact positions that fit it (defense) or takes a whole position group (offense).
+const fits=(p,s)=>s.accepts?s.accepts.includes(p.pos):group(p.pos)===s.role;
 
 // ---------- Formation library ----------
 // Coordinates are % of the field: x = sideline to sideline, y = downfield (top) to backfield (bottom).
@@ -181,9 +252,14 @@ const PERSONNEL={
  '21':{name:'21 Personnel',desc:'2 RB · 1 TE · 2 WR'},
  '22':{name:'22 Personnel',desc:'2 RB · 2 TE · 1 WR'},
  '23':{name:'23 Personnel',desc:'2 RB · 3 TE · 0 WR'},
- 'E':{name:'Empty',desc:'No running back · 5 eligibles spread out'}
+ 'E':{name:'Empty',desc:'No running back · 5 eligibles spread out'},
+ 'BASE':{name:'Base',desc:'4 DBs'},
+ '8M':{name:'8-Man Front',desc:'3 DBs'},
+ 'NICKEL':{name:'Nickel',desc:'5 DBs'},
+ 'DIME':{name:'Dime',desc:'6 DBs'},
+ 'QTR':{name:'Quarter',desc:'7 DBs'}
 };
-const F=(pers,id,name,qb,skill)=>({key:pers+'-'+id,pers,name,slots:[...LINE,qb,...skill]});
+const F=(pers,id,name,qb,skill)=>({key:pers+'-'+id,unit:'O',pers,name,slots:[...LINE,qb,...skill]});
 const FORMATIONS=[
  // 10 personnel
  F('10','doubles','Doubles (2x2)',QB_GUN,[wr('X',6,LOS),wr('H',19,OFF),wr('Y',81,OFF),wr('Z',94,LOS),RB_R]),
@@ -232,13 +308,48 @@ const FORMATIONS=[
  F('E','stack','Empty Stack',QB_GUN,[wr('X',10,LOS),wr('H',10,OFF),wr('F',71,OFF),wr('Y',88,OFF),wr('Z',88,LOS)]),
  F('E','te-trips','Empty Y-Trips (1 TE)',QB_GUN,[wr('X',6,LOS),wr('H',19,OFF),te('Y',69.8,LOS),wr('F',81,OFF),wr('Z',94,OFF)])
 ];
-const formationByKey=k=>FORMATIONS.find(f=>f.key===k)||FORMATIONS[1];
+
+// Defense: the offense's line is drawn faintly at the bottom; the strong (TE) side is screen right.
+// x positions follow techniques: 0 = over the center (50), 3-tech = guard's outside shoulder, 4i = tackle's inside shoulder, 5 = tackle's outside shoulder.
+const D_LOS=66,DLY=59,LBY=43,CBY=56,NBY=47,SY=24;
+const DS=(id,label,role,hint,accepts,x,y)=>({id,label,role,hint,accepts,x,y});
+const A={wde:['EDGE','DE'],sde:['DE','EDGE'],dt:['DT','NT','DE'],nt:['NT','DT'],dl:['DE','DT','NT','EDGE'],olb:['EDGE','WLB','MLB'],mike:['MLB','WLB'],will:['WLB','MLB'],sam:['WLB','MLB','EDGE'],cb:['CB','NB'],nb:['NB','CB','SS','FS'],ss:['SS','FS','NB'],fs:['FS','SS']};
+const de=(id,x,acc=A.wde,label='DE')=>DS(id,label,'EDGE','DE',acc,x,DLY);
+const dl=(id,label,x,acc=A.dl)=>DS(id,label,'DL',label,acc,x,DLY);
+const lb=(id,x,y=LBY,acc=id==='MIKE'?A.mike:id==='WILL'?A.will:A.sam)=>DS(id,id,'LB','LB',acc,x,y);
+const olb=(id,x,label='OLB')=>DS(id,label,'EDGE','OLB',A.olb,x,DLY);
+const nb=(id,x,y=NBY,label=id)=>DS(id,label,'NB','NB',A.nb,x,y);
+const CORNERS=(y=CBY)=>[DS('CB_L','CB','CB','CB',A.cb,6,y),DS('CB_R','CB','CB','CB',A.cb,94,y)];
+const TWO_HIGH=[DS('FS','FS','S','S',A.fs,34,SY),DS('SS','SS','S','S',A.ss,66,SY)];
+const SINGLE_HIGH=y=>DS('FS','FS','S','S',A.fs,50,y);
+const DF=(pkg,id,name,slots)=>({key:pkg+'-'+id,unit:'D',pers:pkg,name,slots});
+FORMATIONS.push(
+ // Base (4 DBs)
+ DF('BASE','43-over','4-3 Over',[de('DE_L',31),dl('NT','NT',46.5,A.nt),dl('DT_R','DT',59.6,A.dt),de('DE_R',68.5,A.sde),lb('WILL',35),lb('MIKE',52),lb('SAM',77),...CORNERS(),...TWO_HIGH]),
+ DF('BASE','43-under','4-3 Under',[de('DE_L',30,A.wde,'LEO'),dl('DT_L','DT',40.4,A.dt),dl('NT','NT',53.4,A.nt),de('DE_R',66.2,A.sde),DS('SAM','SAM','LB','LB',A.sam,74,DLY),lb('WILL',40),lb('MIKE',56),...CORNERS(),...TWO_HIGH]),
+ DF('BASE','34-okie','3-4 Okie',[olb('OLB_L',26),dl('DE_L','DE',39.8),dl('NT','NT',50,A.nt),dl('DE_R','DE',60.2),olb('OLB_R',74),lb('MIKE',44),lb('WILL',56,LBY,A.will),...CORNERS(),...TWO_HIGH]),
+ DF('BASE','46-bear','46 Bear',[de('DE_L',29),dl('DT_L','DT',40.4,A.dt),dl('NT','NT',50,A.nt),dl('DT_R','DT',59.6,A.dt),DS('SAM','SAM','LB','LB',A.sam,69,DLY),DS('JACK','JACK','EDGE','OLB',A.olb,77,DLY),lb('MIKE',46),DS('SS','SS','S','S',A.ss,60,LBY),...CORNERS(58),SINGLE_HIGH(18)]),
+ // 8-man front (3 DBs)
+ DF('8M','44-split','4-4 Split',[de('DE_L',30),dl('DT_L','DT',40.4,A.dt),dl('DT_R','DT',59.6,A.dt),de('DE_R',70,A.sde),lb('WILL',22,46,A.will),lb('MIKE',44),DS('BUCK','BUCK','LB','LB',A.will,56,LBY),lb('SAM',78,46),...CORNERS(38),SINGLE_HIGH(18)]),
+ // Nickel (5 DBs)
+ DF('NICKEL','425','4-2-5',[de('DE_L',30),dl('NT','NT',46.5,A.nt),dl('DT_R','DT',59.6,A.dt),de('DE_R',70,A.sde),lb('MIKE',44),lb('WILL',56,LBY,A.will),nb('NB',82),...CORNERS(),...TWO_HIGH]),
+ DF('NICKEL','335-stack','3-3-5 Stack',[dl('DE_L','DE',38),dl('NT','NT',50,A.nt),dl('DE_R','DE',62),lb('WILL',38,LBY,A.will),lb('MIKE',50),lb('SAM',62),nb('BANDIT',18),nb('SPUR',82),...CORNERS(),SINGLE_HIGH(20)]),
+ DF('NICKEL','335-tite','3-3-5 Tite',[dl('DE_L','DE',40),dl('NT','NT',50,A.nt),dl('DE_R','DE',60),DS('JACK','JACK','EDGE','OLB',A.olb,74,DLY),lb('MIKE',45),lb('WILL',55,LBY,A.will),nb('STAR',82),...CORNERS(),...TWO_HIGH]),
+ DF('NICKEL','245','2-4-5',[olb('OLB_L',28),dl('DT_L','DT',42,A.dt),dl('DT_R','DT',58,A.dt),olb('OLB_R',72),lb('MIKE',44),lb('WILL',56,LBY,A.will),nb('NB',82),...CORNERS(),...TWO_HIGH]),
+ // Dime (6 DBs)
+ DF('DIME','416','4-1-6',[de('DE_L',30),dl('NT','NT',46.5,A.nt),dl('DT_R','DT',59.6,A.dt),de('DE_R',70,A.sde),lb('MIKE',50),nb('DIME',18),nb('NB',82),...CORNERS(),...TWO_HIGH]),
+ DF('DIME','326','3-2-6',[dl('DE_L','DE',38),dl('NT','NT',50,A.nt),dl('DE_R','DE',62),lb('MIKE',44),lb('WILL',56,LBY,A.will),nb('DIME',18),nb('NB',82),...CORNERS(),...TWO_HIGH]),
+ // Quarter (7 DBs)
+ DF('QTR','317','3-1-7',[dl('DE_L','DE',38),dl('NT','NT',50,A.nt),dl('DE_R','DE',62),lb('MIKE',50),nb('DIME',18),nb('NB',82),nb('QTR',50,31),...CORNERS(),...TWO_HIGH])
+);
+const DEFAULT_FORMATION={O:'11-doubles',D:'NICKEL-425'};
+const formationByKey=(k,u=unit)=>FORMATIONS.find(f=>f.key===k&&f.unit===u)||FORMATIONS.find(f=>f.key===DEFAULT_FORMATION[u]);
 
 // ---------- Roster ----------
 function normalizedName(s){return String(s||'').normalize('NFKC').replace(/[’‘]/g,"'").trim().replace(/\s+/g,' ').toLowerCase();}
 const builtIn=()=>BUILT_IN.map(([pos,name,year,snaps,grade,stats,status,height,weight])=>({pos,name,year,snaps,grade,stats,status,height,weight}));
 let roster=builtIn(),syncState='Connecting to Google Sheets…';
-const activePlayers=()=>roster.filter(p=>OFFENSE.includes(p.pos)&&ACTIVE.includes(p.status));
+const activePlayers=(u=unit)=>roster.filter(p=>(u==='O'?OFFENSE:DEFENSE).includes(p.pos)&&ACTIVE.includes(p.status));
 const byKey=k=>roster.find(p=>normalizedName(p.name)===k);
 const keyOf=p=>normalizedName(p.name);
 const lastName=n=>{const parts=String(n).split(' ');const suf=/^(jr\.?|sr\.?|ii|iii|iv|v)$/i;let last=parts[parts.length-1];if(parts.length>2&&suf.test(last))last=parts[parts.length-2]+' '+last;return parts.length>1?last:n;};
@@ -248,9 +359,17 @@ const gradeClass=g=>g==null?'':g>=80?'g80':g>=70?'g70':g>=60?'g60':'';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 // ---------- State ----------
-let formationKey='11-doubles',assign={},filter='All',query='',selected=null,notice='';
-try{const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');if(saved){if(FORMATIONS.some(f=>f.key===saved.formation))formationKey=saved.formation;if(saved.assign&&typeof saved.assign==='object')assign=saved.assign;}}catch{}
-const save=()=>{try{localStorage.setItem(STORAGE_KEY,JSON.stringify({formation:formationKey,assign}))}catch{}};
+// Offense and defense each keep their own formation and lineup; formationKey/assign hold the unit on screen.
+let unit='O',formationKey=DEFAULT_FORMATION.O,assign={},filter='All',query='',selected=null,notice='';
+const lineups={O:{formation:DEFAULT_FORMATION.O,assign:{}},D:{formation:DEFAULT_FORMATION.D,assign:{}}};
+try{
+ const v2=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null'),v1=v2?null:JSON.parse(localStorage.getItem(LEGACY_KEY)||'null');
+ const load=(u,x)=>{if(!x)return;if(FORMATIONS.some(f=>f.unit===u&&f.key===x.formation))lineups[u].formation=x.formation;if(x.assign&&typeof x.assign==='object')lineups[u].assign=x.assign;};
+ if(v2){load('O',v2.O);load('D',v2.D);if(v2.unit==='D')unit='D';}else load('O',v1);
+}catch{}
+formationKey=lineups[unit].formation;assign=lineups[unit].assign;
+const save=()=>{lineups[unit]={formation:formationKey,assign};try{localStorage.setItem(STORAGE_KEY,JSON.stringify({unit,...lineups}))}catch{}};
+function switchUnit(u){if(u===unit)return;save();unit=u;formationKey=lineups[u].formation;assign=lineups[u].assign;filter='All';query='';selected=null;notice=u==='O'?'Offense':'Defense';save();}
 const formation=()=>formationByKey(formationKey);
 const slotOf=key=>Object.keys(assign).find(s=>assign[s]===key)||null;
 function pruneAssign(){const ids=new Set(formation().slots.map(s=>s.id));const ok=new Set(activePlayers().map(keyOf));for(const s of Object.keys(assign))if(!ids.has(s)||!ok.has(assign[s]))delete assign[s];}
@@ -271,10 +390,12 @@ function bench(key){const s=slotOf(key);if(s){delete assign[s];notice=`${byKey(k
 // move to the new formation's slots of the same role, in order. Anyone without a spot returns to the bench.
 function switchFormation(key){
  const old=formation(),next=formationByKey(key);
+ const oldRole=Object.fromEntries(old.slots.map(s=>[s.id,s.role]));
+ const nextAssign={},kept=new Set();
+ for(const s of next.slots)if(assign[s.id]&&oldRole[s.id]===s.role){nextAssign[s.id]=assign[s.id];kept.add(s.id);}
  const byRole={};
- for(const s of old.slots){if(!assign[s.id])continue;if(s.role==='OL'||s.role==='QB')continue;(byRole[s.role]=byRole[s.role]||[]).push(assign[s.id]);}
- const nextAssign={};
- for(const s of next.slots){if(s.role==='OL'||s.role==='QB'){if(assign[s.id])nextAssign[s.id]=assign[s.id];continue;}const q=byRole[s.role];if(q&&q.length)nextAssign[s.id]=q.shift();}
+ for(const s of old.slots){if(!assign[s.id]||kept.has(s.id))continue;(byRole[s.role]=byRole[s.role]||[]).push(assign[s.id]);}
+ for(const s of next.slots){if(nextAssign[s.id])continue;const q=byRole[s.role];if(q&&q.length)nextAssign[s.id]=q.shift();}
  const benched=Object.values(byRole).flat().length;
  assign=nextAssign;formationKey=key;selected=null;
  notice=`${PERSONNEL[next.pers].name} · ${next.name}`+(benched?` — ${benched} player${benched>1?'s':''} sent to the bench`:'');
@@ -287,7 +408,9 @@ function autoFill(){
  let n=0;
  for(const s of formation().slots){
   if(assign[s.id])continue;
-  let p=s.role==='OL'?(take(p=>p.pos===s.id)||take(p=>OL.includes(p.pos))):take(p=>group(p.pos)===s.role);
+   let p=null;
+   if(s.accepts){for(const pos of s.accepts)if((p=take(x=>x.pos===pos)))break;}
+  else p=s.role==='OL'?(take(p=>p.pos===s.id)||take(p=>OL.includes(p.pos))):take(p=>group(p.pos)===s.role);
   if(p){assign[s.id]=keyOf(p);n++;}
  }
  notice=n?`Filled ${n} spot${n>1?'s':''} from the depth chart`:'Every spot is already filled';save();
@@ -295,8 +418,8 @@ function autoFill(){
 
 function lineupText(){
  const f=formation(),pers=PERSONNEL[f.pers];
- const lines=[`My Baylor 2027 offense — ${pers.name} · ${f.name}`];
- for(const s of f.slots){const p=byKey(assign[s.id]);lines.push(`${s.label}: ${p?p.name+(group(p.pos)!==s.role?` (${p.pos})`:''):'—'}`);}
+ const lines=[`My Baylor 2027 ${unit==='O'?'offense':'defense'} — ${pers.name} · ${f.name}`];
+ for(const s of f.slots){const p=byKey(assign[s.id]);lines.push(`${s.label}: ${p?p.name+(!fits(p,s)?` (${p.pos})`:''):'—'}`);}
  const m=metrics();if(m.avg!=null)lines.push('',`Average PFF grade: ${m.avg.toFixed(1)} · 2026 snaps: ${m.snaps.toLocaleString()}`);
  lines.push('','Built with the SicEm365 Lineup Tester (fan-made, unofficial)');
  return lines.join('\n');
@@ -322,14 +445,25 @@ function personnelInfo(f,skill,rb,te){
  const actual=persCode(rb,te);
  return actual===target?{pers:actual,persNote:'Matches formation',persOff:false}:{pers:actual,persNote:`Formation calls for ${target}`,persOff:true};
 }
+const pkgName=n=>({3:'8-Man Front',4:'Base',5:'Nickel',6:'Dime',7:'Quarter'})[n]||`${n} DB`;
+function packageInfo(f,placed){
+ const target=PERSONNEL[f.pers].name;
+ if(placed.length<f.slots.length){
+  const open={};for(const s of f.slots)if(!assign[s.id]||!byKey(assign[s.id]))open[s.hint]=(open[s.hint]||0)+1;
+  const n=f.slots.length-placed.length;
+  return {pers:target,persNote:`${Object.entries(open).map(([r,c])=>`${c} ${r}`).join(', ')} spot${n>1?'s':''} open`,persOff:false};
+ }
+ const actual=pkgName(placed.filter(x=>DB_POS.includes(x.p.pos)).length);
+ return actual===target?{pers:actual,persNote:'Matches formation',persOff:false}:{pers:actual,persNote:`Formation calls for ${target}`,persOff:true};
+}
 function metrics(){
  const f=formation();const placed=f.slots.map(s=>({s,p:byKey(assign[s.id])})).filter(x=>x.p);
  const grades=placed.map(x=>gradeNum(x.p)).filter(g=>g!=null);
  const skill=placed.filter(x=>x.s.role!=='OL'&&x.s.role!=='QB');
  const rb=skill.filter(x=>x.p.pos==='RB').length,te=skill.filter(x=>x.p.pos==='TE').length;
  return {filled:placed.length,total:f.slots.length,avg:grades.length?grades.reduce((a,b)=>a+b,0)/grades.length:null,graded:grades.length,
-  snaps:placed.reduce((a,x)=>a+snapsNum(x.p),0),oop:placed.filter(x=>group(x.p.pos)!==x.s.role).length,
-  ...personnelInfo(f,skill,rb,te)};
+  snaps:placed.reduce((a,x)=>a+snapsNum(x.p),0),oop:placed.filter(x=>!fits(x.p,x.s)).length,
+  ...(f.unit==='D'?packageInfo(f,placed):personnelInfo(f,skill,rb,te))};
 }
 
 // ---------- JPEG export ----------
@@ -342,32 +476,35 @@ function fitText(ctx,text,maxW,weight,size,min){let s=size;do{ctx.font=`${weight
 async function downloadJpeg(){
  const f=formation(),pers=PERSONNEL[f.pers],m=metrics();
  const W=1200,HEAD=128,STRIP=86,FH=640,FOOT=64,H=HEAD+STRIP+FH+FOOT;
- const Y0=4,Y1=82; // slice of the on-screen field (in %) shown in the image
+ const [Y0,Y1]=unit==='O'?[4,82]:[10,84]; // slice of the on-screen field (in %) shown in the image
  const {canvas,ctx}=hiResCanvas(W,H);const green='#154734',dark='#292f2b',gold='#ffb81c';
  ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);
  // Header
  ctx.fillStyle=dark;ctx.fillRect(0,0,W,HEAD);ctx.fillStyle=gold;ctx.fillRect(0,HEAD-5,W,5);
  try{const logo=await loadLogo();ctx.drawImage(logo,W-136,14,104,97);}catch{}
  ctx.textBaseline='alphabetic';ctx.font='700 17px Arial, sans-serif';ctx.fillStyle='#ffe19b';ctx.fillText('SICEM365  /  BAYLOR 2027 LINEUP TESTER',34,40);
- ctx.fillStyle='#fff';ctx.fillText(fitText(ctx,`${f.pers==='E'?'':f.pers+' · '}${f.name}`,W-220,800,36,22),34,88);
+ ctx.fillStyle='#fff';ctx.fillText(fitText(ctx,`${unit==='O'?(f.pers==='E'?'':f.pers+' · '):'Defense · '}${f.name}`,W-220,800,36,22),34,88);
  ctx.font='600 16px Arial, sans-serif';ctx.fillStyle='#d6ddd7';ctx.fillText(`${pers.name} · ${pers.desc}`,34,113);
  // Metric strip
  ctx.fillStyle='#f4f6f3';ctx.fillRect(0,HEAD,W,STRIP);
- const stats=[[m.avg!=null?m.avg.toFixed(1):'—','AVG 2026 PFF GRADE'],[m.snaps.toLocaleString(),'2026 SNAPS ON FIELD'],[m.pers,('PERSONNEL · '+m.persNote).toUpperCase()],[`${m.filled}/${m.total}`,'PLAYERS PLACED']];
+ const stats=[[m.avg!=null?m.avg.toFixed(1):'—','AVG 2026 PFF GRADE'],[m.snaps.toLocaleString(),'2026 SNAPS ON FIELD'],[m.pers,((unit==='O'?'PERSONNEL · ':'PACKAGE · ')+m.persNote).toUpperCase()],[`${m.filled}/${m.total}`,'PLAYERS PLACED']];
  stats.forEach(([v,l],i)=>{const x=34+i*(W-68)/4;ctx.fillStyle=green;ctx.font='800 30px Arial, sans-serif';ctx.fillText(v,x,HEAD+46);ctx.fillStyle='#5b675f';ctx.font='700 12px Arial, sans-serif';ctx.fillText(l,x,HEAD+68);});
  // Field
  const FY=HEAD+STRIP;const fy=y=>FY+(y-Y0)/(Y1-Y0)*FH,fx=x=>x/100*W;
  for(let i=0;i<8;i++){ctx.fillStyle=i%2?'#235c3e':'#2a6646';ctx.fillRect(0,FY+i*FH/8,W,FH/8+1);}
  ctx.fillStyle='#ffffff40';for(let i=1;i<8;i++)ctx.fillRect(0,FY+i*FH/8-1,W,2);
  ctx.fillStyle='#ffffffa0';for(const hx of [31.25,68.75])for(let y=FY+8;y<FY+FH;y+=FH/32)ctx.fillRect(fx(hx)-6,y,12,2);
- const losY=fy(LOS-5.6);ctx.fillStyle='#3d8bff';ctx.fillRect(0,losY-2,W,4);
+ const losY=fy(losPct());ctx.fillStyle='#3d8bff';ctx.fillRect(0,losY-2,W,4);
+ if(unit==='D'){ctx.textAlign='center';ctx.strokeStyle='#ffffff80';ctx.lineWidth=2;ctx.font='800 12px Arial, sans-serif';ctx.fillStyle='#ffffffa8';
+  for(const [t,x] of GHOSTS){ctx.beginPath();ctx.arc(fx(x),fy(D_LOS+7),17,0,Math.PI*2);ctx.save();ctx.fillStyle='#24603f';ctx.fill();ctx.restore();ctx.stroke();ctx.fillText(t,fx(x),fy(D_LOS+7)+4);}
+  ctx.font='700 13px Arial, sans-serif';ctx.fillText('Offense · strong side (TE) to the right',W/2,fy(D_LOS+12)+10);ctx.textAlign='left';}
  ctx.fillStyle='#7a3e17';ctx.beginPath();ctx.ellipse(W/2,losY,12,7,0,0,Math.PI*2);ctx.fill();
  const CW=74,CH=84;
  for(const s of f.slots){
   const p=byKey(assign[s.id]),cx=fx(s.x),cy=fy(s.y),x=cx-CW/2,y=cy-CH/2;ctx.textAlign='center';
   if(!p){ctx.setLineDash([6,5]);ctx.strokeStyle='#ffffffb0';ctx.lineWidth=2;rrect(ctx,x,y,CW,CH,8);ctx.stroke();ctx.setLineDash([]);
-   ctx.fillStyle='#fff';ctx.font='900 18px Arial, sans-serif';ctx.fillText(s.label,cx,cy+2);ctx.font='700 11px Arial, sans-serif';ctx.fillStyle='#ffffffc0';ctx.fillText(s.role,cx,cy+18);ctx.textAlign='left';continue;}
-  const oop=group(p.pos)!==s.role,g=gradeNum(p);
+   ctx.fillStyle='#fff';ctx.font='900 18px Arial, sans-serif';ctx.fillText(s.label,cx,cy+2);ctx.font='700 11px Arial, sans-serif';ctx.fillStyle='#ffffffc0';ctx.fillText(s.hint||s.role,cx,cy+18);ctx.textAlign='left';continue;}
+  const oop=!fits(p,s),g=gradeNum(p);
   ctx.save();ctx.shadowColor='#0007';ctx.shadowBlur=10;ctx.shadowOffsetY=3;ctx.fillStyle='#fff';rrect(ctx,x,y,CW,CH,8);ctx.fill();ctx.restore();
   ctx.save();rrect(ctx,x,y,CW,CH,8);ctx.clip();ctx.fillStyle=COLORS[group(p.pos)];ctx.fillRect(x,y,CW,6);ctx.restore();
   if(oop){ctx.strokeStyle='#e46b1f';ctx.lineWidth=3;rrect(ctx,x,y,CW,CH,8);ctx.stroke();}
@@ -375,14 +512,14 @@ async function downloadJpeg(){
   ctx.font='900 12px Arial, sans-serif';const lw=Math.max(26,ctx.measureText(s.label).width+14);ctx.fillStyle=gold;rrect(ctx,cx-lw/2,y-11,lw,18,9);ctx.fill();ctx.fillStyle='#2f2200';ctx.fillText(s.label,cx,y+3);
   ctx.fillStyle='#13291f';ctx.fillText(fitText(ctx,lastName(p.name),CW-8,900,15,9),cx,y+33);
   ctx.fillStyle='#5b665f';ctx.font='700 10.5px Arial, sans-serif';ctx.fillText(fitText(ctx,`${p.pos}${p.year?' · '+p.year:''}`,CW-6,700,10.5,8),cx,y+50);
-  ctx.font='800 13px Arial, sans-serif';ctx.fillStyle=oop?'#b44a07':green;ctx.fillText(oop?`${p.pos} at ${s.role}`:(g!=null?g.toFixed(1):'NEW'),cx,y+70);
+  ctx.font='800 13px Arial, sans-serif';ctx.fillStyle=oop?'#b44a07':green;ctx.fillText(oop?`${p.pos} at ${s.hint||s.role}`:(g!=null?g.toFixed(1):'NEW'),cx,y+70);
   ctx.textAlign='left';
  }
  ctx.font='900 15px Arial, sans-serif';ctx.fillStyle='#ffffffd0';ctx.fillText(f.name.toUpperCase(),18,FY+FH-16);
  // Footer
  ctx.fillStyle=gold;ctx.fillRect(0,FY+FH,W,4);ctx.fillStyle='#56635a';ctx.font='600 14px Arial, sans-serif';
  ctx.fillText('Unofficial fan lineup · Grades and snaps from the 2026 season · Not an official Baylor depth chart',34,H-25);
- const name=`baylor-lineup-${f.key}.jpg`;
+ const name=`baylor-${unit==='O'?'offense':'defense'}-${f.key.toLowerCase()}.jpg`;
  canvas.toBlob(async blob=>{
   if(!blob){notice='Could not create the image';render();return;}
   // Inside a Claude artifact the frame cannot download directly; use its downloads capability.
@@ -406,45 +543,53 @@ function cardHTML(p){
 }
 function slotHTML(s){
  const k=assign[s.id],p=k&&byKey(k);const pos=`left:${s.x}%;top:${s.y}%`;
- if(!p)return `<div class="slot empty" style="${pos}" data-slot="${s.id}" role="button" tabindex="0" aria-label="Empty ${esc(s.label)} spot (${ROLE_NAMES[s.role]})"><span class="lbl">${esc(s.label)}</span><span class="role">${s.role}</span></div>`;
- const g=gradeNum(p),oop=group(p.pos)!==s.role,olSwap=!oop&&s.role==='OL'&&p.pos!==s.id;
+ if(!p)return `<div class="slot empty" style="${pos}" data-slot="${s.id}" role="button" tabindex="0" aria-label="Empty ${esc(s.label)} spot (${ROLE_NAMES[s.role]})"><span class="lbl">${esc(s.label)}</span><span class="role">${esc(s.hint||s.role)}</span></div>`;
+ const g=gradeNum(p),oop=!fits(p,s),olSwap=!oop&&s.role==='OL'&&p.pos!==s.id;
  return `<div class="slot filled${oop?' oop':''}${selected===k?' selected':''}" style="${pos};--c:${COLORS[group(p.pos)]}" data-slot="${s.id}" data-drag data-key="${esc(k)}" role="button" tabindex="0" aria-label="${esc(s.label)}: ${esc(p.name)}" title="${esc(p.name)} · ${esc(p.pos)} · ${esc(p.year)}${p.stats?'\n'+esc(p.stats):''}">
   <span class="lbl">${esc(s.label)}</span><span class="nm">${esc(lastName(p.name))}</span><span class="fn">${esc(p.pos)}${p.year?' · '+esc(p.year):''}</span>
-  ${oop?`<span class="oopt">⚠ ${esc(p.pos)} at ${s.role}</span>`:`<span class="gr">${g!=null?g.toFixed(1):(olSwap?'':'—')}${olSwap?(g!=null?' · ':'')+'from '+esc(p.pos):''}</span>`}
+  ${oop?`<span class="oopt">⚠ ${esc(p.pos)} at ${esc(s.hint||s.role)}</span>`:`<span class="gr">${g!=null?g.toFixed(1):(olSwap?'':'—')}${olSwap?(g!=null?' · ':'')+'from '+esc(p.pos):''}</span>`}
   <button type="button" class="x" data-remove="${esc(k)}" aria-label="Send ${esc(p.name)} to the bench">×</button></div>`;
+}
+// Line of scrimmage and ball; on defense, the offense's line is ghosted in for alignment.
+const GHOSTS=[['T',36.8],['G',43.4],['C',50],['G',56.6],['T',63.2],['Y',69.8]];
+const losPct=()=>unit==='O'?LOS-5.6:D_LOS;
+function fieldMarkings(){
+ const y=losPct();
+ return `<div class="los" style="top:${y}%"></div><div class="ball" style="left:50%;top:${y}%"></div>`+
+  (unit==='D'?GHOSTS.map(([t,x])=>`<div class="ghost" style="left:${x}%;top:${D_LOS+7}%">${t}</div>`).join('')+`<div class="ghost-note" style="top:${D_LOS+12}%">Offense · strong side (TE) to the right</div>`:'');
 }
 function render(){
  pruneAssign();
  const f=formation(),m=metrics(),pers=PERSONNEL[f.pers];
- const opts=Object.keys(PERSONNEL).map(code=>`<optgroup label="${esc(PERSONNEL[code].name)} — ${esc(PERSONNEL[code].desc)}">${FORMATIONS.filter(x=>x.pers===code).map(x=>`<option value="${x.key}"${x.key===formationKey?' selected':''}>${code==='E'?'':code+' · '}${esc(x.name)}</option>`).join('')}</optgroup>`).join('');
+ const opts=Object.keys(PERSONNEL).filter(code=>FORMATIONS.some(x=>x.unit===unit&&x.pers===code)).map(code=>`<optgroup label="${esc(PERSONNEL[code].name)} — ${esc(PERSONNEL[code].desc)}">${FORMATIONS.filter(x=>x.unit===unit&&x.pers===code).map(x=>`<option value="${x.key}"${x.key===formationKey?' selected':''}>${unit==='O'&&code!=='E'?code+' · ':''}${esc(x.name)}</option>`).join('')}</optgroup>`).join('');
  const q=normalizedName(query);
  const list=activePlayers().filter(p=>(filter==='All'||group(p.pos)===filter)&&(!q||normalizedName(p.name).includes(q)));
- const groups=['QB','RB','WR','TE','OL'].map(g=>{const ps=list.filter(p=>group(p.pos)===g);return ps.length?`<div class="group-label">${ROLE_NAMES[g]}s</div>${ps.map(cardHTML).join('')}`:''}).join('')||'<p class="hint">No players match.</p>';
+ const groups=UNIT_GROUPS[unit].map(g=>{const ps=list.filter(p=>group(p.pos)===g);return ps.length?`<div class="group-label">${GROUP_PLURAL[g]}</div>${ps.map(cardHTML).join('')}`:''}).join('')||'<p class="hint">No players match.</p>';
  const scrollTop=root.querySelector('.bench-list')?.scrollTop||0,fieldScroll=root.querySelector('.field-scroll')?.scrollLeft||0;
  const focusedSearch=document.activeElement&&document.activeElement.matches?.('#blt27 input[data-search]');
  root.classList.toggle('picking',!!selected);
- root.innerHTML=`<header><h2>Baylor 2027 Lineup Tester</h2><p>Pick a personnel package and formation, then drag players onto the field.</p></header>
+ root.innerHTML=`<header><h2>Baylor 2027 Lineup Tester</h2><p>Pick offense or defense and a formation, then drag players onto the field.</p></header>
  <div class="body">
-  <div class="controls"><label for="blt27-form">Formation</label><select id="blt27-form" data-formation>${opts}</select>
+  <div class="controls"><div class="unit-toggle" role="group" aria-label="Side of the ball">${['O','D'].map(u=>`<button type="button" data-unit="${u}" class="${unit===u?'on':''}" aria-pressed="${unit===u}">${u==='O'?'Offense':'Defense'}</button>`).join('')}</div><label for="blt27-form">Formation</label><select id="blt27-form" data-formation>${opts}</select>
    <span class="spacer"></span><button type="button" class="primary" data-autofill>Auto-fill starters</button><button type="button" data-clear>Clear field</button><button type="button" data-copy>Copy lineup</button><button type="button" data-jpeg>Download JPEG</button></div>
   <p class="hint">Drag a card onto a spot. On a phone, tap a player and then tap a spot, or press and hold to drag. Drop on a filled spot to replace or swap; drag off the field to bench.</p>
   <div class="layout">
    <aside class="bench" data-bench aria-label="Available players">
     <div class="bench-head"><input type="search" placeholder="Search players" value="${esc(query)}" data-search aria-label="Search players">
-     <div class="chips">${['All','QB','RB','WR','TE','OL'].map(c=>`<button type="button" data-filter="${c}" class="${filter===c?'on':''}">${c}</button>`).join('')}</div></div>
+     <div class="chips">${['All',...UNIT_GROUPS[unit]].map(c=>`<button type="button" data-filter="${c}" class="${filter===c?'on':''}">${c}</button>`).join('')}</div></div>
     <div class="bench-list">${groups}</div>
    </aside>
    <div class="main">
     <div class="metrics">
      <div class="metric"><b>${m.filled}/${m.total}</b><span>On the field</span></div>
-     <div class="metric${m.persOff?' warn':''}"><b>${esc(m.pers)}</b><span>Personnel · ${esc(m.persNote)}</span></div>
+     <div class="metric${m.persOff?' warn':''}"><b>${esc(m.pers)}</b><span>${unit==='O'?'Personnel':'Package'} · ${esc(m.persNote)}</span></div>
      <div class="metric"><b>${m.avg!=null?m.avg.toFixed(1):'—'}</b><span>Avg 2026 PFF grade${m.graded&&m.graded<m.filled?` (${m.graded} graded)`:''}</span></div>
      <div class="metric"><b>${m.snaps.toLocaleString()}</b><span>2026 snaps on field</span></div>
      <div class="metric${m.oop?' warn':''}"><b>${m.oop}</b><span>Out of position</span></div>
     </div>
     <div class="field-scroll"><div class="field" data-field>
      <div class="hash" style="left:31.25%"></div><div class="hash" style="left:68.75%"></div>
-     <div class="los" style="top:${LOS-5.6}%"></div><div class="ball" style="left:50%;top:${LOS-5.6}%"></div>
+     ${fieldMarkings()}
      ${f.slots.map(slotHTML).join('')}
      <div class="fname">${esc(f.name.toUpperCase())}</div><div class="fpers">${esc(pers.name)} · ${esc(pers.desc)}</div>
     </div></div>
@@ -463,6 +608,7 @@ root.addEventListener('click',e=>{
  if(suppressClick){suppressClick=false;return;}
  const t=e.target;
  const rm=t.closest('[data-remove]');if(rm){bench(rm.dataset.remove);if(selected===rm.dataset.remove)selected=null;render();return;}
+ const ub=t.closest('[data-unit]');if(ub){switchUnit(ub.dataset.unit);render();return;}
  if(t.closest('[data-autofill]')){autoFill();render();return;}
  if(t.closest('[data-clear]')){assign={};selected=null;notice='Field cleared';save();render();return;}
  if(t.closest('[data-copy]')){copyLineup();return;}
