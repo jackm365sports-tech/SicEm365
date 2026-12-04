@@ -1,0 +1,491 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<div id="blt27"></div>
+<style data-baylor-lineup>
+#blt27{font:14px Arial,sans-serif;color:#222;background:#fff;border:1px solid #ddd;border-radius:10px;overflow:hidden;width:100%;container-type:inline-size}
+#blt27 *{box-sizing:border-box}
+#blt27 header{background:#154734;color:#fff;padding:10px 14px;border-bottom:5px solid #ffb81c}
+#blt27 h2{margin:0;font-size:clamp(17px,3cqw,23px);color:#fff}
+#blt27 header p{margin:3px 0 0;font-size:12px;color:#d9e6dc}
+#blt27 .body{padding:12px}
+#blt27 button,#blt27 select,#blt27 input{font:inherit;padding:7px 9px;border:1px solid #c9d3ca;border-radius:6px;background:#fff;color:#222;max-width:100%}
+#blt27 button{cursor:pointer}
+#blt27 button.primary{background:#154734;border-color:#154734;color:#fff;font-weight:700}
+#blt27 button:focus-visible,#blt27 select:focus-visible,#blt27 input:focus-visible,#blt27 [tabindex]:focus-visible{outline:3px solid #ffb81c;outline-offset:2px}
+#blt27 .controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+#blt27 .controls label{font-weight:700;color:#154734;font-size:13px}
+#blt27 .controls select{font-weight:700;min-width:230px}
+#blt27 .controls .spacer{flex:1}
+#blt27 .hint{font-size:12px;color:#5d6b60;margin:0 0 10px}
+#blt27 .layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:12px;align-items:start}
+#blt27 .bench{border:1px solid #d6dfd4;border-radius:8px;background:#f5f8f5;display:flex;flex-direction:column;max-height:760px;min-height:0}
+#blt27 .bench.drop-ok{outline:3px dashed #ffb81c;outline-offset:-3px}
+#blt27 .bench-head{padding:8px;border-bottom:1px solid #d6dfd4;background:#fff;border-radius:8px 8px 0 0}
+#blt27 .bench-head input{width:100%;margin-bottom:6px}
+#blt27 .chips{display:flex;gap:4px;flex-wrap:wrap}
+#blt27 .chips button{padding:4px 8px;font-size:12px;font-weight:700;color:#154734}
+#blt27 .chips button.on{background:#154734;color:#fff;border-color:#154734}
+#blt27 .bench-list{overflow-y:auto;padding:6px 8px 10px;flex:1}
+#blt27 .group-label{font-size:11px;font-weight:900;letter-spacing:.06em;color:#154734;text-transform:uppercase;margin:8px 2px 4px}
+#blt27 .card{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #d6dfd4;border-left:5px solid var(--c);border-radius:7px;padding:7px 8px;margin-bottom:6px;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;box-shadow:0 1px 3px #0001;transition:transform .08s,box-shadow .08s}
+#blt27 .card:hover{box-shadow:0 2px 7px #15473426;transform:translateY(-1px)}
+#blt27 .card.selected{outline:3px solid #ffb81c;background:#fffaf0}
+#blt27 .card.placed{opacity:.55}
+#blt27 .card.dragging{opacity:.3}
+#blt27 .card .who{flex:1;min-width:0}
+#blt27 .card strong{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#blt27 .card small{display:block;color:#647067;font-size:11px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#blt27 .card .tag{display:inline-block;font-size:10px;font-weight:800;padding:1px 5px;border-radius:9px;background:#e4efe7;color:#154734;margin-top:3px}
+#blt27 .card .tag.onfield{background:#ffb81c;color:#3d2b00}
+#blt27 .grade{flex:none;min-width:38px;text-align:center;font-weight:900;font-size:13px;border-radius:6px;padding:4px 3px;background:#eef1ee;color:#55605a}
+#blt27 .grade.g80{background:#154734;color:#fff}#blt27 .grade.g70{background:#5d9c6d;color:#fff}#blt27 .grade.g60{background:#ffe6a3;color:#5a4100}
+#blt27 .grade span{display:block;font-size:8px;font-weight:700;opacity:.8}
+#blt27 .main{min-width:0}
+#blt27 .metrics{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+#blt27 .metric{flex:1;min-width:110px;background:#f2f5f2;border-radius:7px;padding:8px 10px}
+#blt27 .metric b{display:block;font-size:21px;color:#154734;line-height:1.1}
+#blt27 .metric span{font-size:11px;color:#56635a;font-weight:700}
+#blt27 .metric.warn b{color:#a0430a}
+#blt27 .field-scroll{overflow-x:auto;border-radius:9px;background:#154734}
+#blt27 .field{position:relative;min-width:520px;aspect-ratio:16/10;container-type:inline-size;background:
+ linear-gradient(#ffffff3d,#ffffff3d) 0 13.6%/100% 2px no-repeat,
+ repeating-linear-gradient(180deg,transparent 0,transparent calc(16.66% - 2px),#ffffff38 calc(16.66% - 2px),#ffffff38 16.66%),
+ repeating-linear-gradient(180deg,#2a6646 0,#2a6646 16.66%,#235c3e 16.66%,#235c3e 33.33%);border:3px solid #e7e9d8;border-radius:9px;overflow:hidden}
+#blt27 .field .hash{position:absolute;top:0;bottom:0;width:8px;background:repeating-linear-gradient(180deg,transparent 0,transparent calc(3.33% - 2px),#ffffffa0 calc(3.33% - 2px),#ffffffa0 3.33%);pointer-events:none}
+#blt27 .field .los{position:absolute;left:0;right:0;height:3px;background:#3d8bff;box-shadow:0 0 6px #3d8bffaa;pointer-events:none}
+#blt27 .field .ball{position:absolute;width:1.8cqw;height:1.1cqw;min-width:10px;min-height:6px;background:#7a3e17;border-radius:50%;transform:translate(-50%,-50%);border:1px solid #fff8;pointer-events:none}
+#blt27 .field .fname{position:absolute;left:10px;bottom:8px;color:#ffffffd0;font-weight:900;font-size:clamp(11px,1.6cqw,16px);letter-spacing:.04em;pointer-events:none;text-shadow:0 1px 2px #0008}
+#blt27 .field .fpers{position:absolute;right:10px;bottom:8px;color:#ffb81c;font-weight:900;font-size:clamp(11px,1.6cqw,16px);pointer-events:none;text-shadow:0 1px 2px #0008}
+#blt27 .slot{position:absolute;width:6.3cqw;min-height:7.8cqw;transform:translate(-50%,-50%);border-radius:7px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:clamp(8px,1.18cqw,12px);line-height:1.15;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;transition:transform .08s,box-shadow .08s}
+#blt27 .slot.empty{border:2px dashed #ffffffb0;background:#ffffff1a;color:#fff;cursor:pointer}
+#blt27 .slot.empty .lbl{font-weight:900;font-size:1.25em}
+#blt27 .slot.empty .role{font-size:.8em;opacity:.85}
+#blt27 .slot.filled{background:#fff;border:2px solid #fff;box-shadow:0 3px 7px #0006;cursor:grab;padding:3px 2px 4px;border-top:5px solid var(--c)}
+#blt27 .slot.filled .lbl{position:absolute;top:-1.9em;left:50%;transform:translateX(-50%);background:#ffb81c;color:#2f2200;font-weight:900;border-radius:9px;padding:0 .5em;font-size:.85em;white-space:nowrap}
+#blt27 .slot.filled .nm{font-weight:900;color:#13291f;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#blt27 .slot.filled .fn{color:#5b665f;font-size:.8em;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#blt27 .slot.filled .gr{font-weight:800;color:#154734;font-size:.85em}
+#blt27 .slot.filled.oop{border-color:#e46b1f;box-shadow:0 0 0 2px #e46b1f,0 3px 7px #0006}
+#blt27 .slot.filled .oopt{color:#b44a07;font-weight:900;font-size:.75em}
+#blt27 .slot .x{position:absolute;top:-7px;right:-7px;width:18px;height:18px;padding:0;border-radius:50%;border:1px solid #ccc;background:#fff;color:#555;font-size:11px;line-height:16px;font-weight:900;display:none}
+#blt27 .slot.filled:hover .x,#blt27 .slot.filled:focus-within .x,#blt27 .slot.filled.selected .x{display:block}
+#blt27 .slot.selected{outline:3px solid #ffb81c;outline-offset:2px}
+#blt27 .slot.target{transform:translate(-50%,-50%) scale(1.12);outline:3px solid #ffb81c;outline-offset:2px;background:#ffb81c40}
+#blt27 .slot.filled.target{background:#fff6dc}
+#blt27.picking .slot.empty{border-color:#ffb81c;background:#ffb81c2e}
+#blt27 .notice{margin-top:8px;font-size:12px;color:#154734;font-weight:700;min-height:16px}
+#blt27 .sync{font-size:11px;color:#6a766d;margin-top:8px}
+#blt27 .about{font-size:12px;color:#56635a;margin-top:6px}
+.blt27-ghost{position:fixed;left:0;top:0;z-index:99999;pointer-events:none;font:13px Arial,sans-serif;background:#fff;border:2px solid #ffb81c;border-radius:8px;padding:7px 10px;box-shadow:0 10px 24px #0005;transform:translate(-50%,-60%) rotate(-3deg);white-space:nowrap;color:#13291f}
+.blt27-ghost b{display:block}.blt27-ghost small{color:#5b665f}
+@container (max-width:760px){
+ #blt27 .layout{grid-template-columns:1fr}
+ #blt27 .bench{max-height:290px;order:2}
+ #blt27 .controls select{min-width:0;flex:1 1 70%}
+ #blt27 .controls .spacer{flex-basis:100%;height:0}
+ #blt27 .controls button{flex:1}
+}
+</style>
+<script data-baylor-lineup>
+(()=>{
+const root=document.getElementById('blt27');if(!root)return;
+const STORAGE_KEY='sicem365:blt27:lineup:v1';
+const ROSTER_SHEET_ID='1Xv6yp9b48O1bQMma5WVEcnYWsOTtZ07Qy0JuJiVHDH4',ROSTER_SHEET_GID='1555465011';
+const BUILT_IN=[
+["QB", "DJ Lagway", "Sr.", "755", "70.7", "2,561 YDS; 54.8%; 17 TD; 6 INT; 23 sacks; 120.6 RTG", "Returning", "6-3", "237"],
+["QB", "Nate Bennett", "Sr.", "150", "75.2", "581 YDS; 75.8%; 6 TD; 2 INT; 5 sacks; 180.3 RTG", "Returning", "6-1", "192"],
+["QB", "Edward Griffin", "Jr.", "23", "63.8", "19 YDS; 33.3%; 1 INT; 26.8 RTG", "Returning", "6-1", "213"],
+["RB", "Caden Knighten", "Jr.", "281", "75.8", "98 CAR; 514 YDS; 5.2 AVG; 6 TD", "Returning", "5-11", "211"],
+["RB", "Dawson Pendergrass", "5Sr.", "314", "72.1", "102 CAR; 371 YDS; 3.6 AVG; 2 TD", "Returning", "6-2", "225"],
+["RB", "Ryelan Morris", "So.", "167", "70.8", "74 CAR; 401 YDS; 5.4 AVG; 3 TD", "Returning", "5-10", "185"],
+["RB", "Michael Turner", "Jr.", "161", "62.2", "53 CAR; 240 YDS; 4.5 AVG", "Returning", "6-0", "215"],
+["WR", "Jadon Porter", "Sr.", "395", "63.2", "27 REC; 417 YDS; 2 TD; 45 TGT; 5 drops", "Returning", "6-1", "192"],
+["WR", "Dre’lon Miller", "Sr.", "241", "58.1", "10 REC; 147 YDS; TD; 21 TGT", "Returning", "6-0", "207"],
+["WR", "Taz Williams", "Jr.", "239", "59.8", "11 REC; 158 YDS; TD; 20 TGT; drop", "Returning", "6-0", "192"],
+["WR", "DeBraun Hampton", "Sr.", "128", "58.5", "5 REC; 55 YDS; 11 TGT; drop", "Returning", "5-10", "184"],
+["TE", "Hawkins Polley", "5Sr.", "220", "72.2", "11 REC; 155 YDS; TD; 18 TGT; drop", "Returning", "6-4", "256"],
+["TE", "Matthew Klopfenstein", "5Sr.", "372", "41.6", "10 REC; 50 YDS; 3 TD; 17 TGT; 2 drops", "Returning", "6-4", "248"],
+["RT", "Logan Moore", "5Sr.", "586", "58.6", "RT; 65.1 PBLK; 51.9 RBLK; 3 PEN", "Returning", "6-8", "296"],
+["LT", "Cole Rhett", "5Sr.", "366", "59.8", "RT/RG; 63.6 PBLK; 59.1 RBLK; 4 PEN", "Returning", "6-6", "348"],
+["C", "Koltin Sieracki", "Sr.", "831", "73.2", "C; 77.3 PBLK; 71.7 RBLK; 3 PEN", "Returning", "6-4", "317"],
+["RG", "Asher Hale", "Sr.", "573", "54.8", "RG; 69.3 PBLK; 53.2 RBLK; 7 PEN", "Returning", "6-5", "326"],
+["LG", "Nate Kibble", "Sr.", "770", "54.9", "LG; 62.8 PBLK; 48.8 RBLK; 1 PEN", "Returning", "6-3", "333"],
+["C", "Harrison Cluff", "Jr.", "96", "60.5", "C/RG; 67.1 PBLK; 57.8 RBLK", "Returning", "6-4", "315"],
+["QB", "Quinn Murphy", "So.", "0", "", "Former three-star", "Returning", "6-3", "209"],
+["RB", "Jacorey Watson", "Jr.", "3", "", "Former three-star", "Returning", "5-10", "195"],
+["RB", "HD Davis", "So.", "4", "", "Late addition after K-State coaching change", "Returning", "5-10", "200"],
+["WR", "London Smith", "So.", "12", "", "Former four-star", "Returning", "6-0", "211"],
+["WR", "Ashton Jones", "Jr.", "0", "", "Missed season with ACL injury; talented but did not play", "Returning", "6-5", "202"],
+["WR", "Chase Collier", "Jr.", "0", "", "Former three-star", "Returning", "6-1", "181"],
+["WR", "Davion Peters", "So.", "0", "", "Former three-star", "Returning", "5-9", "172"],
+["WR", "Ryne Shackelford", "5Sr.", "3", "", "", "Returning", "6-0", "186"],
+["WR", "Jackson Baird", "Sr.", "3", "", "", "Returning", "6-4", "198"],
+["WR", "Brody Day", "Jr.", "0", "", "", "Returning", "5-11", "188"],
+["WR", "Michael Johnson", "Sr.", "5", "", "", "Returning", "6-3", "207"],
+["TE", "Brody Wilhelm", "Jr.", "13", "", "Former three-star", "Returning", "6-5", "236"],
+["TE", "Parker Almanza", "So.", "12", "", "Former three-star", "Returning", "6-2", "245"],
+["TE", "Kai Wesley", "So.", "14", "", "", "Returning", "6-7", "252"],
+["RT", "Matthew Parker", "Jr.", "11", "", "Former three-star", "Returning", "6-7", "316"],
+["LT", "Cayden Tone", "5Sr.", "0", "", "Missed season with injury", "Returning", "6-5", "295"],
+["C", "Lawson Petty", "5Sr.", "19", "", "", "Returning", "6-2", "305"],
+["RG", "Keystone Allison", "5Sr.", "0", "", "", "Returning", "6-3", "317"],
+["RT", "Wyatt Swaner", "Sr.", "1", "", "", "Returning", "6-1", "287"],
+["LT", "Cameron Connor", "Sr.", "0", "", "", "Returning", "6-7", "306"],
+["RT", "Journey Tala", "Jr.", "0", "", "", "Returning", "6-3", "302"],
+["RG", "Jaydon Mendiola", "Jr.", "0", "", "", "Returning", "6-4", "308"],
+["LT", "David Roberts", "Jr.", "0", "", "Late addition from Dodge City CC", "Returning", "6-5", "341"],
+["LG", "Muyont’a Maxwell", "Jr.", "13", "", "Late addition from Iowa Western CC", "Returning", "6-4", "295"],
+["LG", "Donel Robinson", "So.", "0", "", "Former three-star", "Returning", "6-3", "308"],
+["QB", "Brice McCurdy", "Fr.", "", "", "3-star; NAT: 1305 / ST: 157; Robinson High School (Waco, TX)", "Incoming HS", "6-0", "205"],
+["QB", "Kyhlan Davis", "Fr.", "", "", "3-star; NAT: 2208 / ST: 275; C.E. King (Houston, TX)", "Incoming HS", "5-11.5", "205"],
+["RB", "Karece Hoyt", "Fr.", "", "", "4-star; NAT: 241 / ST: 36; Lone Star High School (Frisco, TX)", "Incoming HS", "6-1", "200"],
+["RB", "Dalton Walker", "Fr.", "", "", "3-star; NAT: 1236 / ST: 114; Elkhart High School", "Incoming HS", "", ""],
+["WR", "Dylan Medlock", "Fr.", "", "", "3-star; NAT: 1354 / ST: 165; Robinson High School", "Incoming HS", "5-11", "175"],
+["WR", "Josiah Morgan", "Fr.", "", "", "3-star; NAT: 918 / ST: 25; Ruston High School (Ruston, LA)", "Incoming HS", "6-0", "195"],
+["WR", "Ryan Taylor", "Fr.", "", "", "3-star; NAT: 1223 / ST: 142; Harker Heights High School", "Incoming HS", "5-10", "170"],
+["RG", "Ethan Boyd", "Fr.", "", "", "3-star; NAT: 2191 / ST: 272; Central High School (San Angelo, TX); IOL", "Incoming HS", "6-4", "302"],
+["LG", "Hudson Whitenight", "Fr.", "", "", "3-star; NAT: 1949 / ST: 236; Dripping Springs High School; IOL", "Incoming HS", "6-4", "270"],
+["C", "Chase Allen", "Fr.", "", "", "3-star; NAT: 2241 / ST: 276; Bridgeland High School (Cypress, TX); IOL", "Incoming HS", "6-2", "295"],
+["WR", "Gavin Freeman", "", "808", "74.7", "90 REC; 991 YDS; 3 TD; 129 TGT; 7 drops", "Out of eligibility", "5-9", "181"],
+["WR", "Louis Brown IV", "", "608", "63.9", "27 REC; 419 YDS; 3 TD; 58 TGT", "Out of eligibility", "6-2", "206"],
+["WR", "Jayden McGowan", "", "281", "71.5", "18 REC; 352 YDS; 5 TD; 37 TGT", "Out of eligibility", "5-7", "187"],
+["TE", "Tony Livingston", "", "356", "61.9", "20 REC; 244 YDS; 4 TD; 27 TGT; drop", "Out of eligibility", "6-6", "255"],
+["RG", "Cooper Lovelace", "", "512", "57.0", "RG; 53.8 PBLK; 55.2 RBLK; 3 PEN", "Out of eligibility", "6-5", "313"],
+["LT", "Kaden Sieracki", "", "862", "52.4", "LT; 68.1 PBLK; 50.2 RBLK; 11 PEN", "Out of eligibility", "6-9", "310"],
+["LG", "Alessandro Lorenzetti", "", "0", "", "", "Out of eligibility", "6-5", "314"],
+["QB", "Cade Tessier", "", "", "", "", "Out of eligibility", "6-3", "219"]];
+const OFFENSE=['QB','RB','WR','TE','LT','LG','C','RG','RT'];
+const OL=['LT','LG','C','RG','RT'];
+const ACTIVE=['Returning','Potential exit','Portal addition','Incoming HS','Incoming JUCO'];
+const group=pos=>OL.includes(pos)?'OL':pos;
+const COLORS={QB:'#ffb81c',RB:'#4f9d69',WR:'#2f6f9f',TE:'#8a5a9e',OL:'#59615c'};
+const ROLE_NAMES={QB:'Quarterback',RB:'Running back',WR:'Receiver',TE:'Tight end',OL:'Offensive line'};
+
+// ---------- Formation library ----------
+// Coordinates are % of the field: x = sideline to sideline, y = downfield (top) to backfield (bottom).
+// Every formation keeps exactly two eligible players on the line of scrimmage, so 7 are on the line.
+const LOS=20,OFF=33,GUN=50,UC=37,FBY=53,TBY=71,ACE=64;
+const S=(id,label,role,x,y)=>({id,label,role,x,y});
+const LINE=[S('LT','LT','OL',36.8,LOS),S('LG','LG','OL',43.4,LOS),S('C','C','OL',50,LOS),S('RG','RG','OL',56.6,LOS),S('RT','RT','OL',63.2,LOS)];
+const QB_GUN=S('QB','QB','QB',50,GUN),QB_UC=S('QB','QB','QB',50,UC),QB_PISTOL=S('QB','QB','QB',50,44);
+const RB_L=S('RB','RB','RB',41,GUN),RB_R=S('RB','RB','RB',59,GUN),RB_ACE=S('RB','RB','RB',50,ACE),RB_PISTOL=S('RB','RB','RB',50,64);
+const FB_I=S('FB','FB','RB',50,FBY),TB_I=S('RB','TB','RB',50,TBY);
+const wr=(id,x,y)=>S(id,id,'WR',x,y),te=(id,x,y)=>S(id,id,'TE',x,y);
+const PERSONNEL={
+ '10':{name:'10 Personnel',desc:'1 RB · 0 TE · 4 WR'},
+ '11':{name:'11 Personnel',desc:'1 RB · 1 TE · 3 WR'},
+ '12':{name:'12 Personnel',desc:'1 RB · 2 TE · 2 WR'},
+ '13':{name:'13 Personnel',desc:'1 RB · 3 TE · 1 WR'},
+ '20':{name:'20 Personnel',desc:'2 RB · 0 TE · 3 WR'},
+ '21':{name:'21 Personnel',desc:'2 RB · 1 TE · 2 WR'},
+ '22':{name:'22 Personnel',desc:'2 RB · 2 TE · 1 WR'},
+ '23':{name:'23 Personnel',desc:'2 RB · 3 TE · 0 WR'},
+ 'E':{name:'Empty',desc:'No running back · 5 eligibles spread out'}
+};
+const F=(pers,id,name,qb,skill)=>({key:pers+'-'+id,pers,name,slots:[...LINE,qb,...skill]});
+const FORMATIONS=[
+ // 10 personnel
+ F('10','doubles','Doubles (2x2)',QB_GUN,[wr('X',6,LOS),wr('H',19,OFF),wr('Y',81,OFF),wr('Z',94,LOS),RB_R]),
+ F('10','trips','Trips (3x1)',QB_GUN,[wr('X',6,LOS),wr('Y',71,OFF),wr('H',82,OFF),wr('Z',94,LOS),RB_L]),
+ F('10','bunch','Bunch Trips',QB_GUN,[wr('X',6,LOS),wr('Z',77,LOS),wr('H',71.5,OFF),wr('Y',82.5,OFF),RB_L]),
+ F('10','stack','Double Stack',QB_GUN,[wr('X',10,LOS),wr('H',10,OFF),wr('Y',90,OFF),wr('Z',90,LOS),RB_R]),
+ // 11 personnel
+ F('11','doubles','Doubles (2x2)',QB_GUN,[wr('X',6,LOS),wr('H',19,OFF),te('Y',69.8,LOS),wr('Z',94,OFF),RB_L]),
+ F('11','trips','Trips (Y attached)',QB_GUN,[wr('X',6,LOS),te('Y',69.8,LOS),wr('H',81,OFF),wr('Z',94,OFF),RB_L]),
+ F('11','trips-open','Trips Open (Y backside)',QB_GUN,[te('Y',30.2,LOS),wr('H',71,OFF),wr('Z',82,OFF),wr('X',94,LOS),RB_R]),
+ F('11','bunch','Bunch Trips',QB_GUN,[wr('X',6,LOS),te('Y',77,LOS),wr('H',71.5,OFF),wr('Z',82.5,OFF),RB_L]),
+ F('11','stack','Stack',QB_GUN,[wr('H',10,OFF),te('Y',30.2,LOS),wr('X',88,LOS),wr('Z',88,OFF),RB_R]),
+ F('11','pistol','Pistol Doubles',QB_PISTOL,[wr('X',6,LOS),wr('H',19,OFF),te('Y',69.8,LOS),wr('Z',94,OFF),RB_PISTOL]),
+ // 12 personnel
+ F('12','doubles','Doubles / Ace (2x2)',QB_UC,[wr('X',6,OFF),te('Y',30.2,LOS),te('U',69.8,LOS),wr('Z',94,OFF),RB_ACE]),
+ F('12','trips','Trips (Y + U wing)',QB_GUN,[wr('X',6,LOS),te('Y',69.8,LOS),te('U',75,OFF),wr('Z',94,OFF),RB_L]),
+ F('12','bunch','Bunch Trips',QB_GUN,[wr('X',6,LOS),te('Y',77,LOS),te('U',71.5,OFF),wr('Z',82.5,OFF),RB_L]),
+ F('12','stack','Stack',QB_GUN,[te('Y',30.2,LOS),te('U',69.8,LOS),wr('X',86,OFF),wr('Z',86,46),RB_L]),
+ // 13 personnel
+ F('13','doubles','Doubles (Wing)',QB_UC,[wr('X',6,OFF),te('Y',30.2,LOS),te('U',69.8,LOS),te('F',75,OFF),RB_ACE]),
+ F('13','trips','Trips (TE Wing)',QB_UC,[te('Y',30.2,LOS),te('U',69.8,LOS),te('F',75,OFF),wr('X',94,OFF),RB_ACE]),
+ F('13','bunch','Bunch Trips',QB_UC,[te('Y',30.2,LOS),te('U',77,LOS),te('F',71.5,OFF),wr('X',82.5,OFF),RB_ACE]),
+ F('13','stack','Stack',QB_GUN,[te('Y',30.2,LOS),te('U',69.8,LOS),te('F',84,OFF),wr('X',84,46),RB_L]),
+ // 20 personnel
+ F('20','doubles','Doubles (RB in slot)',QB_GUN,[wr('X',6,LOS),wr('H',19,OFF),S('F','F','RB',81,OFF),wr('Z',94,LOS),RB_L]),
+ F('20','trips','Trips (RB as #3)',QB_GUN,[wr('X',6,LOS),S('F','F','RB',71,OFF),wr('H',82,OFF),wr('Z',94,LOS),RB_L]),
+ F('20','bunch','Bunch Trips',QB_GUN,[wr('X',6,LOS),wr('Z',77,LOS),S('F','F','RB',71.5,OFF),wr('H',82.5,OFF),RB_L]),
+ F('20','stack','Stack (Split Backs)',QB_GUN,[wr('X',10,LOS),wr('H',10,OFF),wr('Z',94,LOS),RB_L,S('F','F','RB',59,GUN)]),
+ // 21 personnel
+ F('21','doubles','Pro I (Doubles)',QB_UC,[wr('X',6,LOS),te('Y',69.8,LOS),wr('Z',94,OFF),FB_I,TB_I]),
+ F('21','trips','Trips (H-back wing)',QB_GUN,[te('Y',30.2,LOS),S('F','F','RB',71,OFF),wr('Z',82,OFF),wr('X',94,LOS),RB_L]),
+ F('21','bunch','Bunch Trips',QB_GUN,[wr('X',6,LOS),te('Y',77,LOS),S('F','F','RB',71.5,OFF),wr('Z',82.5,OFF),RB_L]),
+ F('21','stack','I-Form Stack',QB_UC,[wr('X',8,LOS),wr('Z',8,OFF),te('Y',69.8,LOS),FB_I,TB_I]),
+ // 22 personnel
+ F('22','doubles','Twin TE I (Doubles)',QB_UC,[wr('X',6,OFF),te('Y',30.2,LOS),te('U',69.8,LOS),FB_I,TB_I]),
+ F('22','trips','Heavy Trips',QB_UC,[wr('X',6,LOS),te('Y',69.8,LOS),te('U',75,OFF),S('F','F','RB',82,OFF),RB_ACE]),
+ F('22','bunch','Bunch Trips',QB_GUN,[wr('X',6,LOS),te('Y',77,LOS),te('U',71.5,OFF),S('F','F','RB',82.5,OFF),RB_L]),
+ F('22','stack','I-Form Stack',QB_UC,[te('Y',30.2,LOS),te('U',82,LOS),wr('X',82,OFF),FB_I,TB_I]),
+ // 23 personnel
+ F('23','jumbo','Jumbo (Goal Line)',QB_UC,[te('Y',30.2,LOS),te('U',69.8,LOS),te('F',75,OFF),FB_I,TB_I]),
+ F('23','doubles','Double Wing',QB_UC,[te('Y',30.2,LOS),te('F',25,OFF),te('U',69.8,LOS),S('H','H','RB',75,OFF),RB_ACE]),
+ F('23','bunch','Bunch (Tight)',QB_UC,[te('Y',30.2,LOS),te('U',77,LOS),te('F',71.5,OFF),S('H','H','RB',82.5,OFF),RB_ACE]),
+ // Empty
+ F('E','trips','Empty Trips (3x2)',QB_GUN,[wr('X',6,LOS),wr('H',19,OFF),wr('F',71,OFF),wr('Y',82,OFF),wr('Z',94,LOS)]),
+ F('E','bunch','Empty Bunch',QB_GUN,[wr('X',6,LOS),wr('H',19,OFF),wr('Z',77,LOS),wr('F',71.5,OFF),wr('Y',82.5,OFF)]),
+ F('E','stack','Empty Stack',QB_GUN,[wr('X',10,LOS),wr('H',10,OFF),wr('F',71,OFF),wr('Y',88,OFF),wr('Z',88,LOS)]),
+ F('E','te-trips','Empty Y-Trips (1 TE)',QB_GUN,[wr('X',6,LOS),wr('H',19,OFF),te('Y',69.8,LOS),wr('F',81,OFF),wr('Z',94,OFF)])
+];
+const formationByKey=k=>FORMATIONS.find(f=>f.key===k)||FORMATIONS[1];
+
+// ---------- Roster ----------
+function normalizedName(s){return String(s||'').normalize('NFKC').replace(/[’‘]/g,"'").trim().replace(/\s+/g,' ').toLowerCase();}
+const builtIn=()=>BUILT_IN.map(([pos,name,year,snaps,grade,stats,status,height,weight])=>({pos,name,year,snaps,grade,stats,status,height,weight}));
+let roster=builtIn(),syncState='Connecting to Google Sheets…';
+const activePlayers=()=>roster.filter(p=>OFFENSE.includes(p.pos)&&ACTIVE.includes(p.status));
+const byKey=k=>roster.find(p=>normalizedName(p.name)===k);
+const keyOf=p=>normalizedName(p.name);
+const lastName=n=>{const parts=String(n).split(' ');const suf=/^(jr\.?|sr\.?|ii|iii|iv|v)$/i;let last=parts[parts.length-1];if(parts.length>2&&suf.test(last))last=parts[parts.length-2]+' '+last;return parts.length>1?last:n;};
+const gradeNum=p=>{const g=parseFloat(p.grade);return Number.isFinite(g)?g:null;};
+const snapsNum=p=>{const s=parseInt(String(p.snaps).replace(/,/g,''),10);return Number.isFinite(s)?s:0;};
+const gradeClass=g=>g==null?'':g>=80?'g80':g>=70?'g70':g>=60?'g60':'';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// ---------- State ----------
+let formationKey='11-doubles',assign={},filter='All',query='',selected=null,notice='';
+try{const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');if(saved){if(FORMATIONS.some(f=>f.key===saved.formation))formationKey=saved.formation;if(saved.assign&&typeof saved.assign==='object')assign=saved.assign;}}catch{}
+const save=()=>{try{localStorage.setItem(STORAGE_KEY,JSON.stringify({formation:formationKey,assign}))}catch{}};
+const formation=()=>formationByKey(formationKey);
+const slotOf=key=>Object.keys(assign).find(s=>assign[s]===key)||null;
+function pruneAssign(){const ids=new Set(formation().slots.map(s=>s.id));const ok=new Set(activePlayers().map(keyOf));for(const s of Object.keys(assign))if(!ids.has(s)||!ok.has(assign[s]))delete assign[s];}
+
+function place(key,slotId){
+ const prev=slotOf(key),occupant=assign[slotId];
+ if(prev===slotId)return;
+ if(prev)delete assign[prev];
+ if(occupant&&prev)assign[prev]=occupant; // swap two players already on the field
+ assign[slotId]=key;
+ const p=byKey(key),slot=formation().slots.find(s=>s.id===slotId);
+ notice=p&&slot?`${p.name} → ${slot.label}`+(occupant&&occupant!==key?(prev?` (swapped with ${byKey(occupant)?.name||''})`:` (${byKey(occupant)?.name||''} back to the bench)`):''):'';
+ save();
+}
+function bench(key){const s=slotOf(key);if(s){delete assign[s];notice=`${byKey(key)?.name||''} back to the bench`;save();}}
+
+// When the formation changes, keep players at the same job: OL/QB stay put; skill players
+// move to the new formation's slots of the same role, in order. Anyone without a spot returns to the bench.
+function switchFormation(key){
+ const old=formation(),next=formationByKey(key);
+ const byRole={};
+ for(const s of old.slots){if(!assign[s.id])continue;if(s.role==='OL'||s.role==='QB')continue;(byRole[s.role]=byRole[s.role]||[]).push(assign[s.id]);}
+ const nextAssign={};
+ for(const s of next.slots){if(s.role==='OL'||s.role==='QB'){if(assign[s.id])nextAssign[s.id]=assign[s.id];continue;}const q=byRole[s.role];if(q&&q.length)nextAssign[s.id]=q.shift();}
+ const benched=Object.values(byRole).flat().length;
+ assign=nextAssign;formationKey=key;selected=null;
+ notice=`${PERSONNEL[next.pers].name} · ${next.name}`+(benched?` — ${benched} player${benched>1?'s':''} sent to the bench`:'');
+ save();
+}
+
+function autoFill(){
+ const used=new Set(Object.values(assign));const list=activePlayers();
+ const take=test=>{const p=list.find(p=>!used.has(keyOf(p))&&test(p));if(p)used.add(keyOf(p));return p;};
+ let n=0;
+ for(const s of formation().slots){
+  if(assign[s.id])continue;
+  let p=s.role==='OL'?(take(p=>p.pos===s.id)||take(p=>OL.includes(p.pos))):take(p=>group(p.pos)===s.role);
+  if(p){assign[s.id]=keyOf(p);n++;}
+ }
+ notice=n?`Filled ${n} spot${n>1?'s':''} from the depth chart`:'Every spot is already filled';save();
+}
+
+function lineupText(){
+ const f=formation(),pers=PERSONNEL[f.pers];
+ const lines=[`My Baylor 2027 offense — ${pers.name} · ${f.name}`];
+ for(const s of f.slots){const p=byKey(assign[s.id]);lines.push(`${s.label}: ${p?p.name+(group(p.pos)!==s.role?` (${p.pos})`:''):'—'}`);}
+ const m=metrics();if(m.avg!=null)lines.push('',`Average PFF grade: ${m.avg.toFixed(1)} · 2026 snaps: ${m.snaps.toLocaleString()}`);
+ lines.push('','Built with the SicEm365 Lineup Tester (fan-made, unofficial)');
+ return lines.join('\n');
+}
+async function copyLineup(){
+ const text=lineupText();
+ try{await navigator.clipboard.writeText(text);notice='Lineup copied — paste it anywhere';}
+ catch{const t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');notice='Lineup copied — paste it anywhere';}catch{notice='Could not copy automatically';}t.remove();}
+ render();
+}
+
+function metrics(){
+ const f=formation();const placed=f.slots.map(s=>({s,p:byKey(assign[s.id])})).filter(x=>x.p);
+ const grades=placed.map(x=>gradeNum(x.p)).filter(g=>g!=null);
+ const skill=placed.filter(x=>x.s.role!=='OL'&&x.s.role!=='QB');
+ const rb=skill.filter(x=>x.p.pos==='RB').length,te=skill.filter(x=>x.p.pos==='TE').length;
+ return {filled:placed.length,total:f.slots.length,avg:grades.length?grades.reduce((a,b)=>a+b,0)/grades.length:null,graded:grades.length,
+  snaps:placed.reduce((a,x)=>a+snapsNum(x.p),0),oop:placed.filter(x=>group(x.p.pos)!==x.s.role).length,
+  pers:skill.length===5?(rb===0?'Empty ('+rb+te+')':''+rb+te):'—'};
+}
+
+// ---------- Render ----------
+function cardHTML(p){
+ const k=keyOf(p),onField=slotOf(k),g=gradeNum(p),slot=onField&&formation().slots.find(s=>s.id===onField);
+ const meta=[p.pos,p.year,p.height&&p.weight?`${p.height}, ${p.weight}`:''].filter(Boolean).join(' · ');
+ const tag=slot?`<span class="tag onfield">On field · ${esc(slot.label)}</span>`:(p.status!=='Returning'?`<span class="tag">${esc(p.status)}</span>`:'');
+ return `<div class="card${onField?' placed':''}${selected===k?' selected':''}" style="--c:${COLORS[group(p.pos)]}" data-drag data-key="${esc(k)}" role="button" tabindex="0" aria-pressed="${selected===k}" title="${esc(p.stats||'')}">
+  <div class="who"><strong>${esc(p.name)}</strong><small>${esc(meta)}</small>${tag}</div>
+  <div class="grade ${gradeClass(g)}">${g!=null?g.toFixed(1):'—'}<span>${g!=null?'PFF':snapsNum(p)?'':'NEW'}</span></div></div>`;
+}
+function slotHTML(s){
+ const k=assign[s.id],p=k&&byKey(k);const pos=`left:${s.x}%;top:${s.y}%`;
+ if(!p)return `<div class="slot empty" style="${pos}" data-slot="${s.id}" role="button" tabindex="0" aria-label="Empty ${esc(s.label)} spot (${ROLE_NAMES[s.role]})"><span class="lbl">${esc(s.label)}</span><span class="role">${s.role}</span></div>`;
+ const g=gradeNum(p),oop=group(p.pos)!==s.role,olSwap=!oop&&s.role==='OL'&&p.pos!==s.id;
+ return `<div class="slot filled${oop?' oop':''}${selected===k?' selected':''}" style="${pos};--c:${COLORS[group(p.pos)]}" data-slot="${s.id}" data-drag data-key="${esc(k)}" role="button" tabindex="0" aria-label="${esc(s.label)}: ${esc(p.name)}" title="${esc(p.name)} · ${esc(p.pos)} · ${esc(p.year)}${p.stats?'\n'+esc(p.stats):''}">
+  <span class="lbl">${esc(s.label)}</span><span class="nm">${esc(lastName(p.name))}</span><span class="fn">${esc(p.pos)}${p.year?' · '+esc(p.year):''}</span>
+  ${oop?`<span class="oopt">⚠ ${esc(p.pos)} at ${s.role}</span>`:`<span class="gr">${g!=null?g.toFixed(1):(olSwap?'':'—')}${olSwap?(g!=null?' · ':'')+'from '+esc(p.pos):''}</span>`}
+  <button type="button" class="x" data-remove="${esc(k)}" aria-label="Send ${esc(p.name)} to the bench">×</button></div>`;
+}
+function render(){
+ pruneAssign();
+ const f=formation(),m=metrics(),pers=PERSONNEL[f.pers];
+ const opts=Object.keys(PERSONNEL).map(code=>`<optgroup label="${esc(PERSONNEL[code].name)} — ${esc(PERSONNEL[code].desc)}">${FORMATIONS.filter(x=>x.pers===code).map(x=>`<option value="${x.key}"${x.key===formationKey?' selected':''}>${code==='E'?'':code+' · '}${esc(x.name)}</option>`).join('')}</optgroup>`).join('');
+ const q=normalizedName(query);
+ const list=activePlayers().filter(p=>(filter==='All'||group(p.pos)===filter)&&(!q||normalizedName(p.name).includes(q)));
+ const groups=['QB','RB','WR','TE','OL'].map(g=>{const ps=list.filter(p=>group(p.pos)===g);return ps.length?`<div class="group-label">${ROLE_NAMES[g]}s</div>${ps.map(cardHTML).join('')}`:''}).join('')||'<p class="hint">No players match.</p>';
+ const scrollTop=root.querySelector('.bench-list')?.scrollTop||0,fieldScroll=root.querySelector('.field-scroll')?.scrollLeft||0;
+ const focusedSearch=document.activeElement&&document.activeElement.matches?.('#blt27 input[data-search]');
+ root.classList.toggle('picking',!!selected);
+ root.innerHTML=`<header><h2>Baylor 2027 Lineup Tester</h2><p>Pick a personnel package and formation, then drag players onto the field.</p></header>
+ <div class="body">
+  <div class="controls"><label for="blt27-form">Formation</label><select id="blt27-form" data-formation>${opts}</select>
+   <span class="spacer"></span><button type="button" class="primary" data-autofill>Auto-fill starters</button><button type="button" data-clear>Clear field</button><button type="button" data-copy>Copy lineup</button></div>
+  <p class="hint">Drag a card onto a spot. On a phone, tap a player and then tap a spot, or press and hold to drag. Drop on a filled spot to replace or swap; drag off the field to bench.</p>
+  <div class="layout">
+   <aside class="bench" data-bench aria-label="Available players">
+    <div class="bench-head"><input type="search" placeholder="Search players" value="${esc(query)}" data-search aria-label="Search players">
+     <div class="chips">${['All','QB','RB','WR','TE','OL'].map(c=>`<button type="button" data-filter="${c}" class="${filter===c?'on':''}">${c}</button>`).join('')}</div></div>
+    <div class="bench-list">${groups}</div>
+   </aside>
+   <div class="main">
+    <div class="metrics">
+     <div class="metric"><b>${m.filled}/${m.total}</b><span>On the field</span></div>
+     <div class="metric"><b>${esc(m.pers)}</b><span>Personnel on field</span></div>
+     <div class="metric"><b>${m.avg!=null?m.avg.toFixed(1):'—'}</b><span>Avg 2026 PFF grade${m.graded&&m.graded<m.filled?` (${m.graded} graded)`:''}</span></div>
+     <div class="metric"><b>${m.snaps.toLocaleString()}</b><span>2026 snaps on field</span></div>
+     <div class="metric${m.oop?' warn':''}"><b>${m.oop}</b><span>Out of position</span></div>
+    </div>
+    <div class="field-scroll"><div class="field" data-field>
+     <div class="hash" style="left:31.25%"></div><div class="hash" style="left:68.75%"></div>
+     <div class="los" style="top:${LOS-5.6}%"></div><div class="ball" style="left:50%;top:${LOS-5.6}%"></div>
+     ${f.slots.map(slotHTML).join('')}
+     <div class="fname">${esc(f.name.toUpperCase())}</div><div class="fpers">${esc(pers.name)} · ${esc(pers.desc)}</div>
+    </div></div>
+    <div class="notice" aria-live="polite">${esc(notice)}</div>
+    <div class="sync">${esc(syncState)} · Grades and snaps are from the 2026 season. Fan-made tool, not official Baylor news.</div>
+   </div>
+  </div>
+ </div>`;
+ const bl=root.querySelector('.bench-list');if(bl)bl.scrollTop=scrollTop;const fs=root.querySelector('.field-scroll');if(fs)fs.scrollLeft=fieldScroll;
+ if(focusedSearch){const i=root.querySelector('input[data-search]');i.focus();i.setSelectionRange(i.value.length,i.value.length);}
+}
+
+// ---------- Interaction: click / tap ----------
+let suppressClick=false;
+root.addEventListener('click',e=>{
+ if(suppressClick){suppressClick=false;return;}
+ const t=e.target;
+ const rm=t.closest('[data-remove]');if(rm){bench(rm.dataset.remove);if(selected===rm.dataset.remove)selected=null;render();return;}
+ if(t.closest('[data-autofill]')){autoFill();render();return;}
+ if(t.closest('[data-clear]')){assign={};selected=null;notice='Field cleared';save();render();return;}
+ if(t.closest('[data-copy]')){copyLineup();return;}
+ const fb=t.closest('[data-filter]');if(fb){filter=fb.dataset.filter;render();return;}
+ const slot=t.closest('[data-slot]');
+ if(slot){
+  const id=slot.dataset.slot,occupant=assign[id];
+  if(selected&&selected!==occupant){place(selected,id);selected=null;}
+  else if(selected&&selected===occupant){selected=null;}
+  else if(occupant){selected=occupant;notice=`${byKey(occupant)?.name} selected — tap another spot to move or swap`;}
+  render();return;
+ }
+ const card=t.closest('.card[data-key]');
+ if(card){const k=card.dataset.key;selected=selected===k?null:k;notice=selected?`${byKey(k)?.name} selected — now tap a spot on the field`:'';render();return;}
+ if(selected&&t.closest('[data-bench]')){const s=slotOf(selected);if(s)bench(selected);selected=null;render();}
+});
+root.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role=button]')){e.preventDefault();e.target.click();}if(e.key==='Escape'&&selected){selected=null;notice='';render();}});
+root.addEventListener('change',e=>{if(e.target.matches('[data-formation]')){switchFormation(e.target.value);render();}});
+root.addEventListener('input',e=>{if(e.target.matches('[data-search]')){query=e.target.value;render();}});
+root.addEventListener('contextmenu',e=>{if(e.target.closest('[data-drag]'))e.preventDefault();});
+
+// ---------- Interaction: drag and drop (mouse, pen and touch via Pointer Events) ----------
+let drag=null;
+const dropTargetAt=(x,y)=>{const el=document.elementFromPoint(x,y);if(!el||!root.contains(el))return {kind:'outside'};const s=el.closest('[data-slot]');if(s)return {kind:'slot',el:s,id:s.dataset.slot};if(el.closest('[data-field]'))return {kind:'field'};if(el.closest('[data-bench]'))return {kind:'bench',el:root.querySelector('[data-bench]')};return {kind:'outside'};};
+function startDrag(x,y){
+ const p=byKey(drag.key);if(!p){drag=null;return;}
+ drag.started=true;selected=null;root.classList.remove('picking');
+ const g=document.createElement('div');g.className='blt27-ghost';g.innerHTML=`<b>${esc(p.name)}</b><small>${esc(p.pos)} · ${esc(p.year)}${gradeNum(p)!=null?' · '+gradeNum(p).toFixed(1)+' PFF':''}</small>`;
+ document.body.appendChild(g);drag.ghost=g;drag.src.classList.add('dragging');moveDrag(x,y);
+}
+function moveDrag(x,y){
+ drag.ghost.style.left=x+'px';drag.ghost.style.top=y+'px';
+ const t=dropTargetAt(x,y);
+ root.querySelectorAll('.target').forEach(el=>el.classList.remove('target'));root.querySelector('[data-bench]')?.classList.remove('drop-ok');
+ if(t.kind==='slot')t.el.classList.add('target');else if(t.kind==='bench'&&drag.from)t.el.classList.add('drop-ok');
+ // Auto-scroll the page when dragging near the top or bottom edge.
+ if(Math.hypot(x-drag.x,y-drag.y)>40){const edge=50;if(y<edge)window.scrollBy(0,-12);else if(y>window.innerHeight-edge)window.scrollBy(0,12);}
+}
+function endDrag(x,y,cancelled){
+ const d=drag;drag=null;clearTimeout(d.timer);
+ if(!d.started)return;
+ d.ghost.remove();suppressClick=true;setTimeout(()=>{suppressClick=false},0);
+ if(!cancelled){const t=dropTargetAt(x,y);
+  if(t.kind==='slot')place(d.key,t.id);
+  else if(d.from&&t.kind!=='field')bench(d.key);
+ }
+ render();
+}
+root.addEventListener('pointerdown',e=>{
+ if(e.button>0||drag)return;
+ const src=e.target.closest('[data-drag]');if(!src||e.target.closest('button'))return;
+ drag={key:src.dataset.key,from:src.dataset.slot||null,x:e.clientX,y:e.clientY,src,id:e.pointerId,started:false,
+  // Bench cards sit in a scrolling list, so on touch they need press-and-hold before dragging.
+  hold:e.pointerType==='touch'&&!src.dataset.slot};
+ if(drag.hold)drag.timer=setTimeout(()=>{if(drag&&!drag.started){startDrag(drag.x,drag.y);navigator.vibrate?.(15);}},230);
+
+});
+window.addEventListener('pointermove',e=>{
+ if(!drag||e.pointerId!==drag.id)return;
+ if(!drag.started){const dist=Math.hypot(e.clientX-drag.x,e.clientY-drag.y);
+  if(drag.hold){if(dist>10){clearTimeout(drag.timer);drag=null;}return;}
+  if(dist<6)return;startDrag(e.clientX,e.clientY);return;}
+ e.preventDefault();moveDrag(e.clientX,e.clientY);
+},{passive:false});
+window.addEventListener('pointerup',e=>{if(drag&&e.pointerId===drag.id)endDrag(e.clientX,e.clientY,false);});
+window.addEventListener('pointercancel',e=>{if(drag&&e.pointerId===drag.id)endDrag(0,0,true);});
+// Stop the page from scrolling under a finger that is dragging a player.
+window.addEventListener('touchmove',e=>{if(drag&&drag.started&&e.cancelable)e.preventDefault();},{passive:false});
+
+// ---------- Google Sheets roster sync (same sheet as the depth chart) ----------
+const rosterFields={'Name':'name','Position':'pos','Status':'status','Class':'year','Snaps':'snaps','PFF Grade':'grade','Stats':'stats','Height':'height','Weight':'weight','Display Order':'displayOrder','Depth Chart Rank':'depthChartRank'};
+const cellText=c=>c&&c.v!==null&&c.v!==undefined?String(c.f??c.v).trim():'';
+function applySheetResponse(response){
+ if(response?.status==='error'||!response?.table?.cols||!Array.isArray(response.table.rows))throw Error('Google Sheet returned no rows');
+ const headings=response.table.cols.map(c=>String(c.label||c.id||'').trim()),rows=response.table.rows.map(r=>(r.c||[]).map(cellText));
+ const nameIndex=headings.indexOf('Name');if(nameIndex<0)throw Error('Roster sheet has no Name column');
+ const result=builtIn();let updated=0;
+ for(const values of rows){
+  const name=values[nameIndex];if(!name)continue;
+  let p=result.find(p=>normalizedName(p.name)===normalizedName(name));
+  if(!p){p={name,pos:'WR',status:'Portal target',year:'',snaps:'',grade:'',stats:'',height:'',weight:''};result.push(p);}else updated++;
+  headings.forEach((h,i)=>{const field=rosterFields[h],v=values[i];if(field&&v&&field!=='name')p[field]=v;});
+ }
+ // Same ordering rules as the depth chart: Depth Chart Rank first, then Display Order.
+ for(const pos of [...new Set(result.map(p=>p.pos))]){
+  const idx=result.map((p,i)=>p.pos===pos?i:-1).filter(i=>i>=0);
+  const rank=(p,f)=>{const v=Number(p[f]);return Number.isFinite(v)&&v>0?v:Infinity};
+  const sorted=idx.map(i=>result[i]).sort((a,b)=>rank(a,'depthChartRank')-rank(b,'depthChartRank')||rank(a,'displayOrder')-rank(b,'displayOrder'));
+  idx.forEach((j,i)=>{result[j]=sorted[i]});
+ }
+ roster=result;syncState='Roster synced with Google Sheets';render();
+}
+(function requestSheet(){
+ const cb='bltFeed_'+Math.random().toString(36).slice(2);let done=false;const script=document.createElement('script');
+ const finish=msg=>{if(done)return false;done=true;clearTimeout(timer);delete window[cb];script.remove();if(msg){syncState=msg;render();}return true;};
+ window[cb]=r=>{if(!finish())return;try{applySheetResponse(r)}catch(err){console.warn('Lineup tester sheet sync:',err);syncState='Roster sync failed — showing built-in roster';render();}};
+ script.onerror=()=>finish('Roster sync unavailable — showing built-in roster');
+ const timer=setTimeout(()=>finish('Roster sync timed out — showing built-in roster'),15000);
+ script.src='https://docs.google.com/spreadsheets/d/'+ROSTER_SHEET_ID+'/gviz/tq?gid='+ROSTER_SHEET_GID+'&headers=1&tqx='+encodeURIComponent('out:json;responseHandler:'+cb)+'&_='+Date.now();
+ document.head.appendChild(script);
+})();
+render();
+})();
+</script>
