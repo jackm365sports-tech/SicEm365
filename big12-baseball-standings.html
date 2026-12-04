@@ -30,6 +30,28 @@
 #b12s .st-bar label{font-weight:700;color:#154734;font-size:13px}
 #b12s .st-bar select{border:1px solid #ccd6cd;border-radius:7px;background:#fff;color:#1f3328;padding:6px 10px;font:600 13px 'Open Sans',Arial,sans-serif;height:36px;cursor:pointer}
 #b12s .st-bar select:focus{outline:2px solid #ffb81c;outline-offset:1px}
+#b12s .st-bar{flex-wrap:wrap}
+#b12s .st-season{display:flex;align-items:center;gap:8px}
+#b12s .st-tabs+.st-season{margin-left:auto}
+#b12s .st-tabs{display:inline-flex;border:1px solid #154734;border-radius:999px;overflow:hidden}
+#b12s .st-tabs button{border:0;background:#fff;color:#154734;font:700 13px 'Open Sans',Arial,sans-serif;padding:8px 16px;cursor:pointer}
+#b12s .st-tabs button+button{border-left:1px solid #154734}
+#b12s .st-tabs button.on{background:#154734;color:#fff;box-shadow:inset 0 -3px 0 #ffb81c}
+#b12s .st-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+#b12s .st-mtable{min-width:600px}
+#b12s .st-mtable thead tr:first-child th{border-bottom:1px solid rgba(255,255,255,.25)}
+#b12s .st-mtable thead th.st-first,#b12s .st-mtable td.st-first{border-left:2px solid #e4ebe7}
+#b12s .st-mtable thead th.st-first{border-left-color:rgba(255,255,255,.3)}
+#b12s .st-mtable tbody tr:not(.st-me){background:#fff}
+#b12s .st-mtable tbody tr:not(.st-me):hover{background:#f7f9f7}
+#b12s .st-mtable .st-stick{position:sticky;left:0;z-index:1;background:inherit;box-shadow:2px 0 0 #e4ebe7}
+#b12s .st-mtable thead .st-stick{background:#0f5240;z-index:2;box-shadow:none}
+#b12s .st-sort{border:0;background:none;color:inherit;font:inherit;text-transform:inherit;letter-spacing:inherit;padding:2px 4px;cursor:pointer;white-space:nowrap}
+#b12s .st-sort:hover{text-decoration:underline;text-decoration-color:#ffb81c;text-underline-offset:3px}
+#b12s .st-sort.on{color:#ffdf85}
+#b12s td.st-sorted{background:rgba(21,71,52,.07);color:#111;font-weight:700}
+#b12s .st-mnote{margin:8px 0 0;font-size:12px;color:#536257}
+@container (max-width:460px){#b12s .st-mtable .st-stick{max-width:128px}#b12s .st-mtable .st-name{white-space:normal;font-size:13px;line-height:1.15}#b12s .st-mtable .st-team img{width:24px;height:24px}}
 #b12s .st-notice{margin:0 0 10px;padding:8px 12px;background:#f4f6f3;border:1px solid #d9dfda;border-radius:8px;font-size:12.5px;color:#41524a}
 
 /* Table (sizes scale with the width of the embed) */
@@ -131,9 +153,9 @@
 <script>
 (() => {
 // ---- Settings (this is the only part that differs between the five standings pages) ----
-const CONFIG = {"id": "baseball", "title": "Big 12 Baseball Standings", "mode": "baseball", "seasons": {"first": 2026}, "subtitle": "Conference standings · Updated automatically", "espnPath": "baseball/college-baseball", "group": 44, "ties": false, "columns": ["move", "conf", "cpct", "gb", "ovr", "home", "away", "streak"], "phone": ["conf", "gb"], "cutoff": null, "clinch": {"title": true, "spot": {"n": 12, "sym": "Q", "label": "Clinched a spot in the Big 12 Tournament (top 12)"}}, "preseasonNote": "Big 12 play has not started yet. Teams are listed by overall record until conference series begin.", "footnote": "Conference records are counted from Big 12 series results (not midweek games or the Big 12 Tournament); teams with the same record are listed in ESPN's Big 12 order."};
+const CONFIG = {"id": "baseball", "title": "Big 12 Baseball Standings", "mode": "baseball", "seasons": {"first": 2026}, "subtitle": "Conference standings · Updated automatically", "espnPath": "baseball/college-baseball", "group": 44, "ties": false, "columns": ["move", "conf", "cpct", "gb", "mcol", "ovr", "home", "away", "streak"], "phone": ["conf", "gb", "mcol"], "cutoff": null, "metrics": {"file": "baseball", "credit": "NCAA (RPI).", "col": {"src": "rpi", "label": "RPI", "name": "NCAA RPI"}}, "clinch": {"title": true, "spot": {"n": 12, "sym": "Q", "label": "Clinched a spot in the Big 12 Tournament (top 12)"}}, "preseasonNote": "Big 12 play has not started yet. Teams are listed by overall record until conference series begin.", "footnote": "Conference records are counted from Big 12 series results (not midweek games or the Big 12 Tournament); teams with the same record are listed in ESPN's Big 12 order."};
 // Increase the build number every time this file changes.
-const APP_BUILD = '1.4.0';
+const APP_BUILD = '1.5.0';
 const LOGO_BASE = 'logos/';            // same logo folder the transfer portal tracker uses
 const MY_TEAM = 'Baylor';              // row that gets highlighted, and the team in the header box
 const REFRESH_MINUTES = 5;             // re-checks ESPN this often while the page is open
@@ -450,6 +472,32 @@ function order(teams) {
   return { list, confStarted };
 }
 
+// ---- National ranks: metrics/<sport>.json, refreshed a few times a day by a GitHub job ------------------
+// (NCAA.com, Torvik and FEI can't be read from a visitor's browser, so the job collects them for the page.)
+const METRICS_BASE = 'metrics/';
+let metrics = null;
+function loadMetrics() {
+  if (!CONFIG.metrics) return;
+  getJson(METRICS_BASE + CONFIG.metrics.file + '.json').then(d => { metrics = d.sources || {}; render(); }).catch(() => {});
+}
+const fmtUTC = new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric' });
+// A source only counts for the season on screen. NET and RPI say what date they run through: until the first
+// one of a new season comes out, NCAA.com still shows last season's final numbers.
+function metricSrc(key) {
+  const s = metrics && metrics[key];
+  if (!s || !data || data.past) return null;
+  if (s.season != null) return s.season === data.year ? s : null;
+  if (!s.asof) return null;
+  const y = data.year, start = CONFIG.id === 'soccer' ? Date.UTC(y, 6, 1) : CONFIG.id === 'baseball' ? Date.UTC(y, 0, 1) : Date.UTC(y - 1, 8, 1);
+  return Date.parse(s.asof) >= start ? s : null;
+}
+const metricWhen = s => s.asof ? 'through ' + fmtUTC.format(new Date(s.asof)) : 'updated ' + fmtMD.format(new Date(s.updated));
+const metricVal = (s, t, part) => { const v = s && s.teams[t.name]; return v && v[part] ? v[part] : null; };
+function metricStatus(g) {
+  const s = metricSrc(g.src);
+  return s ? `${g.name}, ${metricWhen(s)}` : `${g.name}: not released yet this season`;
+}
+
 // ---- Since Last: places moved since each team's last Big 12 game --------------
 // The standings are rebuilt as they stood just before the team's most recent Big 12 game (every Big 12 game
 // that started at or after that time taken back out), then compared with where the team is now.
@@ -526,6 +574,7 @@ function clinchKeys() {
 // ---- Columns ---------------------------------------------------------------
 // hide: 1 = hidden on phones, 2 = hidden on small tablets, 3 = hidden on narrow embeds
 const COLS = {
+  mcol:    { label: CONFIG.metrics && CONFIG.metrics.col ? CONFIG.metrics.col.label : '', group: 'rank', cell: t => metricVal(metricSrc(CONFIG.metrics.col.src), t, 'r') || '—' },
   move:    { label: 'Since Last', group: 'move', hide: 1, cell: t => moveHtml(t.move) },
   conf:    { label: 'Big 12', group: 'conf', key: true, cell: t => rec(t.cw, t.cl) },
   cpct:    { label: 'Pct', group: 'conf', hide: 1, cell: t => fmtPct(t.cw, t.cl) },
@@ -545,6 +594,7 @@ const COLS = {
   away:    { label: 'Away', group: 'ovr', hide: 3, cell: t => t.away || '—' },
   streak:  { label: 'Strk', group: 'ovr', hide: 1, cell: t => streakHtml(t.streak) }
 };
+const keyText = k => k === 'mcol' ? metricStatus(CONFIG.metrics.col) + ' (national rank)' : KEY_TEXT[k];
 const KEY_TEXT = {
   move: 'Places moved up (▲) or down (▼) in the standings since the team\'s last Big 12 regular-season game (current season)',
   conf: 'Conference record (wins-losses)', cpct: 'Conference winning percentage', gb: 'Games behind the conference leader',
@@ -573,12 +623,12 @@ function headerHtml(o) {
     <div class="st-hm">${data && data.past ? '' : `<span>Updated ${esc(time)}</span>`}<span>All times listed in CT</span><span class="st-build">Build ${APP_BUILD}</span></div>
   </div>${box}</div></header>`;
 }
-const showCols = () => CONFIG.columns.filter(k => k !== 'move' || !data.past);   // Since Last: current season only
+const showCols = () => CONFIG.columns.filter(k => !((k === 'move' || k === 'mcol') && data.past));   // current season only
 function tableHtml(o) {
   const cols = showCols().map(k => Object.assign({ k }, COLS[k]));
   // CONFIG.phone lists the columns kept on phones; phoneOnly columns appear only there
   const hc = c => c.phoneOnly ? ' st-po' : CONFIG.phone ? (CONFIG.phone.includes(c.k) ? '' : ' st-c' + (c.hide || 1)) : c.hide ? ' st-c' + c.hide : '';
-  const head = '<tr><th class="st-left">#</th><th class="st-left">Team</th>' + cols.map(c => `<th class="${hc(c)}" title="${esc(KEY_TEXT[c.k])}">${esc(c.label)}</th>`).join('') + '</tr>';
+  const head = '<tr><th class="st-left">#</th><th class="st-left">Team</th>' + cols.map(c => `<th class="${hc(c)}" title="${esc(keyText(c.k))}">${esc(c.label)}</th>`).join('') + '</tr>';
   const firstOfGroup = new Set(cols.filter((c, i) => i > 0 && cols[i - 1].group !== c.group).map(c => c.k));
   const cut = o.confStarted && CONFIG.cutoff && !data.past ? CONFIG.cutoff.n : 0;
   const rows = o.list.map((t, i) => {
@@ -592,7 +642,7 @@ function tableHtml(o) {
   return `<table class="st-table"><thead>${head}</thead><tbody>${rows}</tbody></table>`;
 }
 function keyHtml(o) {
-  const items = showCols().map(k => `<div${COLS[k].phoneOnly ? ' class="st-po"' : ''}><dt>${esc(COLS[k].label)}</dt><dd>${esc(KEY_TEXT[k])}</dd></div>`);
+  const items = showCols().map(k => `<div${COLS[k].phoneOnly ? ' class="st-po"' : ''}><dt>${esc(COLS[k].label)}</dt><dd>${esc(keyText(k))}</dd></div>`);
   clinchKeys().forEach(k => items.push(`<div><dt>${badge(k)}</dt><dd>${esc(CLINCH[k].text())}</dd></div>`));
   items.push(`<div><dt><span class="st-swatch me"></span></dt><dd>Baylor</dd></div>`);
   items.push(`<div><dt><span class="st-tap">Tap</span></dt><dd>Tap a team for its schedule and results</dd></div>`);
@@ -608,8 +658,50 @@ function seasonPicker() {
   for (let y = currentYear; y >= sc.first; y--) if (!(sc.skip || []).includes(y)) years.push(y);
   if (years.length < 2) return '';
   const sel = viewSeason || currentYear;
-  return `<div class="st-bar"><label for="b12s-season">Season</label><select id="b12s-season" data-act="season">${years.map(y =>
+  return `<div class="st-season"><label for="b12s-season">Season</label><select id="b12s-season" data-act="season">${years.map(y =>
     `<option value="${y}"${y === sel ? ' selected' : ''}>${esc(seasonLabel(y))}${y === currentYear ? ' (current)' : ''}</option>`).join('')}</select></div>`;
+}
+// ---- Standings | Metrics -----------------------------------------------------------------------------------
+let tab = 'standings', msort = { k: 'b12', dir: 1 };
+const metricsTab = () => !!(CONFIG.metrics && CONFIG.metrics.tab && data && !data.past);
+function barHtml() {
+  const tabs = metricsTab() ? `<div class="st-tabs" role="tablist" aria-label="View">${[['standings', 'Standings'], ['metrics', 'Metrics']].map(([k, l]) =>
+    `<button type="button" role="tab" aria-selected="${tab === k}" class="${tab === k ? 'on' : ''}" data-act="tab" data-tab="${k}">${l}</button>`).join('')}</div>` : '';
+  const season = seasonPicker();
+  return tabs || season ? `<div class="st-bar">${tabs}${season}</div>` : '';
+}
+const PART = { r: 'Ovr', off: 'Off', def: 'Def' };
+function metricsHtml(o) {
+  const groups = CONFIG.metrics.tab.map(g => Object.assign({ s: metricSrc(g.src) }, g));
+  const cols = [];
+  groups.forEach(g => g.parts.forEach((p, i) => cols.push({ g, p, k: g.src + '.' + p, first: i === 0 })));
+  const rows = o.list.slice();
+  const sc = cols.find(c => c.k === msort.k);
+  if (sc) rows.sort((a, b) => {
+    const va = metricVal(sc.g.s, a, sc.p), vb = metricVal(sc.g.s, b, sc.p);
+    if (va == null || vb == null) return (va == null) - (vb == null) || a.rank - b.rank;   // no number: always last
+    return (va - vb) * msort.dir || a.rank - b.rank;
+  });
+  else if (msort.dir < 0) rows.reverse();
+  const sortBtn = (k, label, title) => `<button type="button" class="st-sort${msort.k === k ? ' on' : ''}" data-act="msort" data-k="${esc(k)}" title="${esc(title)}"` +
+    `${msort.k === k ? ` aria-label="${esc(title)}, sorted ${msort.dir > 0 ? 'best first' : 'worst first'}"` : ''}>${esc(label)}${msort.k === k ? (msort.dir > 0 ? ' ▾' : ' ▴') : ''}</button>`;
+  const head = `<tr><th class="st-left st-stick" rowspan="2">Team</th><th rowspan="2">${sortBtn('b12', 'Big 12', 'Sort by Big 12 standings place')}</th>` +
+    groups.map(g => `<th class="st-first" colspan="${g.parts.length}" title="${esc(metricStatus(g))}">${esc(g.label)}</th>`).join('') + '</tr><tr>' +
+    cols.map(c => `<th class="${c.first ? 'st-first' : ''}">${sortBtn(c.k, c.g.parts.length === 1 ? 'Rank' : PART[c.p], 'Sort by ' + c.g.label + ' ' + (c.g.parts.length === 1 ? 'rank' : { r: 'overall', off: 'offense', def: 'defense' }[c.p] + ' rank'))}</th>`).join('') + '</tr>';
+  const body = rows.map(t => {
+    const logo = `<img src="${esc(LOGO_BASE + slug(t.name) + '.png')}" alt="" loading="lazy" onerror="if(this.dataset.f||!this.dataset.alt){this.style.visibility='hidden'}else{this.dataset.f=1;this.src=this.dataset.alt}" data-alt="${esc(t.espnLogo || '')}">`;
+    return `<tr${t.name === MY_TEAM ? ' class="st-me"' : ''}><td class="st-stick"><button type="button" class="st-team" data-team="${esc(t.id)}" aria-label="${esc(t.name)} schedule and results">${logo}<span class="st-name">${esc(t.name)}</span></button></td>` +
+      `<td class="st-key${msort.k === 'b12' ? ' st-sorted' : ''}">${t.tied ? 'T-' : ''}${t.rank}</td>` +
+      cols.map(c => { const v = metricVal(c.g.s, t, c.p); return `<td class="${[c.first ? 'st-first' : '', msort.k === c.k ? 'st-sorted' : ''].filter(Boolean).join(' ')}">${v == null ? '—' : v}</td>`; }).join('') + '</tr>';
+  }).join('');
+  return `<div class="st-scroll"><table class="st-table st-mtable"><thead>${head}</thead><tbody>${body}</tbody></table></div>`;
+}
+function metricsKeyHtml() {
+  const items = CONFIG.metrics.tab.map(g => `<div><dt>${esc(g.label)}</dt><dd>${esc(metricStatus(g))}</dd></div>`);
+  items.push(`<div><dt>Big 12</dt><dd>Current place in the Big 12 standings</dd></div>`);
+  items.push(`<div><dt>Ovr / Off / Def</dt><dd>National rank overall, on offense and on defense (1 is best)</dd></div>`);
+  items.push(`<div><dt><span class="st-tap">Sort</span></dt><dd>Tap a column heading to sort by it; tap again to reverse</dd></div>`);
+  return `<p class="st-mnote">${esc(CONFIG.metrics.scope)}</p><div class="st-key-box"><h3>Key</h3><dl>${items.join('')}</dl></div>`;
 }
 function render() {
   if (cardDialog) { pendingRender = true; return; } // the auto-refresh waits until the pop-up is closed
@@ -624,10 +716,11 @@ function render() {
     else if (!o.confStarted) notes.push(CONFIG.preseasonNote);
     if (data.partial) notes.push('Some team schedules did not load, so a few records may be incomplete. They will fill in on the next update.');
     if (data.confMissing) notes.push('Conference records could not load right now. Showing overall records.');
-    body = notes.map(n => `<p class="st-notice">${esc(n)}</p>`).join('') + tableHtml(o) + keyHtml(o);
+    const showMetrics = tab === 'metrics' && metricsTab();
+    body = notes.map(n => `<p class="st-notice">${esc(n)}</p>`).join('') + (showMetrics ? metricsHtml(o) + metricsKeyHtml() : tableHtml(o) + keyHtml(o));
   }
-  const foot = `<div class="st-foot">${esc(CONFIG.footnote)} Data: ESPN.${data && data.past ? '' : ` Updates automatically.<button type="button" class="st-refresh" data-act="refresh">${loading ? 'Updating…' : 'Refresh'}</button>`}</div>`;
-  root.innerHTML = headerHtml(o) + `<div class="st-body">${seasonPicker()}${body}</div>` + (data ? foot : '');
+  const foot = `<div class="st-foot">${esc(CONFIG.footnote)} Data: ESPN.${CONFIG.metrics && data && !data.past ? ' Ranks: ' + esc(CONFIG.metrics.credit) : ''}${data && data.past ? '' : ` Updates automatically.<button type="button" class="st-refresh" data-act="refresh">${loading ? 'Updating…' : 'Refresh'}</button>`}</div>`;
+  root.innerHTML = headerHtml(o) + `<div class="st-body">${barHtml()}${body}</div>` + (data ? foot : '');
   reportHeight();
 }
 
@@ -743,6 +836,7 @@ function refresh() {
     if (req !== loadReq) return;
     data = d; syncedAt = new Date(); loadError = '';
     if (!d.past && d.year) currentYear = d.year;
+    if (!d.past) loadMetrics();
   }).catch(() => {
     if (req !== loadReq) return;
     if (!data) loadError = `The ${want ? seasonLabel(want) + ' ' : ''}standings could not load right now. Please try again.`;
@@ -757,6 +851,14 @@ root.addEventListener('change', e => {
 });
 root.addEventListener('click', e => {
   if (e.target.closest('[data-act="refresh"]')) return refresh();
+  const tb = e.target.closest('[data-act="tab"]');
+  if (tb) { tab = tb.dataset.tab; render(); const f = root.querySelector(`[data-act="tab"][data-tab="${tab}"]`); if (f) f.focus(); return; }
+  const sb = e.target.closest('[data-act="msort"]');
+  if (sb) {
+    const k = sb.dataset.k;
+    msort = msort.k === k ? { k, dir: -msort.dir } : { k, dir: 1 };
+    render(); const f = root.querySelector(`[data-act="msort"][data-k="${k}"]`); if (f) f.focus(); return;
+  }
   const t = e.target.closest('[data-team]'); if (t && !cardDialog) openTeam(t.dataset.team, t);
 });
 // Only the current season changes, so past seasons aren't re-checked.
