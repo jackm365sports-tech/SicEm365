@@ -68,6 +68,14 @@
 #b12s .st-game.away .st-ha{color:#fff;font-weight:700}
 #b12s .st-away-key{display:inline-block;width:14px;height:10px;background:#47665a;border:1px solid #ffffff55;border-radius:2px;margin:0 4px 0 10px;vertical-align:-1px}
 #b12s .st-card h4 small{font-weight:400;color:#d9e6dd;font-size:11px}
+#b12s .st-game.neutral{background:#e4e4e4;border-bottom-color:#ffffff33}
+#b12s .st-game.neutral .st-gdate{color:#154734}
+#b12s .st-game.neutral .st-gdate small,#b12s .st-game.neutral .st-gnote,#b12s .st-game.neutral .st-ha{color:#4a4a4a}
+#b12s .st-game.neutral .st-gname{color:#111}
+#b12s .st-game.neutral .st-gname i{color:#8a6d00}
+#b12s .st-game.neutral .st-gres.w{color:#1d7a46}#b12s .st-game.neutral .st-gres.l{color:#c8102e}#b12s .st-game.neutral .st-gres.t{color:#8a6d00}
+#b12s .st-game.neutral .st-gres.up{color:#222}#b12s .st-game.neutral .st-gres.live{color:#8a6d00}
+#b12s .st-neutral-key{display:inline-block;width:14px;height:10px;background:#e4e4e4;border:1px solid #ffffff55;border-radius:2px;margin:0 4px 0 10px;vertical-align:-1px}
 #b12s .st-game:last-child{border-bottom:0}
 #b12s .st-gdate{color:#ffdf85;font-weight:700;font-size:12px;line-height:1.2}
 #b12s .st-gdate small{display:block;font-weight:400;color:#d9e6dd;font-size:11px}
@@ -123,7 +131,7 @@
 // ---- Settings (this is the only part that differs between the five standings pages) ----
 const CONFIG = {"id": "football", "title": "Big 12 Football Standings", "mode": "espn", "subtitle": "Conference standings · Updated automatically", "espnPath": "football/college-football", "group": 4, "ties": false, "columns": ["conf", "gb", "pf", "pa", "ovr", "home", "away", "streak"], "cutoff": null, "clinch": {"bowl": 6}, "preseasonNote": "Conference play has not started yet. Teams are listed by overall record.", "footnote": "Teams with the same conference record are listed in the order ESPN uses for the Big 12 standings (tiebreakers)."};
 // Increase the build number every time this file changes.
-const APP_BUILD = '1.2.1';
+const APP_BUILD = '1.2.2';
 const LOGO_BASE = 'logos/';            // same logo folder the transfer portal tracker uses
 const MY_TEAM = 'Baylor';              // row that gets highlighted, and the team in the header box
 const REFRESH_MINUTES = 5;             // re-checks ESPN this often while the page is open
@@ -560,7 +568,7 @@ function gameRow(ev, id, confIds) {
   } else if (st.state === 'in') res = `<div class="st-gres live">LIVE ${score(me) != null ? score(me) + '-' + score(op) : ''}</div>`;
   else if (st.state === 'post') res = `<div class="st-gres up">${esc(st.shortDetail || st.description || '')}</div>`;
   else res = `<div class="st-gres up">${ev.timeValid === false || c.timeValid === false ? 'TBA' : esc(fmtTime.format(d))}</div>`;
-  return `<div class="st-game${ha === 'at' ? ' away' : ''}"><div class="st-gdate">${esc(fmtMD.format(d))}<small>${esc(fmtDay.format(d))}</small></div>
+  return `<div class="st-game${c.neutralSite ? ' neutral' : ha === 'at' ? ' away' : ''}"><div class="st-gdate">${esc(fmtMD.format(d))}<small>${esc(fmtDay.format(d))}</small></div>
     <div class="st-gopp"><span class="st-ha">${ha}</span>${logoImg(oname, ologo)}<div><div class="st-gname">${rank ? `<i>#${rank}</i>` : ''}${esc(oname)}${isConf ? '<span class="st-conf">BIG 12</span>' : ''}</div>${sub ? `<div class="st-gnote">${esc(sub)}</div>` : ''}</div></div>${res}</div>`;
 }
 function cardHtml(t, body) {
@@ -572,7 +580,7 @@ function cardHtml(t, body) {
     <div class="st-card-top">${logoImg(t.name, t.espnLogo)}<div><h2>${esc(t.name)}${badge(row.clinch)}</h2>
       <div class="st-facts"><div>Big 12 place<b>${esc(place)}</b></div><div>Big 12<b>${esc(conf)}</b></div><div>Overall<b>${esc(rec(row.ow, row.ol, row.ot))}</b></div>${row.streak ? `<div>Streak<b>${esc(row.streak)}</b></div>` : ''}</div>
       ${row.clinch ? `<div class="st-gnote" style="margin-top:6px;color:#ffdf85">${esc(CLINCH[row.clinch].text())}</div>` : ''}</div></div>
-    <h4>Schedule &amp; Results<small><span class="st-away-key"></span>Road games</small></h4>${body}
+    <h4>Schedule &amp; Results<small><span class="st-away-key"></span>Road games<span class="st-neutral-key"></span>Neutral site</small></h4>${body}
     <button type="button" class="st-back">Back to standings</button></div>`;
 }
 function openTeam(id, trigger) {
