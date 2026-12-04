@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Big 12 Soccer Standings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body style="margin:0">
+<div id="b12s"></div>
+<style>
+#b12s{box-sizing:border-box;font:14px 'Open Sans',Arial,Helvetica,sans-serif;color:#222;background:#fff;width:100%;container-type:inline-size;border:1px solid #ddd;border-radius:10px;overflow:hidden}
+#b12s *{box-sizing:border-box}
+#b12s header{background:#154734;color:#fff;padding:14px 16px;border-bottom:5px solid #ffb81c}
+#b12s .st-hl{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#b12s .st-hc{flex:1;min-width:0;font-size:13px;color:#e8efe9}
+#b12s header h2{margin:0 0 5px;color:#fff;font-size:clamp(17px,3cqw,24px);line-height:1.2}
+#b12s .st-hm{display:flex;flex-wrap:wrap;gap:6px 20px;color:#ffdf85;font-size:12px;margin-top:8px}
+#b12s .st-build{opacity:.75}
+#b12s .st-counters{display:flex;gap:8px;flex:none}
+#b12s .st-counter{display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #ffb81c;border-radius:8px;padding:7px 14px;background:rgba(255,255,255,.06);color:#ffdf85;line-height:1.2;text-align:center;min-width:84px}
+#b12s .st-counter span{font-size:11px;font-weight:600;letter-spacing:.04em}
+#b12s .st-counter strong{font-size:clamp(24px,4cqw,36px);color:#ffb81c;line-height:1.15}
+#b12s .st-counter strong sup{font-size:.45em;vertical-align:super;margin-left:1px}
+#b12s .st-counter small{font-size:10px;color:#fff}
+#b12s .st-body{padding:12px}
+#b12s .st-status{padding:28px;text-align:center;color:#536257}
+#b12s .st-notice{margin:0 0 10px;padding:8px 12px;background:#f4f6f3;border:1px solid #d9dfda;border-radius:8px;font-size:12.5px;color:#41524a}
+
+/* Table (sizes scale with the width of the embed) */
+#b12s .st-table{width:100%;border-collapse:collapse}
+#b12s thead th{background:#0f5240;color:#fff;font:700 clamp(10.5px,1.5cqw,14px)/1.2 'Open Sans',Arial,sans-serif;text-transform:uppercase;letter-spacing:.02em;padding:clamp(9px,1.4cqw,13px) 6px;text-align:center;white-space:nowrap}
+#b12s thead th.st-left{text-align:left;padding-left:clamp(6px,1.4cqw,14px)}
+#b12s tbody td{padding:clamp(7px,1.15cqw,11px) 6px;border-bottom:2px solid #e4ebe7;text-align:center;vertical-align:middle;color:#5f6763;font-size:clamp(13px,1.7cqw,16px);white-space:nowrap}
+#b12s tbody tr:hover{background:#f7f9f7}
+#b12s td.st-rank{width:1%;font-weight:800;color:#154734;padding-left:clamp(6px,1.4cqw,14px);padding-right:2px}
+#b12s td.st-key{font-weight:800;color:#111}
+#b12s td.st-first{border-left:2px solid #e4ebe7}
+#b12s .st-team{display:flex;align-items:center;gap:clamp(8px,1.6cqw,14px);text-align:left;min-width:0}
+#b12s .st-team img{width:clamp(28px,4.2cqw,40px);height:clamp(28px,4.2cqw,40px);object-fit:contain;flex:none}
+#b12s .st-name{font-size:clamp(14px,2cqw,18px);font-weight:700;color:#111;white-space:normal;line-height:1.15}
+#b12s tr.st-me{background:#fff8e6}
+#b12s tr.st-me:hover{background:#fff3d6}
+#b12s tr.st-me td:first-child{box-shadow:inset 5px 0 0 #ffb81c}
+#b12s tr.st-me .st-name{color:#154734}
+#b12s tr.st-cut td{border-bottom:3px dashed #ffb81c}
+#b12s .st-w{color:#1d7a46;font-weight:700}
+#b12s .st-l{color:#c8102e;font-weight:700}
+#b12s .st-t{color:#8a6d00;font-weight:700}
+
+/* Key */
+#b12s .st-key-box{margin:16px 0 0;background:#f4f6f3;border:1px solid #d9dfda;border-radius:8px;overflow:hidden}
+#b12s .st-key-box h3{margin:0;padding:9px 12px;background:#154734;color:#fff;font-size:14px;border-bottom:3px solid #ffb81c}
+#b12s .st-key-box dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px 16px;margin:0;padding:12px}
+#b12s .st-key-box div{display:flex;gap:8px;align-items:baseline;font-size:13px}
+#b12s .st-key-box dt{flex:none;font-weight:800;color:#154734;min-width:58px}
+#b12s .st-key-box dd{margin:0;color:#333}
+#b12s .st-swatch{display:inline-block;width:30px;border-bottom:3px dashed #ffb81c;transform:translateY(-4px)}
+#b12s .st-swatch.me{border:0;height:14px;width:30px;background:#fff8e6;box-shadow:inset 5px 0 0 #ffb81c;transform:translateY(2px)}
+#b12s .st-foot{padding:0 12px 12px;font-size:12px;color:#536257}
+#b12s .st-refresh{border:1px solid #154734;border-radius:999px;background:#fff;color:#154734;font:700 11px 'Open Sans',Arial,sans-serif;padding:3px 10px;cursor:pointer;margin-left:6px}
+#b12s .st-refresh:hover{background:#154734;color:#fff}
+#b12s button:focus-visible{outline:2px solid #ffb81c;outline-offset:2px}
+
+/* Medium and narrow screens: drop the least important columns */
+@container (max-width:760px){#b12s .st-c3{display:none}}
+@container (max-width:600px){#b12s .st-c2{display:none}}
+@container (max-width:460px){#b12s .st-c1{display:none}
+  #b12s header{padding:10px 12px}#b12s .st-counter{padding:5px 8px;min-width:64px}#b12s .st-counter span{font-size:10px}
+  #b12s .st-body{padding:8px}#b12s tbody td{padding:8px 4px}#b12s thead th{padding:9px 4px}}
+</style>
+<script>
+(() => {
+// ---- Settings (this is the only part that differs between the five standings pages) ----
+const CONFIG = {"id": "soccer", "title": "Big 12 Soccer Standings", "mode": "soccer", "subtitle": "Conference standings · Updated automatically", "espnPath": "soccer/usa.ncaa.w.1", "ties": true, "confGames": 11, "teams": {"Arizona": "20503", "Arizona State": "20529", "Baylor": "20522", "BYU": "20516", "Cincinnati": "20392", "Colorado": "20528", "Houston": "20610", "Iowa State": "20535", "Kansas": "20494", "Kansas State": "18357", "Oklahoma State": "20501", "TCU": "20518", "Texas Tech": "20540", "UCF": "20504", "Utah": "20520", "West Virginia": "20382"}, "columns": ["sw", "sl", "sd", "pts", "gf", "ga", "ovr", "streak"], "cutoff": {"n": 8, "label": "Top 8 qualify for the Big 12 Tournament"}, "preseasonNote": "Big 12 play has not started yet. Every team is level on 0 points.", "footnote": "Points: 3 for a win, 1 for a tie. Ties on points use the Big 12 soccer tiebreakers (head-to-head, then results against common opponents, then results against teams down the standings); teams still level after that share a place (T-), since disciplinary points aren't available. Conference records are counted from each team's results and do not include the Big 12 Tournament."};
+// Increase the build number every time this file changes.
+const APP_BUILD = '1.1.1';
+const LOGO_BASE = 'logos/';            // same logo folder the transfer portal tracker uses
+const MY_TEAM = 'Baylor';              // row that gets highlighted, and the team in the header box
+const REFRESH_MINUTES = 5;             // re-checks ESPN this often while the page is open
+const API = 'https://site.api.espn.com/apis';
+
+// ---- Helpers -------------------------------------------------------------
+const root = document.getElementById('b12s');
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slug = s => s.toLowerCase().replace(/&/g, 'and').replace(/['’.]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const ordinal = n => { const s = ['th','st','nd','rd'], v = n % 100; return n + '<sup>' + (s[(v - 20) % 10] || s[v] || s[0]) + '</sup>'; };
+const pct = (w, l, t) => { const g = w + l + (t || 0); return g ? (w + (t || 0) / 2) / g : 0; };
+const fmtPct = (w, l, t) => (w + l + (t || 0)) ? pct(w, l, t).toFixed(3).replace(/^0/, '') : '—';
+const rec = (w, l, t) => w + '-' + l + (CONFIG.ties ? '-' + (t || 0) : '');
+const parseRec = s => { const m = String(s || '').match(/^(\d+)-(\d+)(?:-(\d+))?$/); return m ? { w: +m[1], l: +m[2], t: +(m[3] || 0) } : { w: 0, l: 0, t: 0 }; };
+const stat = (e, key) => { const s = e.stats.find(x => (x.type || x.name) === key); return s ? s : null; };
+const statVal = (e, key) => { const s = stat(e, key); return s ? (s.summary || s.displayValue) : ''; };
+const streakHtml = s => { if (!s || s === '-') return '—'; const c = s[0] === 'W' ? 'st-w' : s[0] === 'L' ? 'st-l' : 'st-t'; return `<span class="${c}">${esc(s)}</span>`; };
+const isDone = c => c && c.status && c.status.type && c.status.type.completed;
+const score = x => { const s = x.score; return s == null ? null : +(typeof s === 'object' ? (s.value != null ? s.value : s.displayValue) : s); };
+
+function getJson(url) {
+  return fetch(url + (url.includes('?') ? '&' : '?') + '_=' + Math.floor(Date.now() / 60000), { cache: 'no-store' })
+    .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+}
+
+// ---- Data: ESPN standings feed (football, basketball, baseball) ----------
+function fromStandings(d) {
+  const st = d.standings || (d.children && d.children[0] && d.children[0].standings);
+  if (!st || !st.entries || !st.entries.length) throw new Error('No standings in feed');
+  const teams = st.entries.map(e => {
+    const t = e.team, logo = t.logos && t.logos[0] && t.logos[0].href;
+    const conf = parseRec(statVal(e, 'vsconf'));
+    const ovr = parseRec(statVal(e, 'total'));
+    const num = k => { const s = stat(e, k); return s ? +s.value || 0 : 0; };
+    return {
+      id: t.id, name: t.location || t.shortDisplayName, espnLogo: logo,
+      cw: conf.w, cl: conf.l, ct: 0, ow: ovr.w, ol: ovr.l, ot: ovr.t,
+      home: statVal(e, 'homerecord') || statVal(e, 'home') || (stat(e, 'homewins') ? num('homewins') + '-' + num('homelosses') : ''),
+      away: statVal(e, 'awayrecord') || statVal(e, 'road') || (stat(e, 'roadwins') ? num('roadwins') + '-' + num('roadlosses') : ''),
+      streak: statVal(e, 'streak'), pf: statVal(e, 'vsconf_pointsfor'), pa: statVal(e, 'vsconf_pointsagainst'),
+      seed: num('playoffseed') || 99, lpct: num('leaguewinpercent')
+    };
+  });
+  const sd = st.seasonDisplayName || (d.season && d.season.displayName) || '';
+  return { teams, season: sd };
+}
+
+// ---- Data: conference records worked out from each team's schedule --------
+// Baseball's feed has no conference W-L and soccer has no standings feed at all,
+// so these count the finished Big 12 vs Big 12 games on every team's schedule.
+function loadSchedules(ids, season) {
+  const q = season ? '?season=' + season : '';
+  return Promise.all(ids.map(id => getJson(`${API}/site/v2/sports/${CONFIG.espnPath}/teams/${id}/schedule${q}`)
+    .then(d => ({ id, d })).catch(() => ({ id, d: null }))));
+}
+function gamesFrom(scheds) {
+  const games = new Map(), info = {};
+  scheds.forEach(({ id, d }) => {
+    if (!d) return;
+    if (d.team) info[id] = { name: d.team.location || d.team.displayName, espnLogo: d.team.logo };
+    (d.events || []).forEach(ev => {
+      const c = ev.competitions && ev.competitions[0];
+      if (!c || games.has(ev.id)) return;
+      const notes = (c.notes || []).map(n => n.headline || '').join(' ');
+      games.set(ev.id, {
+        id: ev.id, date: new Date(ev.date), done: isDone(c), notes,
+        post: /post/i.test((ev.seasonType && ev.seasonType.name) || '') || /tournament|championship|ncaa|regional|super/i.test(notes),
+        sides: c.competitors.map(x => ({ id: x.team.id || x.id, score: score(x), winner: x.winner === true }))
+      });
+    });
+  });
+  return { games: [...games.values()].sort((a, b) => a.date - b.date), info };
+}
+function result(g, id) {
+  const me = g.sides.find(s => s.id === id), op = g.sides.find(s => s.id !== id);
+  if (!me || !op) return null;
+  if (me.winner) return 'W'; if (op.winner) return 'L';
+  if (me.score != null && op.score != null) return me.score > op.score ? 'W' : me.score < op.score ? 'L' : 'T';
+  return null;
+}
+function streakOf(list) {
+  if (!list.length) return '';
+  const last = list[list.length - 1]; let n = 0;
+  for (let i = list.length - 1; i >= 0 && list[i] === last; i--) n++;
+  return last + n;
+}
+
+// Soccer: Big 12 vs Big 12 games, in date order, up to each team's league schedule length (the rest is the Big 12 Tournament).
+function buildSoccer(scheds) {
+  const ids = Object.keys(CONFIG.teams).map(k => CONFIG.teams[k]);
+  const name = {}; Object.keys(CONFIG.teams).forEach(k => { name[CONFIG.teams[k]] = k; });
+  const { games, info } = gamesFrom(scheds);
+  const T = {}; ids.forEach(id => { T[id] = { id, name: name[id], espnLogo: info[id] && info[id].espnLogo, cw: 0, cl: 0, ct: 0, ow: 0, ol: 0, ot: 0, gf: 0, ga: 0, cg: 0, form: [], games: [] }; });
+  const inConf = new Set(ids);
+  games.forEach(g => {
+    if (!g.done) return;
+    const conf = g.sides.length === 2 && g.sides.every(s => inConf.has(s.id)) && !g.post &&
+      g.sides.every(s => T[s.id].cg < CONFIG.confGames);
+    g.sides.forEach(s => {
+      const t = T[s.id]; if (!t) return;
+      const r = result(g, s.id); if (!r) return;
+      if (r === 'W') t.ow++; else if (r === 'L') t.ol++; else t.ot++;
+      t.form.push(r);
+      if (conf) {
+        const op = g.sides.find(o => o.id !== s.id);
+        t.cg++; if (r === 'W') t.cw++; else if (r === 'L') t.cl++; else t.ct++;
+        t.gf += s.score || 0; t.ga += op.score || 0;
+        t.games.push({ opp: op.id, r, gf: s.score || 0, ga: op.score || 0 });
+      }
+    });
+  });
+  const loaded = scheds.filter(s => s.d).length;
+  if (!loaded) throw new Error('No schedules loaded');
+  return { teams: ids.map(id => Object.assign(T[id], { streak: streakOf(T[id].form), pts: T[id].cw * 3 + T[id].ct })), partial: loaded < ids.length };
+}
+
+// Baseball: Big 12 vs Big 12 regular-season games that are part of a weekend series
+// (a single midweek game between two Big 12 teams is a non-conference game).
+function addBaseballConf(teams, scheds) {
+  const { games } = gamesFrom(scheds);
+  const byId = {}; teams.forEach(t => { byId[t.id] = t; t.cw = 0; t.cl = 0; });
+  const conf = games.filter(g => g.done && !g.post && g.sides.length === 2 && g.sides.every(s => byId[s.id]));
+  const pairKey = g => g.sides.map(s => s.id).sort().join('|');
+  conf.forEach(g => {
+    const k = pairKey(g), day = 864e5;
+    const series = conf.some(o => o !== g && pairKey(o) === k && Math.abs(o.date - g.date) <= 3 * day);
+    const wd = new Date(g.date.getTime() - 6 * 3600e3).getUTCDay(); // day of week in Central time
+    if (!series && wd >= 1 && wd <= 3) return;
+    g.sides.forEach(s => { const r = result(g, s.id); if (r === 'W') byId[s.id].cw++; else if (r === 'L') byId[s.id].cl++; });
+  });
+}
+
+function seasonYear(label) { const m = String(label).match(/(\d{4})(?:-(\d{2}))?/); return m ? (m[2] ? +(m[1].slice(0, 2) + m[2]) : +m[1]) : null; }
+
+function loadData() {
+  const now = new Date(), yr = now.getFullYear();
+  if (CONFIG.mode === 'soccer') {
+    return loadSchedules(Object.values(CONFIG.teams)).then(s => {
+      const out = buildSoccer(s);
+      const yr2 = (() => { const d = s.find(x => x.d && x.d.season); return d ? d.d.season.year : yr; })();
+      return { teams: out.teams, season: String(yr2), partial: out.partial };
+    });
+  }
+  // Baseball's feed sticks on an old season unless one is asked for; it falls back to the latest it has.
+  const season = CONFIG.mode === 'baseball' ? '&season=' + (now.getMonth() >= 6 ? yr + 1 : yr) : '';
+  return getJson(`${API}/v2/sports/${CONFIG.espnPath}/standings?group=${CONFIG.group}${season}`).then(d => {
+    const out = fromStandings(d);
+    if (CONFIG.mode !== 'baseball') return out;
+    const y = seasonYear(out.season);
+    out.season = y ? String(y) : out.season;
+    return loadSchedules(out.teams.map(t => t.id), y).then(s => {
+      if (!s.some(x => x.d)) { out.teams.forEach(t => { t.cw = t.cl = 0; }); out.confMissing = true; return out; }
+      addBaseballConf(out.teams, s);
+      out.partial = s.some(x => !x.d);
+      return out;
+    });
+  });
+}
+
+// ---- Ordering and ranks ----------------------------------------------------
+// Big 12 soccer tiebreakers, as SicEm365 reads the conference's procedure:
+//  Two teams: 1 head-to-head, 2 points vs common opponents, 3 wins vs common opponents,
+//    4 goal difference vs common opponents, 5 goals scored vs common opponents,
+//    6-8 win-loss record, then goal difference, then goals scored vs the highest-placed common opponent, working down the table
+//    (a group of opponents level on points is taken together as a group).
+//  Three or more teams: start at step 2. When a step splits them, a pair left over restarts at step 1
+//    and a group of three or more restarts at step 2.
+//  Step 9 (fewest disciplinary points) and step 10 (draw) can't be worked out from game results,
+//    so teams still level after step 8 share a place (T-).
+const gPts = g => g.r === 'W' ? 3 : g.r === 'T' ? 1 : 0;
+function vs(t, oppIds) {
+  const o = { pts: 0, w: 0, gd: 0, gf: 0, n: 0, t: 0 };
+  t.games.forEach(g => { if (oppIds.has(g.opp)) { o.n++; o.pts += gPts(g); o.w += g.r === 'W' ? 1 : 0; o.t += g.r === 'T' ? 1 : 0; o.gd += g.gf - g.ga; o.gf += g.gf; } });
+  o.wl = o.n ? (o.w + o.t / 2) / o.n : 0; // win-loss record, a tie counting as half a win
+  return o;
+}
+// Splits a group on one measure (higher is better). Returns null when it doesn't separate anyone.
+function splitBy(group, val) {
+  const v = new Map(group.map(t => [t, val(t)]));
+  const sorted = group.slice().sort((a, b) => v.get(b) - v.get(a));
+  if (v.get(sorted[0]) === v.get(sorted[sorted.length - 1])) return null;
+  const tiers = [];
+  sorted.forEach(t => { const last = tiers[tiers.length - 1]; if (last && v.get(last[0]) === v.get(t)) last.push(t); else tiers.push([t]); });
+  return tiers;
+}
+const playedAll = (group, oppId) => group.every(t => t.games.some(g => g.opp === oppId));
+function soccerTiebreak(group, table) {
+  if (group.length < 2) return [group];
+  const resolve = tiers => [].concat(...tiers.map(tier => soccerTiebreak(tier, table)));
+  // Step 1 (two teams only): head-to-head
+  if (group.length === 2) {
+    const [a, b] = group;
+    if (a.games.some(g => g.opp === b.id)) {
+      const tiers = splitBy(group, t => vs(t, new Set([t === a ? b.id : a.id])).pts);
+      if (tiers) return tiers;
+    }
+  }
+  // Steps 2-5: common conference opponents (teams every tied team played)
+  const common = new Set(table.filter(o => !group.includes(o) && playedAll(group, o.id)).map(o => o.id));
+  for (const k of ['pts', 'w', 'gd', 'gf']) {
+    const tiers = splitBy(group, t => vs(t, common)[k]);
+    if (tiers) return resolve(tiers);
+  }
+  // Steps 6-8: down the table from the top, one placing at a time (teams level on points taken as a group)
+  const others = table.filter(o => !group.includes(o));
+  for (let i = 0; i < others.length;) {
+    let j = i; while (j < others.length && others[j].pts === others[i].pts) j++;
+    const level = new Set(others.slice(i, j).filter(o => playedAll(group, o.id)).map(o => o.id));
+    i = j;
+    if (!level.size) continue;
+    for (const k of ['wl', 'gd', 'gf']) {
+      const tiers = splitBy(group, t => vs(t, level)[k]);
+      if (tiers) return resolve(tiers);
+    }
+  }
+  return [group]; // still level: shares a place
+}
+function order(teams) {
+  const confStarted = teams.some(t => t.cw + t.cl + t.ct > 0);
+  const list = teams.slice();
+  if (CONFIG.mode === 'soccer') {
+    list.sort((a, b) => b.pts - a.pts || a.name.localeCompare(b.name));
+    const ordered = [];
+    for (let i = 0; i < list.length;) {
+      let j = i; while (j < list.length && list[j].pts === list[i].pts) j++;
+      soccerTiebreak(list.slice(i, j), list).forEach(tier => {
+        const rank = ordered.length + 1;
+        tier.forEach(t => { t.rank = rank; t.tied = tier.length > 1; ordered.push(t); });
+      });
+      i = j;
+    }
+    list.length = 0; ordered.forEach(t => list.push(t));
+  } else {
+    list.sort((a, b) => confStarted
+      ? pct(b.cw, b.cl) - pct(a.cw, a.cl) || b.cw - a.cw || a.seed - b.seed || pct(b.ow, b.ol, b.ot) - pct(a.ow, a.ol, a.ot)
+      : pct(b.ow, b.ol, b.ot) - pct(a.ow, a.ol, a.ot) || b.ow - a.ow || a.name.localeCompare(b.name));
+    list.forEach((t, i) => { t.rank = i + 1; t.tied = false; });
+    const lead = list[0];
+    list.forEach(t => { const gb = ((lead.cw - t.cw) + (t.cl - lead.cl)) / 2; t.gb = gb <= 0 ? '—' : String(gb).replace('.5', '½'); });
+  }
+  return { list, confStarted };
+}
+
+// ---- Columns ---------------------------------------------------------------
+// hide: 1 = hidden on phones, 2 = hidden on small tablets, 3 = hidden on narrow embeds
+const COLS = {
+  conf:    { label: 'Big 12', group: 'conf', key: true, cell: t => rec(t.cw, t.cl) },
+  cpct:    { label: 'Pct', group: 'conf', hide: 1, cell: t => fmtPct(t.cw, t.cl) },
+  gb:      { label: 'GB', group: 'conf', hide: 2, cell: t => t.gb },
+  pf:      { label: 'PF', group: 'conf', hide: 2, cell: t => t.pf || '0' },
+  pa:      { label: 'PA', group: 'conf', hide: 2, cell: t => t.pa || '0' },
+  sw:      { label: 'W', group: 'conf', cell: t => t.cw },
+  sl:      { label: 'L', group: 'conf', cell: t => t.cl },
+  sd:      { label: 'T', group: 'conf', cell: t => t.ct },
+  pts:     { label: 'Pts', group: 'conf', key: true, cell: t => t.pts },
+  gf:      { label: 'GF', group: 'conf', hide: 2, cell: t => t.gf },
+  ga:      { label: 'GA', group: 'conf', hide: 2, cell: t => t.ga },
+  ovr:     { label: 'Overall', group: 'ovr', cell: t => rec(t.ow, t.ol, t.ot) },
+  opct:    { label: 'Ovr Pct', group: 'ovr', hide: 3, cell: t => fmtPct(t.ow, t.ol, t.ot) },
+  home:    { label: 'Home', group: 'ovr', hide: 3, cell: t => t.home || '—' },
+  away:    { label: 'Away', group: 'ovr', hide: 3, cell: t => t.away || '—' },
+  streak:  { label: 'Strk', group: 'ovr', hide: 1, cell: t => streakHtml(t.streak) }
+};
+const KEY_TEXT = {
+  conf: 'Conference record (wins-losses)', cpct: 'Conference winning percentage', gb: 'Games behind the conference leader',
+  pf: 'Points scored in conference games', pa: 'Points allowed in conference games',
+  sw: 'Conference wins', sl: 'Conference losses', sd: 'Conference ties (draws)', pts: 'Points: 3 for a win, 1 for a tie',
+  gf: 'Goals scored in conference matches', ga: 'Goals allowed in conference matches',
+  ovr: CONFIG.ties ? 'Overall record (wins-losses-ties)' : 'Overall record (wins-losses)', opct: 'Overall winning percentage',
+  home: 'Overall home record', away: 'Overall road record', streak: 'Current winning (W) or losing (L) streak'
+};
+
+// ---- Render ----------------------------------------------------------------
+let data = null, loadError = '', syncedAt = null, loading = false;
+function headerHtml(o) {
+  const season = data && data.season ? data.season : '';
+  const time = syncedAt ? new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }).format(syncedAt) + ' CT' : 'Loading…';
+  let box = '';
+  const me = o && o.list.find(t => t.name === MY_TEAM);
+  if (me) {
+    const place = o.confStarted ? (me.tied ? '<small style="font-size:.5em;color:#ffdf85">T-</small>' : '') + ordinal(me.rank) : '—';
+    const sub = CONFIG.mode === 'soccer' ? rec(me.cw, me.cl, me.ct) + ' · ' + me.pts + ' pts' : (o.confStarted ? rec(me.cw, me.cl) + ' Big 12' : rec(me.ow, me.ol, me.ot) + ' overall');
+    box = `<div class="st-counters"><div class="st-counter"><span>BAYLOR</span><strong>${place}</strong><small>${esc(sub)}</small></div></div>`;
+  }
+  return `<header><div class="st-hl"><div class="st-hc">
+    <h2>${esc((season ? season + ' ' : '') + CONFIG.title)}</h2>
+    <div>${esc(CONFIG.subtitle)}</div>
+    <div class="st-hm"><span>Updated ${esc(time)}</span><span class="st-build">Build ${APP_BUILD}</span></div>
+  </div>${box}</div></header>`;
+}
+function tableHtml(o) {
+  const cols = CONFIG.columns.map(k => Object.assign({ k }, COLS[k]));
+  const hc = c => c.hide ? ' st-c' + c.hide : '';
+  const head = '<tr><th class="st-left">#</th><th class="st-left">Team</th>' + cols.map(c => `<th class="${hc(c)}" title="${esc(KEY_TEXT[c.k])}">${esc(c.label)}</th>`).join('') + '</tr>';
+  const firstOfGroup = new Set(cols.filter((c, i) => i > 0 && cols[i - 1].group !== c.group).map(c => c.k));
+  const cut = o.confStarted && CONFIG.cutoff ? CONFIG.cutoff.n : 0;
+  const rows = o.list.map((t, i) => {
+    const local = LOGO_BASE + slug(t.name) + '.png';
+    const logo = `<img src="${esc(local)}" alt="" loading="lazy" onerror="if(this.dataset.f||!this.dataset.alt){this.style.visibility='hidden'}else{this.dataset.f=1;this.src=this.dataset.alt}" data-alt="${esc(t.espnLogo || '')}">`;
+    const rank = o.confStarted ? (t.tied ? 'T-' : '') + t.rank : '—';
+    const cls = [t.name === MY_TEAM ? 'st-me' : '', cut && i === cut - 1 && i < o.list.length - 1 ? 'st-cut' : ''].filter(Boolean).join(' ');
+    return `<tr${cls ? ` class="${cls}"` : ''}><td class="st-rank">${rank}</td><td><div class="st-team">${logo}<span class="st-name">${esc(t.name)}</span></div></td>` +
+      cols.map(c => `<td class="${[hc(c).trim(), c.key ? 'st-key' : '', firstOfGroup.has(c.k) ? 'st-first' : ''].filter(Boolean).join(' ')}">${c.cell(t)}</td>`).join('') + '</tr>';
+  }).join('');
+  return `<table class="st-table"><thead>${head}</thead><tbody>${rows}</tbody></table>`;
+}
+function keyHtml(o) {
+  const items = CONFIG.columns.map(k => `<div><dt>${esc(COLS[k].label)}</dt><dd>${esc(KEY_TEXT[k])}</dd></div>`);
+  items.push(`<div><dt><span class="st-swatch me"></span></dt><dd>Baylor</dd></div>`);
+  if (CONFIG.cutoff) items.push(`<div><dt><span class="st-swatch"></span></dt><dd>${esc(CONFIG.cutoff.label)}</dd></div>`);
+  return `<div class="st-key-box"><h3>Key</h3><dl>${items.join('')}</dl></div>`;
+}
+function render() {
+  const o = data ? order(data.teams) : null;
+  let body;
+  if (!data && loadError) body = `<div class="st-status">${esc(loadError)}</div>`;
+  else if (!data) body = '<div class="st-status">Loading standings…</div>';
+  else {
+    const notes = [];
+    if (!o.confStarted) notes.push(CONFIG.preseasonNote);
+    if (data.partial) notes.push('Some team schedules did not load, so a few records may be incomplete. They will fill in on the next update.');
+    if (data.confMissing) notes.push('Conference records could not load right now. Showing overall records.');
+    body = notes.map(n => `<p class="st-notice">${esc(n)}</p>`).join('') + tableHtml(o) + keyHtml(o);
+  }
+  const foot = `<div class="st-foot">${esc(CONFIG.footnote)} Data: ESPN. Updates automatically.<button type="button" class="st-refresh" data-act="refresh">${loading ? 'Updating…' : 'Refresh'}</button></div>`;
+  root.innerHTML = headerHtml(o) + `<div class="st-body">${body}</div>` + (data ? foot : '');
+  reportHeight();
+}
+
+// ---- Loading and auto-refresh ------------------------------------------------
+function refresh() {
+  if (loading) return;
+  loading = true; if (data) render();
+  loadData().then(d => { data = d; syncedAt = new Date(); loadError = ''; })
+    .catch(() => { if (!data) loadError = 'The standings could not load right now. Please refresh the page.'; })
+    .then(() => { loading = false; render(); });
+}
+root.addEventListener('click', e => { if (e.target.closest('[data-act="refresh"]')) refresh(); });
+setInterval(() => { if (!document.hidden) refresh(); }, REFRESH_MINUTES * 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && syncedAt && Date.now() - syncedAt > REFRESH_MINUTES * 60000) refresh(); });
+
+// ---- Embed support: tells the SicEm365 page how tall the iframe should be ----
+const EMBED = window.parent !== window;
+let lastHeight = 0;
+function reportHeight() {
+  if (!EMBED) return;
+  const h = Math.ceil(root.getBoundingClientRect().bottom + window.scrollY);
+  if (Math.abs(h - lastHeight) > 1) { lastHeight = h; try { window.parent.postMessage({ type: 'b12s:height', height: h, sport: CONFIG.id }, '*'); } catch (e) {} }
+}
+if (EMBED) {
+  if (window.ResizeObserver) new ResizeObserver(reportHeight).observe(root);
+  window.addEventListener('load', reportHeight);
+  window.addEventListener('message', e => {
+    if (e.source === window.parent && e.data && e.data.type === 'b12s:hello') { lastHeight = 0; reportHeight(); }
+  });
+}
+
+render();
+refresh();
+})();
+</script>
+</body>
+</html>
