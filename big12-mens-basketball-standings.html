@@ -75,7 +75,7 @@
 // ---- Settings (this is the only part that differs between the five standings pages) ----
 const CONFIG = {"id": "mbb", "title": "Big 12 Men's Basketball Standings", "mode": "espn", "subtitle": "Conference standings · Updated automatically", "espnPath": "basketball/mens-college-basketball", "group": 8, "ties": false, "columns": ["conf", "cpct", "gb", "ovr", "home", "away", "streak"], "cutoff": {"n": 4, "label": "Top 4 earn a double bye in the Big 12 Tournament"}, "preseasonNote": "Big 12 play has not started yet. Teams are listed by overall record until conference games begin.", "footnote": "Teams with the same conference record are listed in the order ESPN uses for the Big 12 standings (tiebreakers)."};
 // Increase the build number every time this file changes.
-const APP_BUILD = '1.1.0';
+const APP_BUILD = '1.1.1';
 const LOGO_BASE = 'logos/';            // same logo folder the transfer portal tracker uses
 const MY_TEAM = 'Baylor';              // row that gets highlighted, and the team in the header box
 const REFRESH_MINUTES = 5;             // re-checks ESPN this often while the page is open
@@ -239,7 +239,7 @@ function loadData() {
 // Big 12 soccer tiebreakers, as SicEm365 reads the conference's procedure:
 //  Two teams: 1 head-to-head, 2 points vs common opponents, 3 wins vs common opponents,
 //    4 goal difference vs common opponents, 5 goals scored vs common opponents,
-//    6-8 results, then goal difference, then goals scored vs the highest-placed common opponent, working down the table
+//    6-8 win-loss record, then goal difference, then goals scored vs the highest-placed common opponent, working down the table
 //    (a group of opponents level on points is taken together as a group).
 //  Three or more teams: start at step 2. When a step splits them, a pair left over restarts at step 1
 //    and a group of three or more restarts at step 2.
@@ -247,8 +247,9 @@ function loadData() {
 //    so teams still level after step 8 share a place (T-).
 const gPts = g => g.r === 'W' ? 3 : g.r === 'T' ? 1 : 0;
 function vs(t, oppIds) {
-  const o = { pts: 0, w: 0, gd: 0, gf: 0 };
-  t.games.forEach(g => { if (oppIds.has(g.opp)) { o.pts += gPts(g); o.w += g.r === 'W' ? 1 : 0; o.gd += g.gf - g.ga; o.gf += g.gf; } });
+  const o = { pts: 0, w: 0, gd: 0, gf: 0, n: 0, t: 0 };
+  t.games.forEach(g => { if (oppIds.has(g.opp)) { o.n++; o.pts += gPts(g); o.w += g.r === 'W' ? 1 : 0; o.t += g.r === 'T' ? 1 : 0; o.gd += g.gf - g.ga; o.gf += g.gf; } });
+  o.wl = o.n ? (o.w + o.t / 2) / o.n : 0; // win-loss record, a tie counting as half a win
   return o;
 }
 // Splits a group on one measure (higher is better). Returns null when it doesn't separate anyone.
@@ -285,7 +286,7 @@ function soccerTiebreak(group, table) {
     const level = new Set(others.slice(i, j).filter(o => playedAll(group, o.id)).map(o => o.id));
     i = j;
     if (!level.size) continue;
-    for (const k of ['pts', 'gd', 'gf']) {
+    for (const k of ['wl', 'gd', 'gf']) {
       const tiers = splitBy(group, t => vs(t, level)[k]);
       if (tiers) return resolve(tiers);
     }
