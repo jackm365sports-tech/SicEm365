@@ -54,7 +54,7 @@
 #b12s .st-card{position:relative;padding:16px 18px;display:grid;gap:10px}
 #b12s .st-kicker{color:#ffb81c;font-weight:800;font-size:11px;letter-spacing:.06em;padding-right:34px;text-transform:uppercase}
 #b12s .st-card-top{display:flex;align-items:center;gap:14px;padding-bottom:10px;border-bottom:2px solid #ffb81c}
-#b12s .st-card-top img{width:62px;height:62px;object-fit:contain;background:#fff;border-radius:50%;padding:7px;box-shadow:0 0 0 3px #ffb81c;flex:none}
+#b12s .st-card-top img{width:62px;height:62px;object-fit:contain;background:#fff;border-radius:10px;padding:5px;box-shadow:0 0 0 3px #ffb81c;flex:none}
 #b12s .st-card-top h2{margin:0;font-size:21px;line-height:1.15;color:#fff}
 #b12s .st-card-top h2 .st-badge{font-size:12px;vertical-align:3px}
 #b12s .st-card .st-b-spot{background:#fff;color:#154734}
@@ -63,7 +63,11 @@
 #b12s .st-facts b{display:block;font-size:15px;color:#fff}
 #b12s .st-card h4{color:#ffb81c;margin:2px 0 0;font-size:13px}
 #b12s .st-games{display:grid}
-#b12s .st-game{display:grid;grid-template-columns:78px minmax(0,1fr) auto;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid #ffffff26;font-size:13px}
+#b12s .st-game{display:grid;grid-template-columns:78px minmax(0,1fr) auto;align-items:center;gap:10px;padding:7px 8px;border-bottom:1px solid #ffffff26;font-size:13px}
+#b12s .st-game.away{background:#47665a;border-bottom-color:#ffffff33}
+#b12s .st-game.away .st-ha{color:#fff;font-weight:700}
+#b12s .st-away-key{display:inline-block;width:14px;height:10px;background:#47665a;border:1px solid #ffffff55;border-radius:2px;margin:0 4px 0 10px;vertical-align:-1px}
+#b12s .st-card h4 small{font-weight:400;color:#d9e6dd;font-size:11px}
 #b12s .st-game:last-child{border-bottom:0}
 #b12s .st-gdate{color:#ffdf85;font-weight:700;font-size:12px;line-height:1.2}
 #b12s .st-gdate small{display:block;font-weight:400;color:#d9e6dd;font-size:11px}
@@ -81,7 +85,7 @@
 #b12s .st-card .st-close{position:absolute;right:10px;top:10px;width:30px;height:30px;border:1px solid #ffffff70;border-radius:50%;background:transparent;color:#fff;font-size:14px;cursor:pointer}
 #b12s .st-card .st-back{justify-self:start;border:1px solid #ffffff70;background:transparent;color:#fff;font:700 12px 'Open Sans',Arial,sans-serif;padding:7px 12px;border-radius:7px;cursor:pointer}
 #b12s .st-card .st-msg{padding:16px 0;color:#d9e6dd}
-@container (max-width:460px){#b12s .st-game{grid-template-columns:60px minmax(0,1fr) auto;gap:8px}#b12s .st-card{padding:14px 12px}}
+@container (max-width:460px){#b12s .st-game{grid-template-columns:56px minmax(0,1fr) auto;gap:8px;padding:7px 6px}#b12s .st-card{padding:14px 12px}}
 #b12s .st-team img{width:clamp(28px,4.2cqw,40px);height:clamp(28px,4.2cqw,40px);object-fit:contain;flex:none}
 #b12s .st-name{font-size:clamp(14px,2cqw,18px);font-weight:700;color:#111;white-space:normal;line-height:1.15}
 #b12s tr.st-me{background:#fff8e6}
@@ -117,9 +121,9 @@
 <script>
 (() => {
 // ---- Settings (this is the only part that differs between the five standings pages) ----
-const CONFIG = {"id": "wbb", "title": "Big 12 Women's Basketball Standings", "mode": "espn", "subtitle": "Conference standings · Updated automatically", "espnPath": "basketball/womens-college-basketball", "group": 8, "ties": false, "columns": ["conf", "cpct", "gb", "ovr", "home", "away", "streak"], "cutoff": {"n": 4, "label": "Top 4 earn a double bye in the Big 12 Tournament"}, "clinch": {"title": true, "spot": {"n": 4, "sym": "DB", "label": "Clinched a top-4 seed and a double bye in the Big 12 Tournament"}}, "preseasonNote": "Big 12 play has not started yet. Teams are listed by overall record until conference games begin.", "footnote": "Teams with the same conference record are listed in the order ESPN uses for the Big 12 standings (tiebreakers)."};
+const CONFIG = {"id": "wbb", "title": "Big 12 Women's Basketball Standings", "mode": "espn", "subtitle": "Conference standings · Updated automatically", "espnPath": "basketball/womens-college-basketball", "group": 8, "ties": false, "columns": ["conf", "cpct", "gb", "ovr", "home", "away", "streak"], "cutoff": {"n": 4, "label": "Top 4 earn a double bye in the Big 12 Tournament"}, "clinch": {"title": true, "spot": {"n": 4, "sym": "BYE x2", "label": "Clinched a top-4 seed and a double bye in the Big 12 Tournament"}}, "preseasonNote": "Big 12 play has not started yet. Teams are listed by overall record until conference games begin.", "footnote": "Teams with the same conference record are listed in the order ESPN uses for the Big 12 standings (tiebreakers)."};
 // Increase the build number every time this file changes.
-const APP_BUILD = '1.2.0';
+const APP_BUILD = '1.2.1';
 const LOGO_BASE = 'logos/';            // same logo folder the transfer portal tracker uses
 const MY_TEAM = 'Baylor';              // row that gets highlighted, and the team in the header box
 const REFRESH_MINUTES = 5;             // re-checks ESPN this often while the page is open
@@ -420,7 +424,7 @@ const CLINCH = {
   title: { sym: '★', cls: 'title', text: () => 'Clinched the Big 12 regular-season title outright' },
   share: { sym: '☆', cls: 'share', text: () => 'Clinched at least a share of the Big 12 regular-season title' },
   spot:  { sym: () => CONFIG.clinch.spot.sym, cls: 'spot', text: () => CONFIG.clinch.spot.label },
-  bowl:  { sym: 'BE', cls: 'spot', text: () => 'Bowl eligible (6 or more wins)' }
+  bowl:  { sym: 'BOWL', cls: 'spot', text: () => 'Bowl eligible (6 or more wins)' }
 };
 const badge = k => { const b = CLINCH[k]; if (!b) return ''; const sym = typeof b.sym === 'function' ? b.sym() : b.sym;
   return `<span class="st-badge st-b-${b.cls}" title="${esc(b.text())}">${esc(sym)}</span>`; };
@@ -556,7 +560,7 @@ function gameRow(ev, id, confIds) {
   } else if (st.state === 'in') res = `<div class="st-gres live">LIVE ${score(me) != null ? score(me) + '-' + score(op) : ''}</div>`;
   else if (st.state === 'post') res = `<div class="st-gres up">${esc(st.shortDetail || st.description || '')}</div>`;
   else res = `<div class="st-gres up">${ev.timeValid === false || c.timeValid === false ? 'TBA' : esc(fmtTime.format(d))}</div>`;
-  return `<div class="st-game"><div class="st-gdate">${esc(fmtMD.format(d))}<small>${esc(fmtDay.format(d))}</small></div>
+  return `<div class="st-game${ha === 'at' ? ' away' : ''}"><div class="st-gdate">${esc(fmtMD.format(d))}<small>${esc(fmtDay.format(d))}</small></div>
     <div class="st-gopp"><span class="st-ha">${ha}</span>${logoImg(oname, ologo)}<div><div class="st-gname">${rank ? `<i>#${rank}</i>` : ''}${esc(oname)}${isConf ? '<span class="st-conf">BIG 12</span>' : ''}</div>${sub ? `<div class="st-gnote">${esc(sub)}</div>` : ''}</div></div>${res}</div>`;
 }
 function cardHtml(t, body) {
@@ -568,7 +572,7 @@ function cardHtml(t, body) {
     <div class="st-card-top">${logoImg(t.name, t.espnLogo)}<div><h2>${esc(t.name)}${badge(row.clinch)}</h2>
       <div class="st-facts"><div>Big 12 place<b>${esc(place)}</b></div><div>Big 12<b>${esc(conf)}</b></div><div>Overall<b>${esc(rec(row.ow, row.ol, row.ot))}</b></div>${row.streak ? `<div>Streak<b>${esc(row.streak)}</b></div>` : ''}</div>
       ${row.clinch ? `<div class="st-gnote" style="margin-top:6px;color:#ffdf85">${esc(CLINCH[row.clinch].text())}</div>` : ''}</div></div>
-    <h4>Schedule &amp; Results</h4>${body}
+    <h4>Schedule &amp; Results<small><span class="st-away-key"></span>Road games</small></h4>${body}
     <button type="button" class="st-back">Back to standings</button></div>`;
 }
 function openTeam(id, trigger) {
