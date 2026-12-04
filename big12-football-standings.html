@@ -118,6 +118,7 @@
 #b12s button:focus-visible{outline:2px solid #ffb81c;outline-offset:2px}
 
 /* Medium and narrow screens: drop the least important columns */
+@container (min-width:461px){#b12s .st-po,#b12s .st-key-box .st-po{display:none}}
 @container (max-width:760px){#b12s .st-c3{display:none}}
 @container (max-width:600px){#b12s .st-c2{display:none}}
 @container (max-width:460px){#b12s .st-c1{display:none}
@@ -129,7 +130,7 @@
 // ---- Settings (this is the only part that differs between the five standings pages) ----
 const CONFIG = {"id": "football", "title": "Big 12 Football Standings", "mode": "espn", "subtitle": "Conference standings · Updated automatically", "espnPath": "football/college-football", "group": 4, "ties": false, "columns": ["conf", "gb", "pf", "pa", "ovr", "home", "away", "streak"], "cutoff": null, "clinch": {"bowl": 6}, "seasons": {"first": 2011}, "preseasonNote": "Conference play has not started yet. Teams are listed by overall record.", "footnote": "Teams with the same conference record are listed in the order ESPN uses for the Big 12 standings (tiebreakers)."};
 // Increase the build number every time this file changes.
-const APP_BUILD = '1.3.0';
+const APP_BUILD = '1.3.1';
 const LOGO_BASE = 'logos/';            // same logo folder the transfer portal tracker uses
 const MY_TEAM = 'Baylor';              // row that gets highlighted, and the team in the header box
 const REFRESH_MINUTES = 5;             // re-checks ESPN this often while the page is open
@@ -478,6 +479,7 @@ const COLS = {
   gb:      { label: 'GB', group: 'conf', hide: 2, cell: t => t.gb },
   pf:      { label: 'PF', group: 'conf', hide: 2, cell: t => t.pf || '0' },
   pa:      { label: 'PA', group: 'conf', hide: 2, cell: t => t.pa || '0' },
+  srec:    { label: 'Big 12', group: 'conf', key: true, phoneOnly: true, cell: t => rec(t.cw, t.cl, t.ct) },
   sw:      { label: 'W', group: 'conf', cell: t => t.cw },
   sl:      { label: 'L', group: 'conf', cell: t => t.cl },
   sd:      { label: 'T', group: 'conf', cell: t => t.ct },
@@ -493,7 +495,7 @@ const COLS = {
 const KEY_TEXT = {
   conf: 'Conference record (wins-losses)', cpct: 'Conference winning percentage', gb: 'Games behind the conference leader',
   pf: 'Points scored in conference games', pa: 'Points allowed in conference games',
-  sw: 'Conference wins', sl: 'Conference losses', sd: 'Conference ties (draws)', pts: 'Points: 3 for a win, 1 for a tie',
+  srec: 'Conference record (wins-losses-ties)', sw: 'Conference wins', sl: 'Conference losses', sd: 'Conference ties (draws)', pts: 'Points: 3 for a win, 1 for a tie',
   gf: 'Goals scored in conference matches', ga: 'Goals allowed in conference matches',
   ovr: CONFIG.ties ? 'Overall record (wins-losses-ties)' : 'Overall record (wins-losses)', opct: 'Overall winning percentage',
   home: 'Overall home record', away: 'Overall road record', streak: 'Current winning (W) or losing (L) streak'
@@ -519,7 +521,8 @@ function headerHtml(o) {
 }
 function tableHtml(o) {
   const cols = CONFIG.columns.map(k => Object.assign({ k }, COLS[k]));
-  const hc = c => c.hide ? ' st-c' + c.hide : '';
+  // CONFIG.phone lists the columns kept on phones; phoneOnly columns appear only there
+  const hc = c => c.phoneOnly ? ' st-po' : CONFIG.phone ? (CONFIG.phone.includes(c.k) ? '' : ' st-c' + (c.hide || 1)) : c.hide ? ' st-c' + c.hide : '';
   const head = '<tr><th class="st-left">#</th><th class="st-left">Team</th>' + cols.map(c => `<th class="${hc(c)}" title="${esc(KEY_TEXT[c.k])}">${esc(c.label)}</th>`).join('') + '</tr>';
   const firstOfGroup = new Set(cols.filter((c, i) => i > 0 && cols[i - 1].group !== c.group).map(c => c.k));
   const cut = o.confStarted && CONFIG.cutoff && !data.past ? CONFIG.cutoff.n : 0;
@@ -534,7 +537,7 @@ function tableHtml(o) {
   return `<table class="st-table"><thead>${head}</thead><tbody>${rows}</tbody></table>`;
 }
 function keyHtml(o) {
-  const items = CONFIG.columns.map(k => `<div><dt>${esc(COLS[k].label)}</dt><dd>${esc(KEY_TEXT[k])}</dd></div>`);
+  const items = CONFIG.columns.map(k => `<div${COLS[k].phoneOnly ? ' class="st-po"' : ''}><dt>${esc(COLS[k].label)}</dt><dd>${esc(KEY_TEXT[k])}</dd></div>`);
   clinchKeys().forEach(k => items.push(`<div><dt>${badge(k)}</dt><dd>${esc(CLINCH[k].text())}</dd></div>`));
   items.push(`<div><dt><span class="st-swatch me"></span></dt><dd>Baylor</dd></div>`);
   items.push(`<div><dt><span class="st-tap">Tap</span></dt><dd>Tap a team for its schedule and results</dd></div>`);
