@@ -179,8 +179,10 @@ function fromStandings(d) {
 const schedUrl = (id, season, post) => `${API}/site/v2/sports/${CONFIG.espnPath}/teams/${id}/schedule` +
   '?' + [season ? 'season=' + season : '', post ? 'seasontype=3' : ''].filter(Boolean).join('&');
 const schedCache = {};   // team id -> regular-season schedule, reused by the schedule pop-up
-// ESPN marks many campus soccer games as neutral-site. A soccer game only counts as neutral when its stadium
-// is also used by some other team as a home field (e.g. another school's stadium, or Mansfield for the Big 12 Tournament).
+// ESPN's soccer neutral-site flags are unreliable (many campus games are flagged, some neutral games are not).
+// Soccer instead goes by stadium: a team that hosts 3+ games has a known home field, and any game it "hosts"
+// elsewhere is neutral (e.g. an NCAA Tournament game at another school). For a team with few games in the data,
+// ESPN's flag is kept only when the stadium is also another team's home field or the team was there more than once.
 const homeFields = {};   // team id -> { venue name: games hosted there }
 function learnHomeFields(scheds) {
   const seen = new Set();
@@ -193,12 +195,13 @@ function learnHomeFields(scheds) {
   }));
 }
 function isNeutral(c) {
-  if (!c.neutralSite) return false;
-  if (CONFIG.mode !== 'soccer') return true;
+  if (CONFIG.mode !== 'soccer') return !!c.neutralSite;
   const v = c.venue && c.venue.fullName, h = c.competitors.find(x => x.homeAway === 'home');
-  if (!v || !h) return true;
-  const host = h.team.id || h.id;
-  return Object.keys(homeFields).some(id => id !== host && homeFields[id][v]);
+  if (!v || !h) return !!c.neutralSite;
+  const host = h.team.id || h.id, f = homeFields[host] || {};
+  const total = Object.values(f).reduce((a, b) => a + b, 0);
+  if (total >= 3) { const usual = Object.keys(f).reduce((a, b) => (f[b] > f[a] ? b : a)); return v !== usual; }
+  return !!c.neutralSite && ((f[v] || 0) >= 2 || Object.keys(homeFields).some(id => id !== host && homeFields[id][v]));
 }
 function loadSchedules(ids, season) {
   return Promise.all(ids.map(id => getJson(schedUrl(id, season))
