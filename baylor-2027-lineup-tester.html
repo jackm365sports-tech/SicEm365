@@ -308,6 +308,20 @@ async function copyLineup(){
  render();
 }
 
+// Personnel is counted from who is actually placed (RB count, then TE count).
+// While spots are open, show the formation's package and what is still missing.
+const persCode=(rb,te)=>rb===0?'Empty':''+rb+te;
+function personnelInfo(f,skill,rb,te){
+ const spots=f.slots.filter(s=>s.role!=='OL'&&s.role!=='QB');
+ const target=f.pers==='E'?'Empty':f.pers;
+ if(skill.length<spots.length){
+  const open={};for(const s of spots)if(!assign[s.id]||!byKey(assign[s.id]))open[s.role]=(open[s.role]||0)+1;
+  const parts=Object.entries(open).map(([r,n])=>`${n} ${r}`);
+  return {pers:target,persNote:`${parts.join(', ')} spot${spots.length-skill.length>1?'s':''} open`,persOff:false};
+ }
+ const actual=persCode(rb,te);
+ return actual===target?{pers:actual,persNote:'Matches formation',persOff:false}:{pers:actual,persNote:`Formation calls for ${target}`,persOff:true};
+}
 function metrics(){
  const f=formation();const placed=f.slots.map(s=>({s,p:byKey(assign[s.id])})).filter(x=>x.p);
  const grades=placed.map(x=>gradeNum(x.p)).filter(g=>g!=null);
@@ -315,7 +329,7 @@ function metrics(){
  const rb=skill.filter(x=>x.p.pos==='RB').length,te=skill.filter(x=>x.p.pos==='TE').length;
  return {filled:placed.length,total:f.slots.length,avg:grades.length?grades.reduce((a,b)=>a+b,0)/grades.length:null,graded:grades.length,
   snaps:placed.reduce((a,x)=>a+snapsNum(x.p),0),oop:placed.filter(x=>group(x.p.pos)!==x.s.role).length,
-  pers:skill.length===5?(rb===0?'Empty ('+rb+te+')':''+rb+te):'—'};
+  ...personnelInfo(f,skill,rb,te)};
 }
 
 // ---------- JPEG export ----------
@@ -339,7 +353,7 @@ async function downloadJpeg(){
  ctx.font='600 16px Arial, sans-serif';ctx.fillStyle='#d6ddd7';ctx.fillText(`${pers.name} · ${pers.desc}`,34,113);
  // Metric strip
  ctx.fillStyle='#f4f6f3';ctx.fillRect(0,HEAD,W,STRIP);
- const stats=[[m.avg!=null?m.avg.toFixed(1):'—','AVG 2026 PFF GRADE'],[m.snaps.toLocaleString(),'2026 SNAPS ON FIELD'],[m.pers,'PERSONNEL ON FIELD'],[`${m.filled}/${m.total}`,'PLAYERS PLACED']];
+ const stats=[[m.avg!=null?m.avg.toFixed(1):'—','AVG 2026 PFF GRADE'],[m.snaps.toLocaleString(),'2026 SNAPS ON FIELD'],[m.pers,('PERSONNEL · '+m.persNote).toUpperCase()],[`${m.filled}/${m.total}`,'PLAYERS PLACED']];
  stats.forEach(([v,l],i)=>{const x=34+i*(W-68)/4;ctx.fillStyle=green;ctx.font='800 30px Arial, sans-serif';ctx.fillText(v,x,HEAD+46);ctx.fillStyle='#5b675f';ctx.font='700 12px Arial, sans-serif';ctx.fillText(l,x,HEAD+68);});
  // Field
  const FY=HEAD+STRIP;const fy=y=>FY+(y-Y0)/(Y1-Y0)*FH,fx=x=>x/100*W;
@@ -413,7 +427,7 @@ function render(){
    <div class="main">
     <div class="metrics">
      <div class="metric"><b>${m.filled}/${m.total}</b><span>On the field</span></div>
-     <div class="metric"><b>${esc(m.pers)}</b><span>Personnel on field</span></div>
+     <div class="metric${m.persOff?' warn':''}"><b>${esc(m.pers)}</b><span>Personnel · ${esc(m.persNote)}</span></div>
      <div class="metric"><b>${m.avg!=null?m.avg.toFixed(1):'—'}</b><span>Avg 2026 PFF grade${m.graded&&m.graded<m.filled?` (${m.graded} graded)`:''}</span></div>
      <div class="metric"><b>${m.snaps.toLocaleString()}</b><span>2026 snaps on field</span></div>
      <div class="metric${m.oop?' warn':''}"><b>${m.oop}</b><span>Out of position</span></div>
