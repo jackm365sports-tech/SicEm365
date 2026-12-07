@@ -110,7 +110,7 @@ html, body { margin: 0; }
   The gold tag on a coach's card shows the Tenure column (blank = "Career").
 
   Example:
-    <iframe src="https://jackm365sports-tech.github.io/SicEm365/baylor-head-to-head-13.html?a=dave-aranda&b=jeff-traylor"
+    <iframe src="https://jackm365sports-tech.github.io/SicEm365/baylor-head-to-head-14.html?a=dave-aranda&b=jeff-traylor"
             style="width:100%;aspect-ratio:2/1;border:0" title="Head-to-Head"></iframe>
 -->
 <div class="s365 s365--card" id="h2h">
@@ -127,7 +127,7 @@ html, body { margin: 0; }
 (() => {
 // ---- Settings ----------------------------------------------------------
 // Increase the build number every time this file changes.
-const APP_BUILD = '1.0.13';
+const APP_BUILD = '1.0.14';
 // "Head to Head" tab of the portal tracker sheet, published to the web as CSV.
 const SHEET_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSLYutPLmXzuAGDxJrLFkQARiYvIVZgVShebS7htpENK4XRKxPNQ0cXOwM5nWqIYhcwBRCTsBiyHeOl/pub?single=true&output=csv&gid=3';
 const ESPN_STATS = id => `https://site.web.api.espn.com/apis/common/v3/sports/football/college-football/athletes/${id}/stats`;
@@ -155,7 +155,7 @@ const SEASON_A = SIDE_A.season || seasonParam('as'), SEASON_B = SIDE_B.season ||
 // Lists can be different lengths: the embed shows as many rows as the longer side.
 const STATS = {
   QB:  [['Pass Yds', ['site', 'passing', 'YDS']], ['Comp %', ['site', 'passing', 'CMP%']], ['Pass TD', ['site', 'passing', 'TD']],
-        ['INT', ['site', 'passing', 'INT'], true], ['Yds / Att', ['site', 'passing', 'AVG']], ['Sacks Taken', ['site', 'passing', 'SACK'], true],
+        ['INT', ['site', 'passing', 'INT'], true], ['Yds / Att', ['site', 'passing', 'AVG']], ['Pass Yds / Game', ['core', 'passing', 'passingYardsPerGame']],
         ['Rush Yds', ['site', 'rushing', 'YDS']], ['Rush TD', ['site', 'rushing', 'TD']]],
   RB:  [['Rush Yds', ['site', 'rushing', 'YDS']], ['Rush TD', ['site', 'rushing', 'TD']], ['Yds / Carry', ['site', 'rushing', 'AVG']],
         ['Rush Yds / Game', ['core', 'rushing', 'rushingYardsPerGame']], ['Fumbles Lost', ['core', 'general', 'fumblesLost'], true],
@@ -165,7 +165,7 @@ const STATS = {
         ['Catches–Targets', ['pair', ['site', 'receiving', 'REC'], ['tgt']]],
         // YAC: ESPN has it from 2026 only. Career YAC is left out until ESPN has more seasons (revisit when updating this tool).
         ['Yards After Catch', ['core', 'receiving', 'receivingYardsAfterCatch'], false, { since: 2026, noCareer: true }], ['Yds / Catch', ['site', 'receiving', 'AVG']],
-        ['Rec Yds / Game', ['core', 'receiving', 'receivingYardsPerGame']], ['Rush Yds', ['site', 'rushing', 'YDS']]],
+        ['Rec Yds / Game', ['core', 'receiving', 'receivingYardsPerGame']]],
   DEF: [['Tackles', ['site', 'defensive', 'TOT']], ['Solo', ['site', 'defensive', 'SOLO']], ['TFL', ['core', 'defensive', 'tacklesForLoss']],
         ['Sacks', ['site', 'defensive', 'SACK']], ['INT', ['site', 'defensive', 'INT']], ['Pass Def', ['site', 'defensive', 'PD']],
         ['Forced Fum', ['site', 'defensive', 'FF']], ['Fum Rec', ['core', 'general', 'fumblesRecovered']]],
@@ -174,6 +174,25 @@ const STATS = {
   P:   [['Punts', ['site', 'punting', 'PUNTS']], ['Avg', ['site', 'punting', 'AVG']], ['Net Avg', ['core', 'punting', 'netAvgPuntYards']],
         ['Inside 20', ['core', 'punting', 'puntsInside20']], ['Long', ['site', 'punting', 'LNG']], ['Punt Yds', ['site', 'punting', 'YDS']]]
 };
+// Two different position groups: rows pair stats by role (main yards, main TDs, efficiency, per game,
+// volume, ball security, then secondary stats). Names must match the STATS labels; null = nothing across.
+// Pairs not listed here (defense vs. anything) just line up each side's list in order.
+const MIXED = {
+  'QB|RB': [['Pass Yds', 'Rush Yds'], ['Pass TD', 'Rush TD'], ['Yds / Att', 'Yds / Carry'], ['Pass Yds / Game', 'Rush Yds / Game'],
+            ['INT', 'Fumbles Lost'], ['Comp %', 'Rec Yds / Game'], ['Rush Yds', 'Rec Yds'], ['Rush TD', 'Rec TD']],
+  'QB|WR': [['Pass Yds', 'Rec Yds'], ['Pass TD', 'Rec TD'], ['Yds / Att', 'Yds / Catch'], ['Pass Yds / Game', 'Rec Yds / Game'],
+            ['Comp %', 'Catches–Targets'], ['INT', 'Yards After Catch'], ['Rush Yds', null], ['Rush TD', null]],
+  'RB|WR': [['Rush Yds', 'Rec Yds'], ['Rush TD', 'Rec TD'], ['Yds / Carry', 'Yds / Catch'], ['Rush Yds / Game', 'Rec Yds / Game'],
+            ['Fumbles Lost', 'Catches–Targets'], ['Rec Yds', 'Yards After Catch'], ['Rec TD', null], ['Rec Yds / Game', null]],
+  'K|P':    [['FG Made', 'Punts'], ['FG %', 'Avg'], ['Long', 'Long'], ['50+', 'Inside 20'], ['XP', 'Net Avg'], ['Points', 'Punt Yds'], ['FG Att', null]]
+};
+function pairsFor(gA, gB, la, lb) {
+  const find = (list, name) => name == null ? undefined : list.find(st => st[0] === name);
+  const keyed = MIXED[gA + '|' + gB], flipped = MIXED[gB + '|' + gA];
+  if (keyed) return keyed.map(([x, y]) => [find(la, x), find(lb, y)]);
+  if (flipped) return flipped.map(([y, x]) => [find(la, x), find(lb, y)]);
+  return Array.from({ length: Math.max(la.length, lb.length) }, (_, k) => [la[k], lb[k]]);
+}
 // Position (Title / Position column) -> group. Anything not listed counts as defense.
 const GROUP = { QB: 'QB', RB: 'RB', FB: 'RB', WR: 'WR', TE: 'WR', K: 'K', PK: 'K', P: 'P' };
 
@@ -294,7 +313,7 @@ const valueOf = (side, src) => {
 };
 const groupOf = p => { const pos = String(p['Title / Position'] || '').toUpperCase().trim(); return GROUP[pos] || (pos ? 'DEF' : 'QB'); };
 async function playerRows(a, b) {
-  const fullA = STATS[groupOf(a)], fullB = STATS[groupOf(b)], same = fullA === fullB;
+  const gA = groupOf(a), gB = groupOf(b), fullA = STATS[gA], fullB = STATS[gB], same = fullA === fullB;
   const [da, db] = await Promise.all([loadSide(a, SEASON_A, fullA), loadSide(b, SEASON_B, fullB)]);
   const career = side => side.season === 'career';
   const keep = (st, side) => !(st[3] && st[3].noCareer && career(side));
@@ -308,15 +327,17 @@ async function playerRows(a, b) {
     return { v, t: v ?? '—' };
   };
   const rows = [];
-  for (let k = 0; k < Math.max(ga.length, gb.length); k++) {
-    const sa = ga[k], sb = gb[k], xa = shown(sa, da), xb = shown(sb, db);
-    if (same) {
+  const pairs = same ? ga.map(st => [st, st]) : pairsFor(gA, gB, ga, gb).filter(([sa, sb]) => sa || sb);
+  for (const [sa, sb] of pairs) {
+    const xa = shown(sa, da), xb = shown(sb, db);
+    if (same || (sa && sb && sa[0] === sb[0])) {
       const na = xa.t === 'N/A' ? null : num(xa.v), nb = xb.t === 'N/A' ? null : num(xb.v);
       rows.push(row(esc(sa[0]), na, nb, xa.t, xb.t, sa[2]));
     } else {
       // Different positions: each side's own stat, both names in the middle, no bars.
       const la = sa ? esc(sa[0]) : '', lb = sb ? esc(sb[0]) : '';
-      const label = la && lb ? (la === lb ? la : `<span class="hh-la"><i aria-hidden="true">◄</i>${la}</span><span class="hh-lb">${lb}<i aria-hidden="true">►</i></span>`) : (la || lb);
+      const ra = la ? `<span class="hh-la"><i aria-hidden="true">◄</i>${la}</span>` : '', rb = lb ? `<span class="hh-lb">${lb}<i aria-hidden="true">►</i></span>` : '';
+      const label = ra + rb;
       rows.push(row(label, null, null, xa.t, xb.t, false, true));
     }
   }
