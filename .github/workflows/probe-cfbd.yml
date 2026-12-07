@@ -1,0 +1,10 @@
+name: Probe CFBD (one-off)
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/probe_cfbd.py
+        env:
+          CFBD_API_KEY: ${{ secrets.CFBD_API_KEY }}
