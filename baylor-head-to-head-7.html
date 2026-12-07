@@ -98,7 +98,7 @@ html, body { margin: 0; }
   The gold tag on a coach's card shows the Tenure column (blank = "Career").
 
   Example:
-    <iframe src="https://jackm365sports-tech.github.io/SicEm365/baylor-head-to-head-6.html?a=dave-aranda&b=jeff-traylor"
+    <iframe src="https://jackm365sports-tech.github.io/SicEm365/baylor-head-to-head-7.html?a=dave-aranda&b=jeff-traylor"
             style="width:100%;aspect-ratio:2/1;border:0" title="Head-to-Head"></iframe>
 -->
 <div class="s365 s365--card" id="h2h">
@@ -115,7 +115,7 @@ html, body { margin: 0; }
 (() => {
 // ---- Settings ----------------------------------------------------------
 // Increase the build number every time this file changes.
-const APP_BUILD = '1.0.06';
+const APP_BUILD = '1.0.07';
 // "Head to Head" tab of the portal tracker sheet, published to the web as CSV.
 const SHEET_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSLYutPLmXzuAGDxJrLFkQARiYvIVZgVShebS7htpENK4XRKxPNQ0cXOwM5nWqIYhcwBRCTsBiyHeOl/pub?single=true&output=csv&gid=3';
 const ESPN_STATS = id => `https://site.web.api.espn.com/apis/common/v3/sports/football/college-football/athletes/${id}/stats`;
@@ -132,27 +132,30 @@ const ESPN_CORE = 'https://sports.core.api.espn.com/v2/sports/football/leagues/c
 const seasonParam = k => { const v = String(S365.param(k, '') || '').trim().toLowerCase(); return v === 'career' ? 'career' : (/^\d{4}$/.test(v) ? v : ''); };
 const SEASON_A = SIDE_A.season || seasonParam('as'), SEASON_B = SIDE_B.season || seasonParam('bs');
 
-// Stats shown for each position group, in order: [label, source, lower is better].
-//   ['site', category, column]  = ESPN's stats table (same as ESPN's player page)
-//   ['core', category, name]    = ESPN's detailed stats (used for TFL and fumble recoveries;
-//                                 for a single season these count the regular season only)
+// Stats shown for each position group, top to bottom: [label, source, lower is better].
+//   ['site', category, column]   ESPN's stats table (same numbers as ESPN's player page)
+//   ['core', category, name]     ESPN's detailed stats. For a single season these count the
+//                                regular season only; career totals are complete.
+//   ['pair', source, source]     shown as "made–attempted"; the bar uses the first number
 // Lists can be different lengths: the embed shows as many rows as the longer side.
 const STATS = {
   QB:  [['Pass Yds', ['site', 'passing', 'YDS']], ['Comp %', ['site', 'passing', 'CMP%']], ['Pass TD', ['site', 'passing', 'TD']],
-        ['INT', ['site', 'passing', 'INT'], true], ['Rating', ['site', 'passing', 'RTG']], ['Yds / Att', ['site', 'passing', 'AVG']],
+        ['INT', ['site', 'passing', 'INT'], true], ['Yds / Att', ['site', 'passing', 'AVG']], ['Sacks Taken', ['site', 'passing', 'SACK'], true],
         ['Rush Yds', ['site', 'rushing', 'YDS']], ['Rush TD', ['site', 'rushing', 'TD']]],
-  RB:  [['Rush Yds', ['site', 'rushing', 'YDS']], ['Yds / Carry', ['site', 'rushing', 'AVG']], ['Rush TD', ['site', 'rushing', 'TD']],
-        ['Carries', ['site', 'rushing', 'CAR']], ['Catches', ['site', 'receiving', 'REC']], ['Rec Yds', ['site', 'receiving', 'YDS']],
-        ['Rec TD', ['site', 'receiving', 'TD']]],
-  WR:  [['Catches', ['site', 'receiving', 'REC']], ['Rec Yds', ['site', 'receiving', 'YDS']], ['Yds / Catch', ['site', 'receiving', 'AVG']],
-        ['Rec TD', ['site', 'receiving', 'TD']], ['Long', ['site', 'receiving', 'LNG']], ['Rush Yds', ['site', 'rushing', 'YDS']]],
+  RB:  [['Rush Yds', ['site', 'rushing', 'YDS']], ['Rush TD', ['site', 'rushing', 'TD']], ['Yds / Carry', ['site', 'rushing', 'AVG']],
+        ['Rush Yds / Game', ['core', 'rushing', 'rushingYardsPerGame']], ['Fumbles Lost', ['core', 'general', 'fumblesLost'], true],
+        ['Rec Yds', ['site', 'receiving', 'YDS']], ['Rec TD', ['site', 'receiving', 'TD']], ['Rec Yds / Game', ['core', 'receiving', 'receivingYardsPerGame']]],
+  WR:  [['Rec Yds', ['site', 'receiving', 'YDS']], ['Rec TD', ['site', 'receiving', 'TD']],
+        ['Catches–Targets', ['pair', ['core', 'receiving', 'receptions'], ['core', 'receiving', 'receivingTargets']]],
+        ['Yards After Catch', ['core', 'receiving', 'receivingYardsAfterCatch']], ['Yds / Catch', ['site', 'receiving', 'AVG']],
+        ['Rec Yds / Game', ['core', 'receiving', 'receivingYardsPerGame']], ['Rush Yds', ['site', 'rushing', 'YDS']]],
   DEF: [['Tackles', ['site', 'defensive', 'TOT']], ['Solo', ['site', 'defensive', 'SOLO']], ['TFL', ['core', 'defensive', 'tacklesForLoss']],
         ['Sacks', ['site', 'defensive', 'SACK']], ['INT', ['site', 'defensive', 'INT']], ['Pass Def', ['site', 'defensive', 'PD']],
         ['Forced Fum', ['site', 'defensive', 'FF']], ['Fum Rec', ['core', 'general', 'fumblesRecovered']]],
   K:   [['FG Made', ['site', 'kicking', 'FGM']], ['FG Att', ['site', 'kicking', 'FGA']], ['FG %', ['site', 'kicking', 'FG%']],
-        ['Long', ['site', 'kicking', 'LNG']], ['XP', ['site', 'kicking', 'XP']], ['Points', ['site', 'kicking', 'PTS']]],
-  P:   [['Punts', ['site', 'punting', 'PUNTS']], ['Avg', ['site', 'punting', 'AVG']], ['Long', ['site', 'punting', 'LNG']],
-        ['Punt Yds', ['site', 'punting', 'YDS']]]
+        ['Long', ['site', 'kicking', 'LNG']], ['50+', ['site', 'kicking', '50+']], ['XP', ['site', 'kicking', 'XP']], ['Points', ['site', 'kicking', 'PTS']]],
+  P:   [['Punts', ['site', 'punting', 'PUNTS']], ['Avg', ['site', 'punting', 'AVG']], ['Net Avg', ['core', 'punting', 'netAvgPuntYards']],
+        ['Inside 20', ['core', 'punting', 'puntsInside20']], ['Long', ['site', 'punting', 'LNG']], ['Punt Yds', ['site', 'punting', 'YDS']]]
 };
 // Position (Title / Position column) -> group. Anything not listed counts as defense.
 const GROUP = { QB: 'QB', RB: 'RB', FB: 'RB', WR: 'WR', TE: 'WR', K: 'K', PK: 'K', P: 'P' };
@@ -223,7 +226,7 @@ const latestSeason = data => {       // the most recent season a player has stat
 function siteValue(data, cat, label, season) {
   const c = ((data && data.categories) || []).find(x => x.name === cat);
   if (!c) return null;
-  const i = c.labels.indexOf(label);
+  const i = c.labels.findIndex(l => String(l).trim() === label);
   if (i < 0) return null;
   if (season === 'career') return c.totals ? c.totals[i] : null;
   const rows = (c.statistics || []).filter(s => s.season && String(s.season.displayName) === season);
@@ -244,12 +247,20 @@ async function loadSide(p, wanted, list) {
   const site = await getJson(`https://site.web.api.espn.com/apis/common/v3/sports/football/college-football/athletes/${id}/stats`);
   const season = wanted || latestSeason(site);
   let core = null;
-  if (list.some(s => s[1][0] === 'core') && season) {
+  if (list.some(s => s[1][0] === 'core' || (s[1][0] === 'pair' && (s[1][1][0] === 'core' || s[1][2][0] === 'core'))) && season) {
     core = await getJson(season === 'career' ? `${ESPN_CORE}/athletes/${id}/statistics` : `${ESPN_CORE}/seasons/${season}/types/2/athletes/${id}/statistics`);
   }
   return { site, core, season };
 }
-const valueOf = (side, src) => !side.season ? null : src[0] === 'core' ? coreValue(side.core, src[1], src[2]) : siteValue(side.site, src[1], src[2], side.season);
+const valueOf = (side, src) => {
+  if (!side.season) return null;
+  if (src[0] === 'pair') {
+    const m = valueOf(side, src[1]), t = valueOf(side, src[2]);
+    return m == null && t == null ? null : `${m ?? '—'}–${t ?? '—'}`;
+  }
+  const v = src[0] === 'core' ? coreValue(side.core, src[1], src[2]) : siteValue(side.site, src[1], src[2], side.season);
+  return v == null ? null : String(v).replace(/^(\d+)-(\d+)$/, '$1–$2');   // 35-37 -> 35–37
+};
 const groupOf = p => { const pos = String(p['Title / Position'] || '').toUpperCase().trim(); return GROUP[pos] || (pos ? 'DEF' : 'QB'); };
 async function playerRows(a, b) {
   const ga = STATS[groupOf(a)], gb = STATS[groupOf(b)], same = ga === gb;
