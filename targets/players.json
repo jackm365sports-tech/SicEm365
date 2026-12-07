@@ -1,0 +1,73 @@
+{
+ "players": {
+  "4896389": {
+   "name": "Louis Brown IV",
+   "seasons": {
+    "2022": {
+     "targets": 0,
+     "receptions": 12
+    },
+    "2023": {
+     "targets": 0,
+     "receptions": 46
+    },
+    "2024": {
+     "targets": 10,
+     "receptions": 37
+    },
+    "2025": {
+     "targets": 8,
+     "receptions": 5
+    },
+    "2026": {
+     "targets": 29,
+     "receptions": 27
+    }
+   }
+  },
+  "5121893": {
+   "name": "Tony Livingston",
+   "seasons": {
+    "2023": {
+     "targets": 0,
+     "receptions": 1
+    },
+    "2024": {
+     "targets": 3,
+     "receptions": 9
+    },
+    "2025": {
+     "targets": 5,
+     "receptions": 10
+    },
+    "2026": {
+     "targets": 10,
+     "receptions": 20
+    }
+   }
+  },
+  "5159106": {
+   "name": "Ryelan Morris",
+   "seasons": {
+    "2026": {
+     "targets": 2,
+     "receptions": 8
+    }
+   }
+  },
+  "5295723": {
+   "name": "Caden Knighten",
+   "seasons": {
+    "2025": {
+     "targets": 6,
+     "receptions": 9
+    },
+    "2026": {
+     "targets": 3,
+     "receptions": 7
+    }
+   }
+  }
+ },
+ "updated": "2026-12-07T16:36Z"
+}
