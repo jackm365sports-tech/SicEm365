@@ -1,5 +1,5 @@
 /* =========================================================================
-   SicEm365 iframe host script  ·  v1.0.1
+   SicEm365 iframe host script  ·  v1.0.4
    This one goes on the SicEm365.com side (article page / site template),
    NOT inside the tools. Add it once and every SicEm365 embed on the page
    sizes itself to its content: no scroll bars, no dead space.
@@ -17,7 +17,7 @@
 (function () {
   'use strict';
   if (window.__s365Host) return;
-  window.__s365Host = '1.0.1';
+  window.__s365Host = '1.0.4';
 
   var PREFIXES = ['sicem', 'tp27'];   // message families this script answers
   var sized = [];                     // [{ frame, prefix }]

@@ -1,7 +1,7 @@
 /* =========================================================================
-   SicEm365 shared embed helpers  ·  v1.0.1
+   SicEm365 shared embed helpers  ·  v1.0.4
    Load it before a tool's own script:
-     <script src="shared/sicem-embed.js?v=1.0.1"></script>
+     <script src="shared/sicem-embed.js?v=1.0.4"></script>
    Then, in the tool:
      const app = S365.init('#my-tool');      // starts iframe auto-height
      const n   = S365.num('n', 3, 1, 10);    // ?n=5 in the iframe URL
@@ -12,7 +12,7 @@
   'use strict';
   if (window.S365) return;
 
-  var VERSION = '1.0.1';
+  var VERSION = '1.0.4';
 
   // Repo root, worked out from where this file was loaded (…/shared/sicem-embed.js),
   // so logos/ and headshots/ resolve the same way from any tool.
@@ -249,12 +249,14 @@
     if (w.length === 1) return w[0].slice(0, 3).toUpperCase();
     return w.slice(0, 3).map(function (x) { return x[0]; }).join('').toUpperCase();
   };
-  // HTML for a logo. If the file is missing it tries the other format, then shows initials.
+  // HTML for a logo. If the file is missing it tries the other format, then `fallbackSrc`
+  // (e.g. a logo address from ESPN's data), then shows initials.
   // size: 'sm' | 'md' | 'lg'.  extra: more classes, e.g. 's365-logo--chip'.
-  S365.logo = function (team, size, extra) {
+  S365.logo = function (team, size, extra, fallbackSrc) {
     var cls = 's365-logo' + (size && size !== 'md' ? ' s365-logo--' + size : '') + (extra ? ' ' + extra : '');
     return '<img class="' + cls + '" src="' + S365.logoUrl(team) + '" alt="' + S365.esc(team) + '" loading="lazy" ' +
-      'data-s365-name="' + S365.esc(team) + '" onerror="S365._logoFail(this)">';
+      'data-s365-name="' + S365.esc(team) + '"' + (fallbackSrc ? ' data-s365-fallback="' + S365.esc(fallbackSrc) + '"' : '') +
+      ' onerror="S365._logoFail(this)">';
   };
   S365.headshot = function (name, size, src) {
     var cls = 's365-head' + (size && size !== 'md' ? ' s365-head--' + size : '');
@@ -263,12 +265,18 @@
   };
   S365._logoFail = function (img) {
     var src = img.getAttribute('src') || '';
-    if (!img.dataset.s365Tried) {
-      img.dataset.s365Tried = '1';
+    var step = img.dataset.s365Step || '';
+    if (!step) {                                   // 1. other file type in the library
+      img.dataset.s365Step = 'ext';
       img.src = /\.png$/.test(src) ? src.replace(/\.png$/, '.svg') : src.replace(/\.svg$/, '.png');
       return;
     }
-    var span = document.createElement('span');
+    if (step === 'ext' && img.dataset.s365Fallback) {   // 2. fallback address
+      img.dataset.s365Step = 'fallback';
+      img.src = img.dataset.s365Fallback;
+      return;
+    }
+    var span = document.createElement('span');      // 3. initials
     span.className = img.className.replace('s365-logo ', 's365-logo s365-logo-fallback ');
     span.setAttribute('role', 'img');
     span.setAttribute('aria-label', img.alt);

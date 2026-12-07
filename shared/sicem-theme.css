@@ -1,9 +1,9 @@
 /* =========================================================================
-   SicEm365 shared theme  ·  v1.0.1
+   SicEm365 shared theme  ·  v1.0.4
    One look for every SicEm365 HTML tool built from Dec 2026 on.
 
    How to use (in a tool's <head>):
-     <link rel="stylesheet" href="shared/sicem-theme.css?v=1.0.1">
+     <link rel="stylesheet" href="shared/sicem-theme.css?v=1.0.4">
    then wrap the tool in:
      <div class="s365 s365--card" id="my-tool"> ... </div>
 
@@ -94,13 +94,24 @@
 .s365-bare { border: 0; border-radius: 0; }  /* add next to .s365 to drop the frame */
 
 /* ---- 3. Standard shapes -------------------------------------------------
-   Every shape is full width; the height is set by the content and reported
-   to the article by sicem-embed.js, so there is never a scroll bar.
-     .s365--strip  one row: games strip, stat leaders           (~120–180px)
-     .s365--card   one block: player card, head-to-head         (~300–480px)
-     .s365--media  photo/video frame, 16:9 by default           (width × 9/16)
-     .s365--page   full pages: trackers, guides, matchup pages  (no cap)
+   Small embeds keep the SAME SHAPE at every screen width, like an image:
+   they scale down on phones instead of growing taller.
+     .s365--strip  one row (games strip, stat leaders)      fixed 3:1
+     .s365--card   one block (player card, head-to-head)    fixed ratio, set per tool
+                   with style="aspect-ratio: …" (or --s365-ratio)
+     .s365--media  photo/video frame                        fixed 16:9 (s365--4x3, s365--1x1)
+     .s365--page   full pages: trackers, guides, matchups   NOT fixed: height follows content
+   Fixed shapes: size everything inside in "u" (one design pixel), e.g.
+     font-size: calc(15 * var(--u));
+   --u = embed width / design width (720 by default; set --s365-design on the root
+   to change it, e.g. a separate phone layout designed at 400 wide).
+   In the article, the iframe gets the same ratio, so it needs no height:
+     style="width:100%;aspect-ratio:3/1;border:0"
    ------------------------------------------------------------------------ */
+.s365 > * { --u: calc(100cqw / var(--s365-design, 720)); }
+.s365--strip, .s365--card.s365--fixed { aspect-ratio: var(--s365-ratio, 3 / 1); display: flex; flex-direction: column; }
+.s365--card.s365--fixed { --s365-ratio: 4 / 3; }
+.s365--strip > .s365-body, .s365--card.s365--fixed > .s365-body { flex: 1 1 auto; min-height: 0; overflow: hidden; }
 .s365--strip .s365-header { padding: var(--s365-2) var(--s365-3); border-bottom-width: 3px; }
 .s365--strip .s365-title { font-size: var(--s365-fs-md); }
 .s365--strip .s365-body { padding: var(--s365-3); }
