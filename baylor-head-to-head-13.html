@@ -47,6 +47,7 @@ html, body { margin: 0; }
   grid-template-columns: minmax(0, 1fr) auto auto auto minmax(0, 1fr); column-gap: calc(8 * var(--u)); }
 #h2h .hh-row { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; min-height: 0; }
 #h2h .hh-side { display: contents; }
+#h2h .hh-row > *, #h2h .hh-side > * { grid-row: 1; }
 #h2h .hh-a .hh-track { grid-column: 1; }
 #h2h .hh-a .hh-val { grid-column: 2; text-align: right; }
 #h2h .hh-label { grid-column: 3; }
@@ -109,7 +110,7 @@ html, body { margin: 0; }
   The gold tag on a coach's card shows the Tenure column (blank = "Career").
 
   Example:
-    <iframe src="https://jackm365sports-tech.github.io/SicEm365/baylor-head-to-head-12.html?a=dave-aranda&b=jeff-traylor"
+    <iframe src="https://jackm365sports-tech.github.io/SicEm365/baylor-head-to-head-13.html?a=dave-aranda&b=jeff-traylor"
             style="width:100%;aspect-ratio:2/1;border:0" title="Head-to-Head"></iframe>
 -->
 <div class="s365 s365--card" id="h2h">
@@ -126,7 +127,7 @@ html, body { margin: 0; }
 (() => {
 // ---- Settings ----------------------------------------------------------
 // Increase the build number every time this file changes.
-const APP_BUILD = '1.0.12';
+const APP_BUILD = '1.0.13';
 // "Head to Head" tab of the portal tracker sheet, published to the web as CSV.
 const SHEET_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSLYutPLmXzuAGDxJrLFkQARiYvIVZgVShebS7htpENK4XRKxPNQ0cXOwM5nWqIYhcwBRCTsBiyHeOl/pub?single=true&output=csv&gid=3';
 const ESPN_STATS = id => `https://site.web.api.espn.com/apis/common/v3/sports/football/college-football/athletes/${id}/stats`;
