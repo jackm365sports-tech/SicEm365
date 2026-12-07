@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SicEm365 · Photo Carousel</title>
+<link rel="stylesheet" href="https://jackm365sports-tech.github.io/SicEm365/shared/sicem-theme.css?v=1.0.4">
+<script src="https://jackm365sports-tech.github.io/SicEm365/shared/sicem-embed.js?v=1.0.4"></script>
+<style>
+/* ---- Strip of photo cards, fixed 3:1 like the upcoming games strip.
+   Sizes are in "u" (one design pixel): designed at 720 × 240; phones (under 520) at 400 × 133.
+   At least two cards fully on screen; tapping one opens the lightbox. ---- */
+html, body { margin: 0; }
+#bpc { aspect-ratio: 3 / 1; display: flex; flex-direction: column; }
+#bpc > * { --u: calc(100cqw / 720); }
+@container (max-width: 519.98px) { #bpc > * { --u: calc(100cqw / 400); } }
+[hidden] { display: none !important; }
+
+#bpc .s365-header { flex: none; padding: calc(9 * var(--u)) calc(14 * var(--u)); border-bottom-width: calc(4 * var(--u)); gap: calc(10 * var(--u)); }
+#bpc .s365-header-main { display: flex; align-items: baseline; gap: calc(12 * var(--u)); min-width: 0; }
+#bpc .s365-title { font-size: calc(18 * var(--u)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 0 1 auto; min-width: 0; }
+#bpc .s365-meta { flex-wrap: nowrap; white-space: nowrap; overflow: hidden; margin: 0; font-size: calc(12 * var(--u)); gap: 0 calc(12 * var(--u)); min-width: 0; flex: 0 1 auto; }
+#bpc .s365-meta span { overflow: hidden; text-overflow: ellipsis; }
+#bpc .s365-brandmark { font-size: calc(11 * var(--u)); padding: calc(3 * var(--u)) calc(9 * var(--u)); }
+#bpc .s365-body { flex: 1 1 auto; min-height: 0; padding: calc(10 * var(--u)) calc(12 * var(--u)); display: flex; }
+#bpc .s365-status { margin: auto; padding: 0; font-size: calc(14 * var(--u)); }
+
+#bpc .pc-row {
+  flex: 1; min-width: 0; display: grid; grid-auto-flow: column; grid-auto-columns: calc(196 * var(--u));
+  gap: calc(10 * var(--u)); justify-content: safe center;
+  overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
+}
+#bpc .pc-row::-webkit-scrollbar { display: none; }
+#bpc .pc-card {
+  all: unset; box-sizing: border-box; scroll-snap-align: start; min-width: 0; cursor: zoom-in;
+  display: flex; flex-direction: column; gap: calc(5 * var(--u)); align-self: center;
+}
+#bpc .pc-card:focus-visible .pc-thumb { outline: 2px solid var(--s365-gold); outline-offset: 2px; }
+#bpc .pc-thumb { position: relative; aspect-ratio: 16 / 9; border-radius: calc(8 * var(--u)); overflow: hidden; background: #0b0f0c; box-shadow: 0 0 0 1px var(--s365-line); }
+#bpc .pc-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .25s; }
+#bpc .pc-card:hover .pc-thumb img { transform: scale(1.04); }
+#bpc .pc-num { position: absolute; left: calc(6 * var(--u)); top: calc(6 * var(--u)); font: 800 calc(10 * var(--u))/1 var(--s365-font);
+  background: rgba(11,15,12,.72); color: #fff; padding: calc(3 * var(--u)) calc(6 * var(--u)); border-radius: 999px; }
+#bpc .pc-zoom { position: absolute; right: calc(6 * var(--u)); bottom: calc(6 * var(--u)); width: calc(22 * var(--u)); height: calc(22 * var(--u));
+  border-radius: 50%; background: rgba(11,15,12,.72); color: var(--s365-gold); display: grid; place-items: center; font-size: calc(12 * var(--u)); }
+#bpc .pc-name { font-size: calc(12.5 * var(--u)); font-weight: 700; color: var(--s365-ink); line-height: 1.25;
+  overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; min-height: 2.5em; }
+
+@container (max-width: 519.98px) {
+  #bpc .s365-header { padding: calc(6 * var(--u)) calc(10 * var(--u)); border-bottom-width: calc(3 * var(--u)); }
+  #bpc .s365-header-main { gap: calc(8 * var(--u)); }
+  #bpc .s365-title { font-size: calc(14 * var(--u)); }
+  #bpc .s365-meta { font-size: calc(10.5 * var(--u)); }
+  #bpc .pc-credit { display: none; }
+  #bpc .s365-brandmark { font-size: calc(9.5 * var(--u)); padding: calc(2 * var(--u)) calc(7 * var(--u)); }
+  #bpc .s365-body { padding: calc(7 * var(--u)) calc(8 * var(--u)); }
+  #bpc .pc-row { grid-auto-columns: calc(120 * var(--u)); gap: calc(7 * var(--u)); justify-content: start; }
+  #bpc .pc-card { gap: calc(3 * var(--u)); }
+  #bpc .pc-thumb { border-radius: calc(6 * var(--u)); }
+  #bpc .pc-name { font-size: calc(10.5 * var(--u)); -webkit-line-clamp: 1; min-height: 0; white-space: nowrap; display: block; text-overflow: ellipsis; }
+  #bpc .pc-zoom { display: none; }
+}
+
+/* ---- Lightbox: fills the screen (full-screen mode), or the whole page when opened as its own page ---- */
+.lb { position: fixed; inset: 0; z-index: 100; background: #0b0f0c; color: #fff; font-family: var(--s365-font); display: flex; flex-direction: column; }
+.lb-track { flex: 1; min-height: 0; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior: contain; }
+.lb-track::-webkit-scrollbar { display: none; }
+.lb-slide { flex: 0 0 100%; height: 100%; margin: 0; scroll-snap-align: start; scroll-snap-stop: always; display: grid; place-items: center; }
+.lb-slide img { max-width: 100%; max-height: 100%; width: 100%; height: 100%; object-fit: contain; display: block; }
+.lb-top { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: max(12px, env(safe-area-inset-top)) 14px 12px; background: linear-gradient(rgba(0,0,0,.6), transparent); }
+.lb-count { font: 800 14px/1 var(--s365-font); font-variant-numeric: tabular-nums; }
+.lb-count b { color: var(--s365-gold); }
+.lb-close { border: 1px solid rgba(255,255,255,.5); background: rgba(11,15,12,.6); color: #fff; border-radius: 999px; padding: 7px 14px;
+  font: 700 13px var(--s365-font); cursor: pointer; }
+.lb-close:hover { background: var(--s365-green); border-color: var(--s365-gold); }
+.lb-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 36px 16px max(14px, env(safe-area-inset-bottom));
+  background: linear-gradient(transparent, rgba(0,0,0,.8)); display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; pointer-events: none; }
+.lb-text { font-size: 16px; line-height: 1.35; text-shadow: 0 1px 2px #000; }
+.lb-text b { color: var(--s365-gold); }
+.lb-credit { font-size: 12px; color: rgba(255,255,255,.75); white-space: nowrap; }
+.lb-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; border-radius: 50%; padding: 0; cursor: pointer;
+  display: grid; place-items: center; background: rgba(11,15,12,.6); border: 2px solid var(--s365-gold); color: var(--s365-gold); font: 800 24px/1 var(--s365-font); }
+.lb-arrow:hover { background: var(--s365-green); }
+.lb-prev { left: 14px; } .lb-next { right: 14px; }
+.lb-arrow[disabled] { opacity: 0; pointer-events: none; }
+.lb :focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (max-width: 600px) {
+  .lb-cap { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .lb-text { font-size: 14px; }
+  .lb-arrow { width: 38px; height: 38px; font-size: 19px; }
+  .lb-prev { left: 8px; } .lb-next { right: 8px; }
+}
+body.lb-page { background: #0b0f0c; }
+</style>
+</head>
+<body>
+<!--
+  Photo carousel: a 3:1 strip of photo cards; tapping a card opens a full-screen lightbox.
+  Shows the photos tagged with a SicEm365 carousel tag:
+    "Photo Gallery: 12-31-2026 FB Carousel"  ->  ?carousel=12-31-2026-fb
+  The photo lists are copied from SicEm365 by the "Update carousels" GitHub Action (about every 30 minutes,
+  or run it by hand before publishing).
+
+  Iframe address settings:
+    ?carousel=12-31-2026-fb   which carousel (required)
+    &n=10                     most photos to show (default 10, up to 20)
+    &title=…                  header title (default "Photo Gallery")
+
+  The iframe needs allowfullscreen so the lightbox can fill the screen:
+    <iframe src="https://jackm365sports-tech.github.io/SicEm365/baylor-photo-carousel-2.html?carousel=12-31-2026-fb"
+            style="width:100%;aspect-ratio:3/1;border:0" allowfullscreen title="Photo carousel"></iframe>
+  Where a browser can't go full screen from an embed (iPhone), the lightbox opens as its own page instead
+  (this same file with &view=<photo number>), with a button back to the article.
+-->
+<div class="s365 s365--strip" id="bpc">
+  <header class="s365-header">
+    <div class="s365-header-main">
+      <h2 class="s365-title" data-title>Photo Gallery</h2>
+      <div class="s365-meta"><span data-count></span><span class="pc-credit" data-credit></span></div>
+    </div>
+    <div class="s365-header-side"><a class="s365-brandmark" href="https://www.sicem365.com" target="_blank" rel="noopener">SicEm365</a></div>
+  </header>
+  <div class="s365-body" data-body></div>
+</div>
+
+<script>
+(() => {
+// ---- Settings ----------------------------------------------------------
+// Increase the build number every time this file changes.
+const APP_BUILD = '1.0.02';
+const KEY = S365.slug(S365.param('carousel', ''));
+const MAX = Math.round(S365.num('n', 10, 1, 20));
+const TITLE = S365.param('title', 'Photo Gallery');
+const VIEW = Math.round(S365.num('view', 0, 0, 20));   // set when the lightbox was opened as its own page
+
+// ---- Setup -------------------------------------------------------------
+const esc = S365.esc;
+const root = document.getElementById('bpc');
+const body = root.querySelector('[data-body]');
+root.dataset.build = APP_BUILD;
+root.querySelector('[data-title]').textContent = TITLE;
+let photos = [];
+if (!VIEW) S365.init('#bpc');
+
+const pictured = p => p.caption ? esc(p.caption) : (p.pictured && p.pictured.length ? '<b>Pictured:</b> ' + esc(p.pictured.join(', ')) : '');
+const names = p => p.caption || (p.pictured || []).join(', ');
+
+// ---- Strip of cards ----------------------------------------------------
+function renderStrip() {
+  if (!photos.length) return S365.status(body, 'empty', 'Photos coming soon.');
+  root.querySelector('[data-count]').textContent = photos.length + (photos.length === 1 ? ' photo' : ' photos');
+  const credits = [...new Set(photos.map(p => p.credit).filter(Boolean))];
+  root.querySelector('[data-credit]').textContent = credits.length === 1 ? 'Photos: ' + credits[0] : '';
+  body.innerHTML = `<div class="pc-row">${photos.map((p, i) => `
+    <button class="pc-card" data-open="${i}" aria-label="Open photo ${i + 1} of ${photos.length}${names(p) ? ': ' + esc(names(p)) : ''}">
+      <span class="pc-thumb"><img src="${esc(p.thumb)}" alt="" loading="${i < 4 ? 'eager' : 'lazy'}" decoding="async">
+        <span class="pc-num">${i + 1}</span><span class="pc-zoom" aria-hidden="true">⤢</span></span>
+      <span class="pc-name">${esc(names(p)) || '&nbsp;'}</span>
+    </button>`).join('')}</div>`;
+}
+
+// ---- Lightbox ----------------------------------------------------------
+let lb = null, lbIndex = 0;
+const canFullscreen = () => !!(document.fullscreenEnabled || document.webkitFullscreenEnabled) && !VIEW;
+
+// No full screen from inside the article: open the lightbox as its own page (same file, &view=N).
+function openAsPage(start) {
+  const u = new URL(location.href); u.searchParams.set('view', start + 1);
+  window.open(u.href, '_blank');
+}
+
+function openLightbox(start) {
+  if (S365.embedded && !canFullscreen()) return openAsPage(start);   // e.g. iPhone
+  lb = document.createElement('div');
+  lb.className = 'lb'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Photo viewer');
+  lb.innerHTML = `
+    <div class="lb-track" tabindex="0">${photos.map((p, i) => `
+      <figure class="lb-slide"><img src="${esc(p.medium)}" srcset="${esc(p.medium)} 1280w, ${esc(p.large)} 2560w" sizes="100vw"
+        alt="${esc(names(p) || 'Photo ' + (i + 1))}" loading="${Math.abs(i - start) < 2 ? 'eager' : 'lazy'}" decoding="async"></figure>`).join('')}</div>
+    <div class="lb-top"><span class="lb-count" data-lbcount></span>
+      <button class="lb-close" data-close>${VIEW ? '← Back to article' : '✕ Close'}</button></div>
+    <div class="lb-cap"><div class="lb-text" data-lbtext></div><div class="lb-credit" data-lbcredit></div></div>
+    <button class="lb-arrow lb-prev" data-lbprev aria-label="Previous photo">‹</button>
+    <button class="lb-arrow lb-next" data-lbnext aria-label="Next photo">›</button>`;
+  document.body.appendChild(lb);
+  const track = lb.querySelector('.lb-track');
+  const show = i => {
+    lbIndex = Math.max(0, Math.min(photos.length - 1, i));
+    const p = photos[lbIndex];
+    lb.querySelector('[data-lbcount]').innerHTML = `<b>${lbIndex + 1}</b> / ${photos.length}`;
+    lb.querySelector('[data-lbtext]').innerHTML = pictured(p);
+    lb.querySelector('[data-lbcredit]').textContent = p.credit ? 'Photo: ' + p.credit : '';
+    lb.querySelector('[data-lbprev]').disabled = lbIndex === 0;
+    lb.querySelector('[data-lbnext]').disabled = lbIndex === photos.length - 1;
+    [lbIndex - 1, lbIndex + 1].forEach(j => { const img = track.children[j] && track.children[j].querySelector('img'); if (img) img.loading = 'eager'; });
+  };
+  const go = i => track.scrollTo({ left: Math.max(0, Math.min(photos.length - 1, i)) * track.clientWidth, behavior: 'smooth' });
+  let raf = 0;
+  track.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { const i = Math.round(track.scrollLeft / (track.clientWidth || 1)); if (i !== lbIndex) show(i); }); }, { passive: true });
+  lb.querySelector('[data-lbprev]').addEventListener('click', () => go(lbIndex - 1));
+  lb.querySelector('[data-lbnext]').addEventListener('click', () => go(lbIndex + 1));
+  lb.querySelector('[data-close]').addEventListener('click', closeLightbox);
+  lb.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(lbIndex - 1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(lbIndex + 1); }
+    if (e.key === 'Escape') closeLightbox();
+  });
+  const place = () => { track.style.scrollBehavior = 'auto'; track.scrollLeft = lbIndex * track.clientWidth; };
+  lbIndex = start; show(start);
+  requestAnimationFrame(place);
+  lb._onresize = place; window.addEventListener('resize', place);
+  track.focus({ preventScroll: true });
+  if (canFullscreen()) {
+    const el = document.documentElement;
+    const fail = () => { closeLightbox(); openAsPage(start); };
+    try {
+      const r = el.requestFullscreen ? el.requestFullscreen() : (el.webkitRequestFullscreen && el.webkitRequestFullscreen());
+      if (r && r.catch) r.catch(fail);
+    } catch (e) { fail(); }
+  }
+}
+
+function closeLightbox() {
+  if (VIEW) {                       // own page: go back to the article
+    window.close();
+    if (history.length > 1) history.back();
+    return;
+  }
+  if (!lb) return;
+  window.removeEventListener('resize', lb._onresize);
+  lb.remove(); lb = null;
+  const fs = document.fullscreenElement || document.webkitFullscreenElement;
+  if (fs) (document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen());
+  const card = root.querySelector(`[data-open="${lbIndex}"]`);
+  if (card) { card.focus({ preventScroll: true }); card.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+}
+// Leaving full screen (Esc, back gesture) also closes the lightbox.
+['fullscreenchange', 'webkitfullscreenchange'].forEach(ev => document.addEventListener(ev, () => {
+  if (!(document.fullscreenElement || document.webkitFullscreenElement) && lb) closeLightbox();
+}));
+root.addEventListener('click', e => { const c = e.target.closest('[data-open]'); if (c) openLightbox(+c.dataset.open); });
+
+// ---- Data --------------------------------------------------------------
+function start(data) {
+  photos = (data.photos || []).slice(0, MAX);
+  if (VIEW && photos.length) { root.hidden = true; document.body.classList.add('lb-page'); openLightbox(Math.min(VIEW, photos.length) - 1); }
+  else renderStrip();
+}
+if (window.BPC_TEST) start(window.BPC_TEST);
+else if (!KEY) S365.status(body, 'empty', 'No carousel chosen.');
+else {
+  S365.status(body, 'loading');
+  S365.loadJson('carousels/' + KEY + '.json').then(start).catch(() => S365.status(body, 'empty', 'Photos coming soon.'));
+}
+})();
+</script>
+</body>
+</html>
