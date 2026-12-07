@@ -114,7 +114,7 @@ html, body { margin: 0; }
   The gold tag on a coach's card shows the Tenure column (blank = "Career").
 
   Example:
-    <iframe src="https://jackm365sports-tech.github.io/SicEm365/baylor-head-to-head-15.html?a=dave-aranda&b=jeff-traylor"
+    <iframe src="https://jackm365sports-tech.github.io/SicEm365/baylor-head-to-head-16.html?a=dave-aranda&b=jeff-traylor"
             style="width:100%;aspect-ratio:2/1;border:0" title="Head-to-Head"></iframe>
 -->
 <div class="s365 s365--card" id="h2h">
@@ -131,7 +131,7 @@ html, body { margin: 0; }
 (() => {
 // ---- Settings ----------------------------------------------------------
 // Increase the build number every time this file changes.
-const APP_BUILD = '1.0.15';
+const APP_BUILD = '1.0.16';
 // "Head to Head" tab of the portal tracker sheet, published to the web as CSV.
 const SHEET_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSLYutPLmXzuAGDxJrLFkQARiYvIVZgVShebS7htpENK4XRKxPNQ0cXOwM5nWqIYhcwBRCTsBiyHeOl/pub?single=true&output=csv&gid=3';
 const ESPN_STATS = id => `https://site.web.api.espn.com/apis/common/v3/sports/football/college-football/athletes/${id}/stats`;
@@ -214,13 +214,13 @@ function photoHtml(p) {
   const ini = esc(S365.initials(p.Name));
   return `<span class="hh-photo"><img src="${esc(src)}" alt="" onerror="this.outerHTML='<span class=&quot;hh-initials&quot;>${ini}</span>'"></span>`;
 }
-// Team colors (logos/colors.json, from ESPN; fix any by editing that file).
+// Team colors (logos/colors.json: official primary/secondary for Power 4 schools, ESPN's color for the rest).
 let COLORS = {};
 const colorsReady = fetch('logos/colors.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).then(c => { COLORS = c; }).catch(() => {});
 function card(p, spanLabel, teamLine) {
   let style = '';
   if (!blank(p.Team)) {
-    const s = S365.slug(p.Team), key = S365.logoAlias[s] || s, tc = COLORS[key];
+    const s = S365.slug(p.Team), key = S365.logoAlias[s] || s, c = COLORS[key], tc = c && (c.primary || c);
     style = ` style="--logo:url('${esc(S365.logoUrl(p.Team))}')${tc ? ';--tc:' + esc(tc) : ''}"`;
   }
   return `<div class="hh-card"${style}>${photoHtml(p)}
