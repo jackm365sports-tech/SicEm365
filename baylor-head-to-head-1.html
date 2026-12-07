@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SicEm365 · Head-to-Head</title>
+<link rel="stylesheet" href="https://jackm365sports-tech.github.io/SicEm365/shared/sicem-theme.css?v=1.0.4">
+<script src="https://jackm365sports-tech.github.io/SicEm365/shared/sicem-embed.js?v=1.0.4"></script>
+<style>
+/* ---- Head-to-head: two cards and the numbers between them. Fixed 2:1 at every width.
+   Sizes are in "u" (one design pixel): designed at 720 × 360; phones (under 520) at 400 × 200. ---- */
+html, body { margin: 0; }
+#h2h { aspect-ratio: 2 / 1; display: flex; flex-direction: column; }
+#h2h > * { --u: calc(100cqw / 720); }
+@container (max-width: 519.98px) { #h2h > * { --u: calc(100cqw / 400); } }
+[hidden] { display: none !important; }
+
+#h2h .s365-header { flex: none; padding: calc(9 * var(--u)) calc(14 * var(--u)); border-bottom-width: calc(4 * var(--u)); gap: calc(10 * var(--u)); }
+#h2h .s365-header-main { display: flex; align-items: baseline; gap: calc(12 * var(--u)); min-width: 0; }
+#h2h .s365-title { font-size: calc(18 * var(--u)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+#h2h .s365-meta { flex-wrap: nowrap; white-space: nowrap; overflow: hidden; margin: 0; font-size: calc(12 * var(--u)); gap: 0 calc(12 * var(--u)); }
+#h2h .s365-body { flex: 1 1 auto; min-height: 0; padding: calc(12 * var(--u)) calc(14 * var(--u)); display: flex; }
+#h2h .s365-status { margin: auto; padding: 0; font-size: calc(14 * var(--u)); }
+
+#h2h .hh { flex: 1; min-width: 0; display: grid; grid-template-columns: calc(170 * var(--u)) minmax(0, 1fr) calc(170 * var(--u)); gap: calc(14 * var(--u)); align-items: stretch; }
+
+/* Person cards */
+#h2h .hh-card { min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: calc(5 * var(--u));
+  background: var(--s365-green); color: #fff; border: calc(2 * var(--u)) solid var(--s365-gold); border-radius: calc(12 * var(--u)); padding: calc(10 * var(--u)); }
+#h2h .hh-photo { width: calc(84 * var(--u)); height: calc(84 * var(--u)); border-radius: 50%; overflow: hidden; flex: none;
+  background: #fff; box-shadow: 0 0 0 calc(3 * var(--u)) var(--s365-gold); display: grid; place-items: center; }
+#h2h .hh-photo img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+#h2h .hh-initials { font: 800 calc(28 * var(--u))/1 var(--s365-font); color: var(--s365-green); }
+#h2h .hh-name { font-size: calc(17 * var(--u)); font-weight: 800; line-height: 1.15; margin-top: calc(4 * var(--u)); max-width: 100%; }
+#h2h .hh-role { font-size: calc(11 * var(--u)); color: #d9e6dd; line-height: 1.25; max-width: 100%; }
+#h2h .hh-season { display: inline-flex; align-items: center; gap: calc(5 * var(--u)); font-size: calc(11 * var(--u)); font-weight: 700; color: var(--s365-gold-soft); }
+#h2h .hh-season .s365-logo { width: calc(20 * var(--u)); height: calc(20 * var(--u)); background: #fff; border-radius: calc(4 * var(--u)); padding: calc(2 * var(--u)); }
+#h2h .hh-season .s365-logo-fallback { font-size: calc(8 * var(--u)); padding: 0; }
+
+/* Comparison rows */
+#h2h .hh-rows { min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: calc(4 * var(--u)); }
+#h2h .hh-vs { display: none; }
+#h2h .hh-row { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: calc(8 * var(--u)); padding: calc(4 * var(--u)) 0; }
+#h2h .hh-row + .hh-row { border-top: 1px solid var(--s365-line); }
+#h2h .hh-label { font-size: calc(10 * var(--u)); font-weight: 700; color: var(--s365-muted); text-transform: uppercase; letter-spacing: .04em; text-align: center; min-width: calc(86 * var(--u)); }
+#h2h .hh-side { display: flex; align-items: center; gap: calc(7 * var(--u)); min-width: 0; }
+#h2h .hh-a { flex-direction: row-reverse; }
+#h2h .hh-val { font-size: calc(16 * var(--u)); font-weight: 800; color: var(--s365-ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+#h2h .hh-val.lead { color: var(--s365-green); }
+#h2h .hh-track { flex: 1; height: calc(7 * var(--u)); border-radius: 999px; background: var(--s365-surface-2); overflow: hidden; display: flex; min-width: calc(20 * var(--u)); }
+#h2h .hh-a .hh-track { justify-content: flex-end; }
+#h2h .hh-fill { height: 100%; border-radius: 999px; background: #b9c4bc; }
+#h2h .hh-fill.lead { background: var(--s365-gold); }
+
+/* ---- Phone layout: the two people side by side on top, rows below ---- */
+@container (max-width: 519.98px) {
+  #h2h .s365-header { padding: calc(6 * var(--u)) calc(10 * var(--u)); border-bottom-width: calc(3 * var(--u)); }
+  #h2h .s365-title { font-size: calc(14 * var(--u)); }
+  #h2h .s365-meta { display: none; }
+  #h2h .s365-body { padding: calc(5 * var(--u)) calc(8 * var(--u)); }
+  #h2h .hh { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: calc(4 * var(--u)) calc(6 * var(--u)); }
+  #h2h .hh-card { grid-row: 1; flex-direction: row; text-align: left; gap: calc(6 * var(--u)); padding: calc(3 * var(--u)) calc(6 * var(--u)); border-radius: calc(8 * var(--u)); border-width: calc(1.5 * var(--u)); justify-content: flex-start; }
+  #h2h .hh-card.b { flex-direction: row-reverse; text-align: right; }
+  #h2h .hh-card.a { grid-column: 1; } #h2h .hh-card.b { grid-column: 3; }
+  #h2h .hh-vs { display: grid; place-items: center; grid-row: 1; grid-column: 2; font: 800 calc(11 * var(--u))/1 var(--s365-font); color: var(--s365-green); }
+  #h2h .hh-photo { width: calc(30 * var(--u)); height: calc(30 * var(--u)); box-shadow: 0 0 0 calc(1.5 * var(--u)) var(--s365-gold); }
+  #h2h .hh-initials { font-size: calc(11 * var(--u)); }
+  #h2h .hh-who { min-width: 0; }
+  #h2h .hh-name { font-size: calc(12.5 * var(--u)); margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #h2h .hh-role { display: none; }
+  #h2h .hh-season { font-size: calc(9 * var(--u)); gap: calc(3 * var(--u)); }
+  #h2h .hh-card.b .hh-season { flex-direction: row-reverse; }
+  #h2h .hh-season .s365-logo { width: calc(12 * var(--u)); height: calc(12 * var(--u)); padding: calc(1 * var(--u)); }
+  #h2h .hh-rows { grid-row: 2; grid-column: 1 / -1; gap: 0; }
+  #h2h .hh-row { padding: calc(1.5 * var(--u)) 0; gap: calc(6 * var(--u)); }
+  #h2h .hh-rows { justify-content: space-evenly; }
+  #h2h .hh-label { font-size: calc(8.5 * var(--u)); min-width: calc(70 * var(--u)); }
+  #h2h .hh-label, #h2h .hh-val { line-height: 1.1; }
+  #h2h .hh-name { line-height: 1.1; }
+  #h2h .hh-val { font-size: calc(12 * var(--u)); }
+  #h2h .hh-track { height: calc(4 * var(--u)); }
+}
+</style>
+</head>
+<body>
+<!--
+  Head-to-head: two coaches or two players from the "Head to Head" tab of the
+  2027 Baylor Football Transfer Portal Tracker sheet, side by side.
+
+  Iframe address settings:
+    ?a=dave-aranda&b=jeff-traylor      the two IDs from column A (required)
+    &stats=season                      players only: "season" (each player's most recent season, default)
+                                        or "career". Coaches always show career numbers.
+    &title=…                           header title (default "Name vs. Name")
+
+  Player stats come from ESPN automatically (ESPN Link column). Coach numbers come from the sheet.
+
+  Example:
+    <iframe src="https://jackm365sports-tech.github.io/SicEm365/baylor-head-to-head-1.html?a=dave-aranda&b=jeff-traylor"
+            style="width:100%;aspect-ratio:2/1;border:0" title="Head-to-head"></iframe>
+-->
+<div class="s365 s365--card" id="h2h">
+  <header class="s365-header">
+    <div class="s365-header-main">
+      <h2 class="s365-title" data-title>Head-to-Head</h2>
+      <div class="s365-meta"><span data-meta></span></div>
+    </div>
+  </header>
+  <div class="s365-body" data-body></div>
+</div>
+
+<script>
+(() => {
+// ---- Settings ----------------------------------------------------------
+// Increase the build number every time this file changes.
+const APP_BUILD = '1.0.01';
+// "Head to Head" tab of the portal tracker sheet, published to the web as CSV (File > Share > Publish to web).
+const SHEET_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSLYutPLmXzuAGDxJrLFkQARiYvIVZgVShebS7htpENK4XRKxPNQ0cXOwM5nWqIYhcwBRCTsBiyHeOl/pub?single=true&output=csv&gid=3';
+const ESPN_STATS = id => `https://site.web.api.espn.com/apis/common/v3/sports/football/college-football/athletes/${id}/stats`;
+const A = S365.slug(S365.param('a', '')), B = S365.slug(S365.param('b', ''));
+
+const MODE = /^career$/i.test(S365.param('stats', 'season')) ? 'career' : 'season';
+
+// Always five numbers, whatever the position. [ESPN category, ESPN column, label, lower is better]
+const STATS = {
+  QB:  [['passing', 'YDS', 'Pass Yds'], ['passing', 'CMP%', 'Comp %'], ['passing', 'TD', 'Pass TD'], ['passing', 'INT', 'INT', true], ['rushing', 'YDS', 'Rush Yds']],
+  RB:  [['rushing', 'YDS', 'Rush Yds'], ['rushing', 'AVG', 'Yds / Carry'], ['rushing', 'TD', 'Rush TD'], ['receiving', 'REC', 'Catches'], ['receiving', 'YDS', 'Rec Yds']],
+  WR:  [['receiving', 'REC', 'Catches'], ['receiving', 'YDS', 'Rec Yds'], ['receiving', 'AVG', 'Yds / Catch'], ['receiving', 'TD', 'Rec TD'], ['rushing', 'YDS', 'Rush Yds']],
+  DEF: [['defensive', 'TOT', 'Tackles'], ['defensive', 'TFL', 'TFL'], ['defensive', 'SACK', 'Sacks'], ['defensiveInterceptions', 'INT', 'INT'], ['defensive', 'PD', 'Pass Def']]
+};
+const GROUP = { QB: 'QB', RB: 'RB', FB: 'RB', WR: 'WR', TE: 'WR' };
+
+// ---- Setup -------------------------------------------------------------
+const app = S365.init('#h2h');
+const root = app.root, body = root.querySelector('[data-body]'), esc = S365.esc;
+root.dataset.build = APP_BUILD;
+
+const num = v => { const n = parseFloat(String(v == null ? '' : v).replace(/,/g, '')); return isNaN(n) ? null : n; };
+const fmtPct = v => v == null ? '—' : (v >= 1 ? '1.000' : v.toFixed(3).replace(/^0/, ''));
+
+function photoHtml(p) {
+  const file = p.Headshot ? String(p.Headshot).trim() : p.ID + '.jpg';
+  const src = /^https?:/.test(file) ? file : S365.paths.headshots + file;
+  const ini = esc(S365.initials(p.Name));
+  return `<span class="hh-photo"><img src="${esc(src)}" alt="" onerror="this.outerHTML='<span class=&quot;hh-initials&quot;>${ini}</span>'"></span>`;
+}
+function card(p, side, seasonLabel) {
+  return `<div class="hh-card ${side}">${photoHtml(p)}<div class="hh-who">
+    <div class="hh-name">${esc(p.Name)}</div>
+    <div class="hh-role">${esc(p['Title / Position'] || '')}</div>
+    <div class="hh-season">${p.Team ? S365.logo(p.Team, 'sm') : ''}<span>${esc(seasonLabel)}</span></div></div></div>`;
+}
+// One comparison row. a/b are numbers for the bars; ta/tb what is shown.
+function row(label, a, b, ta, tb, lowGood) {
+  const has = a != null && b != null;
+  const max = has ? Math.max(Math.abs(a), Math.abs(b)) || 1 : 1;
+  const aLead = has && a !== b && (lowGood ? a < b : a > b), bLead = has && a !== b && !aLead;
+  const side = (cls, v, t, lead) => `<div class="hh-side ${cls}"><span class="hh-val${lead ? ' lead' : ''}">${esc(t)}</span>
+    <div class="hh-track"><div class="hh-fill${lead ? ' lead' : ''}" style="width:${v == null ? 0 : Math.abs(v) / max * 100}%"></div></div></div>`;
+  return `<div class="hh-row">${side('hh-a', a, ta, aLead)}<span class="hh-label">${esc(label)}</span>${side('hh-b', b, tb, bLead)}</div>`;
+}
+
+// ---- Coaches: career numbers from the sheet ---------------------------
+function coachRows(a, b) {
+  const n = (p, k) => num(p[k]);
+  const pct = (w, l) => (w != null && l != null && w + l > 0) ? w / (w + l) : null;
+  const rec = (w, l) => w == null && l == null ? '—' : `${w == null ? 0 : w}–${l == null ? 0 : l}`;
+  const show = (p, k) => p[k] == null || p[k] === '' ? '—' : String(p[k]);
+  return [
+    row('Record', pct(n(a, 'Wins'), n(a, 'Losses')), pct(n(b, 'Wins'), n(b, 'Losses')), rec(n(a, 'Wins'), n(a, 'Losses')), rec(n(b, 'Wins'), n(b, 'Losses'))),
+    row('Conf. Record', pct(n(a, 'Conf Wins'), n(a, 'Conf Losses')), pct(n(b, 'Conf Wins'), n(b, 'Conf Losses')), rec(n(a, 'Conf Wins'), n(a, 'Conf Losses')), rec(n(b, 'Conf Wins'), n(b, 'Conf Losses'))),
+    row('Bowl Wins', n(a, 'Bowl Wins'), n(b, 'Bowl Wins'), show(a, 'Bowl Wins'), show(b, 'Bowl Wins')),
+    row('CFP Appearances', n(a, 'CFP Appearances'), n(b, 'CFP Appearances'), show(a, 'CFP Appearances'), show(b, 'CFP Appearances')),
+    row('Conf. Titles', n(a, 'Conference Titles'), n(b, 'Conference Titles'), show(a, 'Conference Titles'), show(b, 'Conference Titles'))
+  ].join('');
+}
+
+// ---- Players: stats from ESPN ------------------------------------------
+const espnId = p => { const m = String(p['ESPN Link'] || '').match(/\/id\/(\d+)/); return m ? m[1] : null; };
+// The most recent season a player has stats for.
+const latestSeason = data => {
+  let best = null;
+  (data.categories || []).forEach(c => (c.statistics || []).forEach(s => {
+    const y = s.season && parseInt(s.season.displayName, 10);
+    if (y && (!best || y > best)) best = y;
+  }));
+  return best ? String(best) : null;
+};
+function statValue(data, cat, label, season) {
+  const c = (data.categories || []).find(x => x.name === cat);
+  if (!c) return null;
+  const i = c.labels.indexOf(label);
+  if (i < 0) return null;
+  if (season === 'career') return c.totals ? c.totals[i] : null;
+  const rows = (c.statistics || []).filter(s => s.season && String(s.season.displayName) === season);
+  if (!rows.length) return null;
+  // Two teams in one season (transfer): add counting stats, keep the last team's rates.
+  if (rows.length > 1 && !/%|AVG|RTG|LNG/.test(label)) return String(rows.reduce((t, r) => t + (num(r.stats[i]) || 0), 0));
+  return rows[rows.length - 1].stats[i];
+}
+const groupOf = p => { const pos = String(p['Title / Position'] || '').toUpperCase().trim(); return GROUP[pos] || (pos ? 'DEF' : 'QB'); };
+async function playerRows(a, b) {
+  const get = id => id ? fetch(ESPN_STATS(id)).then(r => r.ok ? r.json() : {}).catch(() => ({})) : Promise.resolve({});
+  const [da, db] = await Promise.all([get(espnId(a)), get(espnId(b))]);
+  const sa = MODE === 'career' ? 'career' : latestSeason(da), sb = MODE === 'career' ? 'career' : latestSeason(db);
+  const ga = STATS[groupOf(a)], gb = STATS[groupOf(b)], same = ga === gb;
+  const html = ga.map((sta, k) => {
+    const stb = gb[k];
+    const va = sa ? statValue(da, sta[0], sta[1], sa) : null, vb = sb ? statValue(db, stb[0], stb[1], sb) : null;
+    // Same position: one label and bars. Different positions: each side's own stat, no bars.
+    if (same) return row(sta[2], num(va), num(vb), va ?? '—', vb ?? '—', sta[3]);
+    return row(sta[2] + ' · ' + stb[2], null, null, va ?? '—', vb ?? '—');
+  }).join('');
+  const label = s => s === 'career' ? 'Career' : s ? s + ' season' : '—';
+  return { html, la: label(sa), lb: label(sb) };
+}
+
+// ---- Render ------------------------------------------------------------
+async function render(rows) {
+  const byId = {};
+  rows.forEach(r => { if (r.ID) byId[S365.slug(r.ID)] = r; });
+  const a = byId[A], b = byId[B];
+  if (!a || !b) return S365.status(body, 'empty', !A || !B ? 'Choose two people (a= and b=).' : 'Not found in the Head to Head sheet: ' + [a ? '' : A, b ? '' : B].filter(Boolean).join(', '));
+  root.querySelector('[data-title]').textContent = S365.param('title', `${a.Name} vs. ${b.Name}`);
+  const coachA = /coach/i.test(a.Type), coachB = /coach/i.test(b.Type);
+  if (coachA !== coachB) return S365.status(body, 'empty', 'Compare two coaches or two players.');
+  let sa, sb, html;
+  if (coachA) {
+    sa = a.Tenure || 'Career'; sb = b.Tenure || 'Career';
+    html = coachRows(a, b);
+    root.querySelector('[data-meta]').textContent = 'Career head coaching records';
+  } else {
+    const r = await playerRows(a, b);
+    html = r.html; sa = r.la; sb = r.lb;
+    root.querySelector('[data-meta]').textContent = 'Stats: ESPN';
+  }
+  if (!html) return S365.status(body, 'empty', 'No stats found for these two yet.');
+  body.innerHTML = `<div class="hh">${card(a, 'a', sa)}<span class="hh-vs">VS</span><div class="hh-rows">${html}</div>${card(b, 'b', sb)}</div>`;
+}
+
+// ---- Data --------------------------------------------------------------
+if (window.H2H_TEST) render(window.H2H_TEST);
+else {
+  S365.status(body, 'loading');
+  S365.loadCsv(SHEET_CSV)
+    .then(rows => render(rows))
+    .catch(() => S365.status(body, 'error', 'The head-to-head sheet could not load right now.'));
+}
+})();
+</script>
+</body>
+</html>
