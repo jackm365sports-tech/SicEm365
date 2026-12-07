@@ -1,0 +1,47 @@
+# Saves the photos of SicEm365 carousel tags ("Photo Gallery: <date> ... Carousel") into carousels/*.json
+# for the photo carousel embeds (baylor-photo-carousel-*.html).
+# Runs about every 30 minutes. Before publishing an article with a new carousel, start it by hand:
+# Actions tab -> "Update carousels" -> "Run workflow".
+name: Update carousels
+
+on:
+  schedule:
+    - cron: '11,41 * * * *'
+  workflow_dispatch:
+    inputs:
+      tags:
+        description: 'Optional: tag number(s) to check right away, e.g. 56131 (only needed if a carousel is not found)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-carousels
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Find carousel tags and read their photos
+        run: python3 scripts/update_carousels.py
+        env:
+          EXTRA_TAGS: ${{ github.event.inputs.tags }}
+
+      - name: Save them if anything changed
+        run: |
+          git add carousels
+          if git diff --cached --quiet; then
+            echo "No new or changed carousels."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update photo carousels"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push

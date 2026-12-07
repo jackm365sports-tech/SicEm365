@@ -1,0 +1,127 @@
+{
+ "key": "example",
+ "name": "Example: first 10 photos of \"Photo Gallery: 11-28-2026\" (Baylor at Houston). Kept for testing; not updated.",
+ "photos": [
+  {
+   "caption": "",
+   "credit": "Jack Mackenzie - SicEm365.com",
+   "id": 83646,
+   "large": "https://f5s001media.blob.core.windows.net/photos/0083646-jfdc-2560X1440.jpg",
+   "medium": "https://f5s001media.blob.core.windows.net/photos/0083646-jfdc-1280X720.jpg",
+   "pictured": [
+    "Drelon Miller"
+   ],
+   "taken": "2026-11-29T01:40:53",
+   "thumb": "https://f5s001media.blob.core.windows.net/photos/0083646-jfdc-640x360.jpg"
+  },
+  {
+   "caption": "",
+   "credit": "Jack Mackenzie - SicEm365.com",
+   "id": 83645,
+   "large": "https://f5s001media.blob.core.windows.net/photos/0083645-dfuq-2560X1440.jpg",
+   "medium": "https://f5s001media.blob.core.windows.net/photos/0083645-dfuq-1280X720.jpg",
+   "pictured": [
+    "Jayden McGowan"
+   ],
+   "taken": "2026-11-29T01:41:54",
+   "thumb": "https://f5s001media.blob.core.windows.net/photos/0083645-dfuq-640x360.jpg"
+  },
+  {
+   "caption": "",
+   "credit": "Jack Mackenzie - SicEm365.com",
+   "id": 83644,
+   "large": "https://f5s001media.blob.core.windows.net/photos/0083644-rijn-2560X1440.jpg",
+   "medium": "https://f5s001media.blob.core.windows.net/photos/0083644-rijn-1280X720.jpg",
+   "pictured": [
+    "Taz Williams"
+   ],
+   "taken": "2026-11-29T01:42:15",
+   "thumb": "https://f5s001media.blob.core.windows.net/photos/0083644-rijn-640x360.jpg"
+  },
+  {
+   "caption": "",
+   "credit": "Jack Mackenzie - SicEm365.com",
+   "id": 83643,
+   "large": "https://f5s001media.blob.core.windows.net/photos/0083643-qsnj-2560X1440.jpg",
+   "medium": "https://f5s001media.blob.core.windows.net/photos/0083643-qsnj-1280X720.jpg",
+   "pictured": [
+    "Drelon Miller"
+   ],
+   "taken": "2026-11-29T01:42:21",
+   "thumb": "https://f5s001media.blob.core.windows.net/photos/0083643-qsnj-640x360.jpg"
+  },
+  {
+   "caption": "",
+   "credit": "Jack Mackenzie - SicEm365.com",
+   "id": 83685,
+   "large": "https://f5s001media.blob.core.windows.net/photos/0083685-iamh-2560X1440.jpg",
+   "medium": "https://f5s001media.blob.core.windows.net/photos/0083685-iamh-1280X720.jpg",
+   "pictured": [
+    "DJ Lagway"
+   ],
+   "taken": "2026-11-29T01:43:55",
+   "thumb": "https://f5s001media.blob.core.windows.net/photos/0083685-iamh-640x360.jpg"
+  },
+  {
+   "caption": "",
+   "credit": "Jack Mackenzie - SicEm365.com",
+   "id": 83641,
+   "large": "https://f5s001media.blob.core.windows.net/photos/0083641-ihaa-2560X1440.jpg",
+   "medium": "https://f5s001media.blob.core.windows.net/photos/0083641-ihaa-1280X720.jpg",
+   "pictured": [
+    "DJ Lagway"
+   ],
+   "taken": "2026-11-29T01:43:56",
+   "thumb": "https://f5s001media.blob.core.windows.net/photos/0083641-ihaa-640x360.jpg"
+  },
+  {
+   "caption": "",
+   "credit": "Jack Mackenzie - SicEm365.com",
+   "id": 83686,
+   "large": "https://f5s001media.blob.core.windows.net/photos/0083686-rekj-2560X1440.jpg",
+   "medium": "https://f5s001media.blob.core.windows.net/photos/0083686-rekj-1280X720.jpg",
+   "pictured": [
+    "DJ Lagway"
+   ],
+   "taken": "2026-11-29T01:44:55",
+   "thumb": "https://f5s001media.blob.core.windows.net/photos/0083686-rekj-640x360.jpg"
+  },
+  {
+   "caption": "",
+   "credit": "Jack Mackenzie - SicEm365.com",
+   "id": 83683,
+   "large": "https://f5s001media.blob.core.windows.net/photos/0083683-vbbf-2560X1440.jpg",
+   "medium": "https://f5s001media.blob.core.windows.net/photos/0083683-vbbf-1280X720.jpg",
+   "pictured": [
+    "Louis Brown"
+   ],
+   "taken": "2026-11-29T01:46:24",
+   "thumb": "https://f5s001media.blob.core.windows.net/photos/0083683-vbbf-640x360.jpg"
+  },
+  {
+   "caption": "",
+   "credit": "Jack Mackenzie - SicEm365.com",
+   "id": 83642,
+   "large": "https://f5s001media.blob.core.windows.net/photos/0083642-gqqx-2560X1440.jpg",
+   "medium": "https://f5s001media.blob.core.windows.net/photos/0083642-gqqx-1280X720.jpg",
+   "pictured": [
+    "Willie Fritz"
+   ],
+   "taken": "2026-11-29T01:52:01",
+   "thumb": "https://f5s001media.blob.core.windows.net/photos/0083642-gqqx-640x360.jpg"
+  },
+  {
+   "caption": "",
+   "credit": "Jack Mackenzie - SicEm365.com",
+   "id": 83640,
+   "large": "https://f5s001media.blob.core.windows.net/photos/0083640-fiac-2560X1440.jpg",
+   "medium": "https://f5s001media.blob.core.windows.net/photos/0083640-fiac-1280X720.jpg",
+   "pictured": [
+    "Joe Klanderman"
+   ],
+   "taken": "2026-11-29T01:52:15",
+   "thumb": "https://f5s001media.blob.core.windows.net/photos/0083640-fiac-640x360.jpg"
+  }
+ ],
+ "tag": 56084
+}
