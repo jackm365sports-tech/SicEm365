@@ -98,7 +98,7 @@ html, body { margin: 0; }
   The gold tag on a coach's card shows the Tenure column (blank = "Career").
 
   Example:
-    <iframe src="https://jackm365sports-tech.github.io/SicEm365/baylor-head-to-head-8.html?a=dave-aranda&b=jeff-traylor"
+    <iframe src="https://jackm365sports-tech.github.io/SicEm365/baylor-head-to-head-9.html?a=dave-aranda&b=jeff-traylor"
             style="width:100%;aspect-ratio:2/1;border:0" title="Head-to-Head"></iframe>
 -->
 <div class="s365 s365--card" id="h2h">
@@ -115,7 +115,7 @@ html, body { margin: 0; }
 (() => {
 // ---- Settings ----------------------------------------------------------
 // Increase the build number every time this file changes.
-const APP_BUILD = '1.0.08';
+const APP_BUILD = '1.0.09';
 // "Head to Head" tab of the portal tracker sheet, published to the web as CSV.
 const SHEET_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSLYutPLmXzuAGDxJrLFkQARiYvIVZgVShebS7htpENK4XRKxPNQ0cXOwM5nWqIYhcwBRCTsBiyHeOl/pub?single=true&output=csv&gid=3';
 const ESPN_STATS = id => `https://site.web.api.espn.com/apis/common/v3/sports/football/college-football/athletes/${id}/stats`;
@@ -136,6 +136,7 @@ const SEASON_A = SIDE_A.season || seasonParam('as'), SEASON_B = SIDE_B.season ||
 //   ['site', category, column]   ESPN's stats table (same numbers as ESPN's player page)
 //   ['core', category, name]     ESPN's detailed stats. For a single season these count the
 //                                regular season only; career totals are complete.
+//   ['tgt']                      targets from targets/players.json (ESPN's college targets are always 0)
 //   ['pair', source, source]     shown as "made–attempted"; the bar uses the first number
 // Optional 4th item: { since: 2026 } = ESPN only has it from that season on (earlier seasons show N/A),
 //                    noCareer: true  = left out of any comparison where a side shows career totals.
@@ -148,7 +149,8 @@ const STATS = {
         ['Rush Yds / Game', ['core', 'rushing', 'rushingYardsPerGame']], ['Fumbles Lost', ['core', 'general', 'fumblesLost'], true],
         ['Rec Yds', ['site', 'receiving', 'YDS']], ['Rec TD', ['site', 'receiving', 'TD']], ['Rec Yds / Game', ['core', 'receiving', 'receivingYardsPerGame']]],
   WR:  [['Rec Yds', ['site', 'receiving', 'YDS']], ['Rec TD', ['site', 'receiving', 'TD']],
-        ['Catches–Targets', ['pair', ['core', 'receiving', 'receptions'], ['core', 'receiving', 'receivingTargets']]],
+        // Targets come from targets/players.json (daily job, CollegeFootballData play-by-play); N/A where games weren't charted.
+        ['Catches–Targets', ['pair', ['site', 'receiving', 'REC'], ['tgt']]],
         // YAC: ESPN has it from 2026 only. Career YAC is left out until ESPN has more seasons (revisit when updating this tool).
         ['Yards After Catch', ['core', 'receiving', 'receivingYardsAfterCatch'], false, { since: 2026, noCareer: true }], ['Yds / Catch', ['site', 'receiving', 'AVG']],
         ['Rec Yds / Game', ['core', 'receiving', 'receivingYardsPerGame']], ['Rush Yds', ['site', 'rushing', 'YDS']]],
@@ -244,16 +246,29 @@ function coreValue(data, cat, name) {
   return st ? st.displayValue : null;
 }
 // Everything one side needs: ESPN's stats table, plus the detailed stats when its list uses them.
+let TARGETS = null;
+const loadTargets = () => TARGETS || (TARGETS = fetch('targets/players.json', { cache: 'no-cache' })
+  .then(r => r.ok ? r.json() : {}).catch(() => ({})));
+function targetsValue(side) {
+  const p = side.targets;
+  if (!p) return 'N/A';
+  const seasons = Object.values(p.seasons || {});
+  if (side.season === 'career') return seasons.length && seasons.every(x => x.charted) ? String(seasons.reduce((t, x) => t + x.targets, 0)) : 'N/A';
+  const x = (p.seasons || {})[side.season];
+  return x && x.charted ? String(x.targets) : 'N/A';
+}
 async function loadSide(p, wanted, list) {
   const id = espnId(p);
   if (!id) return { season: wanted || '—' };
+  const tg = list.some(s => JSON.stringify(s[1]).includes('"tgt"')) ? loadTargets() : null;
   const site = await getJson(`https://site.web.api.espn.com/apis/common/v3/sports/football/college-football/athletes/${id}/stats`);
   const season = wanted || latestSeason(site);
   let core = null;
   if (list.some(s => s[1][0] === 'core' || (s[1][0] === 'pair' && (s[1][1][0] === 'core' || s[1][2][0] === 'core'))) && season) {
     core = await getJson(season === 'career' ? `${ESPN_CORE}/athletes/${id}/statistics` : `${ESPN_CORE}/seasons/${season}/types/2/athletes/${id}/statistics`);
   }
-  return { site, core, season };
+  const targets = tg ? ((await tg).players || {})[id] || null : null;
+  return { site, core, season, targets };
 }
 const valueOf = (side, src) => {
   if (!side.season) return null;
@@ -261,6 +276,7 @@ const valueOf = (side, src) => {
     const m = valueOf(side, src[1]), t = valueOf(side, src[2]);
     return m == null && t == null ? null : `${m ?? '—'}–${t ?? '—'}`;
   }
+  if (src[0] === 'tgt') return targetsValue(side);
   const v = src[0] === 'core' ? coreValue(side.core, src[1], src[2]) : siteValue(side.site, src[1], src[2], side.season);
   return v == null ? null : String(v).replace(/^(\d+)-(\d+)$/, '$1–$2');   // 35-37 -> 35–37
 };
