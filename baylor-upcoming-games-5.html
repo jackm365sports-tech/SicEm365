@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SicEm365 · Baylor Upcoming Games</title>
+<link rel="stylesheet" href="https://jackm365sports-tech.github.io/SicEm365/shared/sicem-theme.css?v=1.0.4">
+<script src="https://jackm365sports-tech.github.io/SicEm365/shared/sicem-embed.js?v=1.0.4"></script>
+<style>
+/* ---- Fixed shape: the strip is always three times as wide as it is tall (3:1), like an image.
+   Everything inside is sized in "u", one design pixel, so it scales with the embed's width.
+   Wide layout (520px and up) is designed at 720 × 240; phone layout at 400 × 133.
+   At least two games are always fully on screen; more swipe in from the right. ---- */
+html, body { margin: 0; }
+#bug { aspect-ratio: 3 / 1; display: flex; flex-direction: column; }
+#bug > * { --u: calc(100cqw / 720); }
+@container (max-width: 519.98px) { #bug > * { --u: calc(100cqw / 400); } }
+
+/* Header: one line (title · record · build, brand tag on the right) */
+#bug .s365-header { flex: none; padding: calc(9 * var(--u)) calc(14 * var(--u)); border-bottom-width: calc(4 * var(--u)); gap: calc(10 * var(--u)); }
+#bug .s365-header-main { display: flex; align-items: baseline; gap: calc(12 * var(--u)); min-width: 0; }
+#bug .s365-title { font-size: calc(18 * var(--u)); white-space: nowrap; }
+#bug .s365-meta { flex-wrap: nowrap; white-space: nowrap; overflow: hidden; margin: 0; font-size: calc(12 * var(--u)); gap: 0 calc(12 * var(--u)); min-width: 0; }
+#bug .s365-brandmark { font-size: calc(11 * var(--u)); padding: calc(3 * var(--u)) calc(9 * var(--u)); }
+#bug .s365-body { flex: 1 1 auto; min-height: 0; padding: calc(10 * var(--u)) calc(12 * var(--u)); display: flex; }
+#bug .s365-status { margin: auto; padding: 0; font-size: calc(14 * var(--u)); }
+
+/* Row of games */
+#bug .bug-games {
+  flex: 1; min-width: 0; display: grid; grid-auto-flow: column; grid-auto-columns: calc(152 * var(--u));
+  gap: calc(10 * var(--u)); justify-content: safe center;
+  overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
+}
+#bug .bug-games::-webkit-scrollbar { display: none; }
+#bug .bug-game {
+  scroll-snap-align: start; min-width: 0; min-height: 0; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(3 * var(--u));
+  padding: calc(6 * var(--u)) calc(8 * var(--u)); text-align: center; border-radius: calc(10 * var(--u));
+}
+#bug .bug-text { display: contents; }
+#bug .bug-top { order: -1; }
+#bug .bug-game.is-final { background: var(--s365-surface-2); }
+#bug .bug-game.is-live { border-color: var(--s365-live); box-shadow: inset 0 calc(3 * var(--u)) 0 var(--s365-live); }
+
+/* Pieces of a game */
+#bug .bug-top { display: flex; align-items: center; justify-content: center; gap: calc(6 * var(--u)); }
+#bug .s365-badge { font-size: calc(10 * var(--u)); padding: calc(1.5 * var(--u)) calc(6 * var(--u)); border-radius: calc(4 * var(--u)); }
+#bug .s365-label { font-size: calc(10 * var(--u)); }
+#bug .bug-logo { width: calc(44 * var(--u)); height: calc(44 * var(--u)); flex: none; }
+#bug .bug-logo.s365-logo-fallback { font-size: calc(15 * var(--u)); }
+#bug .bug-line, #bug .bug-info, #bug .bug-when { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.2; }
+#bug .bug-site { font-size: calc(10 * var(--u)); font-weight: 800; color: var(--s365-muted); text-transform: uppercase; letter-spacing: .04em; margin-right: calc(4 * var(--u)); }
+#bug .bug-opp { font-size: calc(14.5 * var(--u)); font-weight: 800; color: var(--s365-ink); }
+#bug .bug-rank { font-size: calc(10.5 * var(--u)); font-weight: 700; color: var(--s365-muted); margin-right: calc(3 * var(--u)); }
+#bug .bug-when { font-size: calc(11.5 * var(--u)); color: var(--s365-text); font-weight: 600; }
+#bug .bug-info { font-size: calc(10.5 * var(--u)); color: var(--s365-muted); }
+#bug .bug-score { font-size: calc(18 * var(--u)); font-weight: 800; color: var(--s365-ink); font-variant-numeric: tabular-nums; line-height: 1.1; }
+#bug .bug-event { color: var(--s365-green); font-weight: 700; }
+
+/* ---- Phone layout: two games side by side (logo left, details right); the third peeks in ---- */
+@container (max-width: 519.98px) {
+  #bug .s365-header { padding: calc(6 * var(--u)) calc(10 * var(--u)); border-bottom-width: calc(3 * var(--u)); }
+  #bug .s365-header-main { gap: calc(8 * var(--u)); }
+  #bug .s365-title { font-size: calc(14 * var(--u)); }
+  #bug .s365-meta { font-size: calc(10.5 * var(--u)); gap: 0 calc(8 * var(--u)); }
+  #bug .s365-build, #bug .bug-tz, #bug .bug-dow { display: none; }
+  #bug .s365-brandmark { font-size: calc(9.5 * var(--u)); padding: calc(2 * var(--u)) calc(7 * var(--u)); }
+  #bug .s365-body { padding: calc(7 * var(--u)) calc(8 * var(--u)); }
+  #bug .bug-games { grid-auto-columns: calc(172 * var(--u)); gap: calc(7 * var(--u)); justify-content: start; }
+  #bug .bug-games:has(> :only-child) { grid-auto-columns: calc(250 * var(--u)); justify-content: safe center; }
+  #bug .bug-game { flex-direction: row; justify-content: flex-start; text-align: left; gap: calc(7 * var(--u)); padding: calc(4 * var(--u)) calc(8 * var(--u)); border-radius: calc(8 * var(--u)); }
+  #bug .bug-text { display: flex; flex-direction: column; align-items: flex-start; gap: calc(1.5 * var(--u)); min-width: 0; flex: 1; }
+  #bug .bug-top { justify-content: flex-start; gap: calc(4 * var(--u)); }
+  #bug .bug-logo { width: calc(36 * var(--u)); height: calc(36 * var(--u)); }
+  #bug .s365-badge, #bug .s365-label, #bug .bug-site { font-size: calc(9.5 * var(--u)); }
+  #bug .bug-site { margin-right: calc(3 * var(--u)); }
+  #bug .bug-opp { font-size: calc(14 * var(--u)); }
+  #bug .bug-rank { font-size: calc(10 * var(--u)); }
+  #bug .bug-when { font-size: calc(11 * var(--u)); }
+  #bug .bug-info { font-size: calc(10 * var(--u)); }
+  #bug .bug-score { font-size: calc(16 * var(--u)); }
+  #bug .bug-event { display: none; }
+}
+</style>
+</head>
+<body>
+<!--
+  Baylor upcoming games strip. Schedules, times, TV and scores come from ESPN automatically.
+
+  Iframe address settings (all optional):
+    ?sport=mbb     fb (football, default) · mbb · wbb · baseball · softball · soccer · volleyball
+    &n=3           how many upcoming games (1–8)
+    &last=0        hide the most recent result (shown by default)
+    &title=…       replace the header title
+
+  Example:
+    <iframe src="https://jackm365sports-tech.github.io/SicEm365/baylor-upcoming-games-5.html?sport=mbb&n=3"
+            style="width:100%;aspect-ratio:3/1;border:0" title="Baylor upcoming games"></iframe>
+  The strip is always 3:1 (three times as wide as tall) at any screen size, so the
+  aspect-ratio in the iframe style sizes it by itself; no height needed.
+-->
+<div class="s365 s365--strip" id="bug">
+  <header class="s365-header">
+    <div class="s365-header-main">
+      <h2 class="s365-title" data-title>Baylor Up Next</h2>
+      <div class="s365-meta"><span data-record></span><span class="bug-tz">Times CT</span><span class="s365-build" data-build></span></div>
+    </div>
+  </header>
+  <div class="s365-body" data-body></div>
+  <div data-footer></div>
+</div>
+
+<script>
+(() => {
+// ---- Settings ----------------------------------------------------------
+// Increase the build number every time this file changes.
+const APP_BUILD = '1.0.05';
+const TEAM_ID = '239';                 // Baylor's ESPN team id (same in every sport)
+const REFRESH_MINUTES = 5;             // re-checks ESPN this often while the page is open
+const API = 'https://site.api.espn.com/apis/site/v2/sports/';
+const SPORTS = {
+  fb:         { path: 'football/college-football',              name: 'Football' },
+  mbb:        { path: 'basketball/mens-college-basketball',     name: "Men's Basketball" },
+  wbb:        { path: 'basketball/womens-college-basketball',   name: "Women's Basketball" },
+  baseball:   { path: 'baseball/college-baseball',              name: 'Baseball' },
+  softball:   { path: 'baseball/college-softball',              name: 'Softball' },
+  soccer:     { path: 'soccer/usa.ncaa.w.1',                    name: 'Soccer' },
+  volleyball: { path: 'volleyball/womens-college-volleyball',   name: 'Volleyball' }
+};
+
+// ---- URL settings ------------------------------------------------------
+const SPORT_KEY = SPORTS[(S365.param('sport', 'fb') || '').toLowerCase()] ? S365.param('sport', 'fb').toLowerCase() : 'fb';
+const SPORT = SPORTS[SPORT_KEY];
+const COUNT = Math.round(S365.num('n', 3, 1, 8));
+const SHOW_LAST = S365.flag('last', true);
+const TITLE = S365.param('title', 'Baylor ' + SPORT.name);
+
+// ---- Setup -------------------------------------------------------------
+const app = S365.init('#bug');
+const root = app.root;
+const body = root.querySelector('[data-body]');
+root.querySelector('[data-title]').textContent = TITLE;
+root.querySelector('[data-build]').textContent = 'Build ' + APP_BUILD;
+root.querySelector('[data-footer]').remove();   // no footer: the fixed 3:1 shape keeps the space for games
+const esc = S365.esc;
+
+// ---- Data: Baylor's ESPN schedule (regular season + postseason) --------
+function getJson(url) {
+  return fetch(url + (url.includes('?') ? '&' : '?') + '_=' + Math.floor(Date.now() / 60000), { cache: 'no-store' })
+    .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+}
+function loadSchedule() {
+  const base = API + SPORT.path + '/teams/' + TEAM_ID + '/schedule';
+  return Promise.all([
+    getJson(base),
+    getJson(base + '?seasontype=3').catch(() => null)     // bowls, conference + NCAA tournaments
+  ]).then(([reg, post]) => {
+    const seen = new Set(), games = [];
+    [reg, post].forEach(d => (d && d.events || []).forEach(ev => {
+      if (seen.has(ev.id)) return; seen.add(ev.id);
+      const g = toGame(ev); if (g) games.push(g);
+    }));
+    games.sort((a, b) => a.date - b.date);
+    return { games, team: reg && reg.team || {} };
+  });
+}
+const scoreOf = x => { const s = x && x.score; if (s == null) return null; const v = typeof s === 'object' ? (s.value != null ? s.value : s.displayValue) : s; return v === '' || v == null ? null : +v; };
+function toGame(ev) {
+  const c = ev.competitions && ev.competitions[0];
+  if (!c || !c.competitors) return null;
+  const us = c.competitors.find(x => String(x.id || (x.team && x.team.id)) === TEAM_ID);
+  const them = c.competitors.find(x => x !== us);
+  if (!us || !them) return null;
+  const t = them.team || {};
+  const st = (c.status && c.status.type) || (ev.status && ev.status.type) || {};
+  const rank = them.curatedRank && them.curatedRank.current;
+  const bc = (c.broadcasts || []).map(b => (b.media && b.media.shortName) || b.names && b.names[0] || '').filter(Boolean);
+  const notes = (c.notes || []).map(n => n.headline).filter(Boolean);
+  return {
+    id: ev.id,
+    date: new Date(c.date || ev.date),
+    timeValid: ev.timeValid !== false && c.timeValid !== false,
+    state: st.state || 'pre',                         // pre | in | post
+    completed: !!st.completed,
+    detail: st.shortDetail || st.detail || '',
+    canceled: /cancel|postpon|suspend/i.test(st.name || '') || /cancel|postpon|suspend/i.test(st.description || ''),
+    site: c.neutralSite ? 'neutral' : us.homeAway,    // home | away | neutral
+    opp: t.location || t.shortDisplayName || t.displayName || 'TBA',
+    oppLogo: t.logo || (t.logos && t.logos[0] && t.logos[0].href) || '',
+    rank: rank && rank < 26 ? rank : null,
+    us: scoreOf(us), them: scoreOf(them),
+    won: us.winner === true, lost: them.winner === true,
+    tv: [...new Set(bc)].join(' / '),
+    city: c.venue && c.venue.address ? [c.venue.address.city, c.venue.address.state].filter(Boolean).join(', ') : '',
+    event: notes[0] || ''
+  };
+}
+
+// ---- Render ------------------------------------------------------------
+function siteWord(g) { return g.site === 'home' ? 'vs.' : g.site === 'away' ? 'at' : 'vs.'; }
+function when(g) {
+  // "Sun, Dec 13 · 6:30 PM CT"; phones drop the weekday to keep it on one line.
+  const day = S365.fmtDate(g.date), m = day.match(/^(\w+, )(.*)$/);
+  const dayHtml = m ? `<span class="bug-dow">${esc(m[1])}</span>${esc(m[2])}` : esc(day);
+  return dayHtml + ' · ' + (g.timeValid ? esc(S365.fmtTime(g.date)) : 'TBA');
+}
+function tile(g) {
+  const opp = `<div class="bug-line"><span class="bug-site">${siteWord(g)}</span><span class="bug-opp">${g.rank ? `<span class="bug-rank">No. ${g.rank}</span>` : ''}${esc(g.opp)}</span></div>`;
+  const logo = S365.logo(g.opp, 'lg', 'bug-logo', g.oppLogo);
+  const scoreLine = g.us != null && g.them != null ? `${g.us}–${g.them}` : '';
+  const card = (cls, top, rest) => `<div class="s365-card bug-game ${cls}" title="${esc(siteWord(g) + ' ' + g.opp)}">${logo}<div class="bug-text"><div class="bug-top">${top}</div>${opp}${rest}</div></div>`;
+
+  if (g.canceled) {
+    return card('', `<span class="s365-badge s365-badge--tie">${esc(g.detail || 'Postponed')}</span>`,
+      `<div class="bug-info">${esc(S365.fmtDate(g.date))}</div>`);
+  }
+  if (g.state === 'in') {
+    return card('is-live', '<span class="s365-badge s365-badge--live">Live</span>',
+      `<div class="bug-score">${scoreLine || '—'}</div><div class="bug-info">${esc(g.detail)}${g.tv ? ' · ' + esc(g.tv) : ''}</div>`);
+  }
+  if (g.completed || g.state === 'post') {
+    const res = g.won ? '<span class="s365-badge s365-badge--win">W</span>' : g.lost ? '<span class="s365-badge s365-badge--loss">L</span>' : '<span class="s365-badge s365-badge--tie">Final</span>';
+    return card('is-final', `<span class="s365-label">Final</span>${res}`,
+      `<div class="bug-score">${scoreLine}</div><div class="bug-info">${esc(S365.fmtDate(g.date))}</div>`);
+  }
+  const where = g.site === 'neutral' && g.city ? ' · ' + esc(g.city) : '';
+  return card('', `<span class="s365-badge ${g.site === 'home' ? 's365-badge--green' : ''}">${g.site === 'home' ? 'Home' : g.site === 'away' ? 'Away' : 'Neutral'}</span>`,
+    `<div class="bug-when">${when(g)}</div>
+     <div class="bug-info">${g.tv ? esc(g.tv) : 'TV TBA'}${where}</div>
+     ${g.event ? `<div class="bug-info bug-event" title="${esc(g.event)}">${esc(g.event)}</div>` : ''}`);
+}
+
+function render(data) {
+  const { games, team } = data;
+  const rec = [team.recordSummary, team.standingSummary].filter(Boolean).join(' · ');
+  root.querySelector('[data-record]').textContent = rec;
+
+  const live = games.filter(g => g.state === 'in');
+  const upcoming = games.filter(g => g.state === 'pre' && !g.completed);
+  const finals = games.filter(g => g.completed || g.state === 'post');
+  const last = finals[finals.length - 1];
+
+  // Show what's available: the latest result (unless live or turned off), anything live,
+  // then up to COUNT upcoming games. With nothing left on the schedule, only the latest result shows.
+  let show = [];
+  if (last && !live.length && (SHOW_LAST || !upcoming.length)) show.push(last);
+  show = show.concat(live, upcoming.slice(0, COUNT));
+  if (!show.length) return S365.status(body, 'empty', 'The ' + SPORT.name.toLowerCase() + ' schedule isn’t out yet.');
+
+  body.innerHTML = `<div class="bug-games">${show.map(tile).join('')}</div>`;
+}
+
+function load() {
+  return loadSchedule().then(render).catch(() => {
+    if (!body.querySelector('.bug-games')) S365.status(body, 'error', 'The schedule could not load right now. Please refresh the page.');
+  });
+}
+
+if (window.BUG_TEST) render(window.BUG_TEST);
+else {
+  S365.status(body, 'loading');
+  load();
+  setInterval(load, REFRESH_MINUTES * 60000);
+}
+})();
+</script>
+</body>
+</html>
