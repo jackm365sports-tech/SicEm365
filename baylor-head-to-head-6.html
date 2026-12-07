@@ -93,9 +93,12 @@ html, body { margin: 0; }
                                     (&as=2025&bs=2026 also still works.) Coaches always show career numbers.
 
   Player stats come from ESPN (ESPN Link column). Coach numbers come from the sheet.
+  Coaches can have one row per job as well as a career row, each with its own ID, e.g.
+  lane-kiffin-ole-miss (Team: Ole Miss, Tenure: Ole Miss, 2020–25) or lane-kiffin (Tenure: Career).
+  The gold tag on a coach's card shows the Tenure column (blank = "Career").
 
   Example:
-    <iframe src="https://jackm365sports-tech.github.io/SicEm365/baylor-head-to-head-5.html?a=dave-aranda&b=jeff-traylor"
+    <iframe src="https://jackm365sports-tech.github.io/SicEm365/baylor-head-to-head-6.html?a=dave-aranda&b=jeff-traylor"
             style="width:100%;aspect-ratio:2/1;border:0" title="Head-to-Head"></iframe>
 -->
 <div class="s365 s365--card" id="h2h">
@@ -112,7 +115,7 @@ html, body { margin: 0; }
 (() => {
 // ---- Settings ----------------------------------------------------------
 // Increase the build number every time this file changes.
-const APP_BUILD = '1.0.05';
+const APP_BUILD = '1.0.06';
 // "Head to Head" tab of the portal tracker sheet, published to the web as CSV.
 const SHEET_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSLYutPLmXzuAGDxJrLFkQARiYvIVZgVShebS7htpENK4XRKxPNQ0cXOwM5nWqIYhcwBRCTsBiyHeOl/pub?single=true&output=csv&gid=3';
 const ESPN_STATS = id => `https://site.web.api.espn.com/apis/common/v3/sports/football/college-football/athletes/${id}/stats`;
@@ -278,11 +281,12 @@ async function render(rows) {
   if (coachA !== coachB) return S365.status(body, 'empty', 'Compare two coaches or two players.');
   let sa, sb, ta, tb, html;
   if (coachA) {
-    // Coaches: the tag says Career; the line above it says where (Tenure column).
-    sa = sb = 'Career';
-    ta = blank(a.Tenure) ? (a.Team || '') : a.Tenure; tb = blank(b.Tenure) ? (b.Team || '') : b.Tenure;
+    // Coaches: the gold tag shows what the row covers (Tenure column: a job like "Ole Miss, 2020–25",
+    // or "Career"); the line above it shows the team logo and name.
+    sa = blank(a.Tenure) ? 'Career' : a.Tenure; sb = blank(b.Tenure) ? 'Career' : b.Tenure;
+    ta = a.Team || ''; tb = b.Team || '';
     html = coachRows(a, b);
-    root.querySelector('[data-meta]').textContent = 'Career head coaching records';
+    root.querySelector('[data-meta]').textContent = 'Head coaching records';
   } else {
     const r = await playerRows(a, b);
     html = r.html; sa = r.la; sb = r.lb; ta = a.Team || ''; tb = b.Team || '';
