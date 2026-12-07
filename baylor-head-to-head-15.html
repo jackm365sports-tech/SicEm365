@@ -26,14 +26,18 @@ html, body { margin: 0; }
 
 /* Person cards */
 #h2h .hh-card { min-width: 0; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: calc(4 * var(--u));
-  background: var(--s365-green); color: #fff; border: calc(2 * var(--u)) solid var(--s365-gold); border-radius: calc(12 * var(--u)); padding: calc(10 * var(--u)) calc(8 * var(--u)); overflow: hidden; }
+  color: var(--s365-ink); border: calc(2 * var(--u)) solid var(--s365-gold); border-radius: calc(12 * var(--u)); padding: calc(10 * var(--u)) calc(8 * var(--u)); overflow: hidden;
+  /* Team logo filling the card's height (sides cropped), with the team's primary color over it at 25%. */
+  position: relative; isolation: isolate; background: #fff var(--logo, none) center / auto 100% no-repeat; }
+#h2h .hh-card::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--tc, var(--s365-green)); opacity: .25; }
+#h2h .hh-name, #h2h .hh-role, #h2h .hh-season span { text-shadow: 0 0 calc(3 * var(--u)) #fff, 0 0 calc(6 * var(--u)) #fff, 0 0 calc(10 * var(--u)) #fff; }
 #h2h .hh-photo { width: calc(82 * var(--u)); height: calc(82 * var(--u)); border-radius: 50%; overflow: hidden; flex: none;
   background: #fff; box-shadow: 0 0 0 calc(3 * var(--u)) var(--s365-gold); display: grid; place-items: center; margin-bottom: calc(4 * var(--u)); }
 #h2h .hh-photo img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
 #h2h .hh-initials { font: 800 calc(28 * var(--u))/1 var(--s365-font); color: var(--s365-green); }
 #h2h .hh-name { font-size: calc(16 * var(--u)); font-weight: 800; line-height: 1.15; max-width: 100%; }
-#h2h .hh-role { font-size: calc(10.5 * var(--u)); color: #d9e6dd; line-height: 1.25; max-width: 100%; }
-#h2h .hh-season { display: inline-flex; align-items: center; justify-content: center; gap: calc(5 * var(--u)); font-size: calc(10.5 * var(--u)); font-weight: 700; color: var(--s365-gold-soft); max-width: 100%; }
+#h2h .hh-role { font-size: calc(10.5 * var(--u)); color: var(--s365-ink); line-height: 1.25; max-width: 100%; }
+#h2h .hh-season { display: inline-flex; align-items: center; justify-content: center; gap: calc(5 * var(--u)); font-size: calc(10.5 * var(--u)); font-weight: 700; color: var(--s365-ink); max-width: 100%; }
 /* What this side shows (2025 season / Career / coach tenure): a gold tag so it can't be missed */
 #h2h .hh-span { display: inline-block; margin-top: calc(3 * var(--u)); padding: calc(3 * var(--u)) calc(9 * var(--u)); border-radius: 999px;
   background: var(--s365-gold); color: var(--s365-green); font: 800 calc(11 * var(--u))/1.15 var(--s365-font); text-transform: uppercase; letter-spacing: .04em; max-width: 100%; }
@@ -110,7 +114,7 @@ html, body { margin: 0; }
   The gold tag on a coach's card shows the Tenure column (blank = "Career").
 
   Example:
-    <iframe src="https://jackm365sports-tech.github.io/SicEm365/baylor-head-to-head-14.html?a=dave-aranda&b=jeff-traylor"
+    <iframe src="https://jackm365sports-tech.github.io/SicEm365/baylor-head-to-head-15.html?a=dave-aranda&b=jeff-traylor"
             style="width:100%;aspect-ratio:2/1;border:0" title="Head-to-Head"></iframe>
 -->
 <div class="s365 s365--card" id="h2h">
@@ -127,7 +131,7 @@ html, body { margin: 0; }
 (() => {
 // ---- Settings ----------------------------------------------------------
 // Increase the build number every time this file changes.
-const APP_BUILD = '1.0.14';
+const APP_BUILD = '1.0.15';
 // "Head to Head" tab of the portal tracker sheet, published to the web as CSV.
 const SHEET_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSLYutPLmXzuAGDxJrLFkQARiYvIVZgVShebS7htpENK4XRKxPNQ0cXOwM5nWqIYhcwBRCTsBiyHeOl/pub?single=true&output=csv&gid=3';
 const ESPN_STATS = id => `https://site.web.api.espn.com/apis/common/v3/sports/football/college-football/athletes/${id}/stats`;
@@ -210,8 +214,16 @@ function photoHtml(p) {
   const ini = esc(S365.initials(p.Name));
   return `<span class="hh-photo"><img src="${esc(src)}" alt="" onerror="this.outerHTML='<span class=&quot;hh-initials&quot;>${ini}</span>'"></span>`;
 }
+// Team colors (logos/colors.json, from ESPN; fix any by editing that file).
+let COLORS = {};
+const colorsReady = fetch('logos/colors.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).then(c => { COLORS = c; }).catch(() => {});
 function card(p, spanLabel, teamLine) {
-  return `<div class="hh-card">${photoHtml(p)}
+  let style = '';
+  if (!blank(p.Team)) {
+    const s = S365.slug(p.Team), key = S365.logoAlias[s] || s, tc = COLORS[key];
+    style = ` style="--logo:url('${esc(S365.logoUrl(p.Team))}')${tc ? ';--tc:' + esc(tc) : ''}"`;
+  }
+  return `<div class="hh-card"${style}>${photoHtml(p)}
     <div class="hh-name">${esc(p.Name)}</div>
     <div class="hh-role">${esc(p['Title / Position'] || '')}</div>
     <div class="hh-season">${blank(p.Team) ? '' : S365.logo(p.Team, 'sm')}<span>${esc(teamLine)}</span></div>
@@ -347,6 +359,7 @@ async function playerRows(a, b) {
 
 // ---- Render ------------------------------------------------------------
 async function render(rows) {
+  await colorsReady;
   const byId = {};
   rows.forEach(r => { if (!blank(r.ID)) byId[S365.slug(r.ID)] = r; });
   const a = byId[A], b = byId[B];
