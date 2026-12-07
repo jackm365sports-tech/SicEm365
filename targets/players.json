@@ -1,0 +1,235 @@
+{
+ "players": {
+  "4896389": {
+   "name": "Louis Brown IV",
+   "seasons": {
+    "2022": {
+     "targets": null,
+     "catches": 12,
+     "charted": false
+    },
+    "2023": {
+     "targets": null,
+     "catches": 47,
+     "charted": false
+    },
+    "2024": {
+     "targets": null,
+     "catches": 38,
+     "charted": false
+    },
+    "2025": {
+     "targets": 14,
+     "catches": 6,
+     "charted": true
+    },
+    "2026": {
+     "targets": 56,
+     "catches": 27,
+     "charted": true
+    }
+   }
+  },
+  "5121893": {
+   "name": "Tony Livingston",
+   "seasons": {
+    "2023": {
+     "targets": 1,
+     "catches": 1,
+     "charted": true
+    },
+    "2024": {
+     "targets": null,
+     "catches": 11,
+     "charted": false
+    },
+    "2025": {
+     "targets": 16,
+     "catches": 11,
+     "charted": true
+    },
+    "2026": {
+     "targets": 30,
+     "catches": 20,
+     "charted": true
+    }
+   }
+  },
+  "5159106": {
+   "name": "Ryelan Morris",
+   "seasons": {
+    "2026": {
+     "targets": 10,
+     "catches": 8,
+     "charted": true
+    }
+   }
+  },
+  "5295723": {
+   "name": "Caden Knighten",
+   "seasons": {
+    "2025": {
+     "targets": 17,
+     "catches": 11,
+     "charted": true
+    },
+    "2026": {
+     "targets": 10,
+     "catches": 7,
+     "charted": true
+    }
+   }
+  }
+ },
+ "games": {
+  "401415221": {
+   "incompletions": 19,
+   "targets": 0
+  },
+  "401520176": {
+   "incompletions": 20,
+   "targets": 16
+  },
+  "401523990": {
+   "incompletions": 26,
+   "targets": 0
+  },
+  "401628353": {
+   "incompletions": 13,
+   "targets": 3
+  },
+  "401635541": {
+   "incompletions": 23,
+   "targets": 19
+  },
+  "401643702": {
+   "incompletions": 23,
+   "targets": 0
+  },
+  "401752667": {
+   "incompletions": 27,
+   "targets": 25
+  },
+  "401752668": {
+   "incompletions": 16,
+   "targets": 16
+  },
+  "401752684": {
+   "incompletions": 22,
+   "targets": 22
+  },
+  "401752699": {
+   "incompletions": 22,
+   "targets": 19
+  },
+  "401752709": {
+   "incompletions": 23,
+   "targets": 20
+  },
+  "401752727": {
+   "incompletions": 19,
+   "targets": 18
+  },
+  "401752760": {
+   "incompletions": 18,
+   "targets": 11
+  },
+  "401752769": {
+   "incompletions": 23,
+   "targets": 22
+  },
+  "401752775": {
+   "incompletions": 11,
+   "targets": 9
+  },
+  "401754525": {
+   "incompletions": 16,
+   "targets": 12
+  },
+  "401756891": {
+   "incompletions": 22,
+   "targets": 21
+  },
+  "401756896": {
+   "incompletions": 22,
+   "targets": 22
+  },
+  "401756907": {
+   "incompletions": 34,
+   "targets": 31
+  },
+  "401756911": {
+   "incompletions": 28,
+   "targets": 25
+  },
+  "401756927": {
+   "incompletions": 37,
+   "targets": 33
+  },
+  "401756930": {
+   "incompletions": 16,
+   "targets": 16
+  },
+  "401756936": {
+   "incompletions": 24,
+   "targets": 18
+  },
+  "401756949": {
+   "incompletions": 35,
+   "targets": 33
+  },
+  "401756962": {
+   "incompletions": 30,
+   "targets": 27
+  },
+  "401856636": {
+   "incompletions": 32,
+   "targets": 31
+  },
+  "401856784": {
+   "incompletions": 28,
+   "targets": 27
+  },
+  "401856813": {
+   "incompletions": 37,
+   "targets": 36
+  },
+  "401856817": {
+   "incompletions": 33,
+   "targets": 24
+  },
+  "401856832": {
+   "incompletions": 44,
+   "targets": 38
+  },
+  "401856834": {
+   "incompletions": 21,
+   "targets": 21
+  },
+  "401856844": {
+   "incompletions": 23,
+   "targets": 22
+  },
+  "401856853": {
+   "incompletions": 27,
+   "targets": 26
+  },
+  "401856858": {
+   "incompletions": 25,
+   "targets": 25
+  },
+  "401856871": {
+   "incompletions": 23,
+   "targets": 22
+  },
+  "401856874": {
+   "incompletions": 27,
+   "targets": 27
+  },
+  "401867804": {
+   "incompletions": 21,
+   "targets": 20
+  }
+ },
+ "updated": "2026-12-07T16:42Z"
+}
