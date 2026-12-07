@@ -18,8 +18,8 @@ The shared theme files are hosted centrally at `https://jackm365sports-tech.gith
 Put these two lines in `<head>`, exactly as written (full addresses, so previews work anywhere):
 
 ```html
-<link rel="stylesheet" href="https://jackm365sports-tech.github.io/SicEm365/shared/sicem-theme.css?v=1.0.1">
-<script src="https://jackm365sports-tech.github.io/SicEm365/shared/sicem-embed.js?v=1.0.1"></script>
+<link rel="stylesheet" href="https://jackm365sports-tech.github.io/SicEm365/shared/sicem-theme.css?v=1.0.4">
+<script src="https://jackm365sports-tech.github.io/SicEm365/shared/sicem-embed.js?v=1.0.4"></script>
 ```
 
 Wrap the whole tool in one root element with the class `s365`, one shape class, and an id:
@@ -39,12 +39,21 @@ const app = S365.init('#my-tool');
    SicEm365's company colours (`--s365-brand-*`) are only for SicEm365 marks (brand tag, footer link, loading dot).
 2. **Font:** Open Sans (already loaded by the theme). Don't add other fonts.
 3. **Pick one shape** for the root element:
-   - `s365--strip`: one row (upcoming games, stat leaders), about 120–180px tall
-   - `s365--card`: one block (player card, head-to-head), about 300–480px tall
-   - `s365--media`: photo/video frame, 16:9 (add `s365--4x3` or `s365--1x1` to change)
-   - `s365--page`: full page (trackers, guides, matchup pages), no height limit
-4. **Mobile first:** it must look right at 360–400px wide. Use container queries (`@container (max-width: 520px)`),
-   since the theme makes the root a container. Never use a fixed height on the page or a scroll bar on the iframe.
+   - `s365--strip`: one row (upcoming games, stat leaders). **Fixed 3:1** at every width.
+   - `s365--card s365--fixed`: one block (player card, head-to-head). **Fixed ratio**, 4:3 unless the tool sets
+     `style="--s365-ratio: …"`.
+   - `s365--media`: photo/video frame, **fixed 16:9** (add `s365--4x3` or `s365--1x1` to change).
+   - `s365--page`: full page (trackers, guides, matchup pages). Not fixed; height follows the content.
+4. **Fixed shapes scale like an image:** the embed keeps the same shape on every screen and gets smaller on phones
+   instead of taller. Size everything inside in design pixels with the `--u` unit the theme provides
+   (`font-size: calc(15 * var(--u))`, `width: calc(56 * var(--u))`); `--u` = embed width ÷ 720.
+   Content must fit the box at every width: no scrolling up and down, no text spilling out (sideways swiping in a row is fine).
+   For phones, use a container query (`@container (max-width: 519.98px)`) to switch to a phone layout designed at 400 wide
+   (set `--s365-design: 400` on the root's children there): bigger text, same shape.
+   **Rows of items (games, players) always show at least two items fully on screen**, at every width; more can swipe in
+   sideways, with the next one peeking in at the edge so readers can tell the row scrolls.
+   In the article the iframe gets the same ratio, so it needs no height: `style="width:100%;aspect-ratio:3/1;border:0"`.
+   Full pages (`s365--page`) are mobile-first and simply grow taller. Never put a scroll bar on the iframe.
 5. **Build number:** a constant `APP_BUILD`, starting at `'1.0.01'`, shown in the header (`.s365-build`).
    Increase it every time the file changes.
 6. **File names:** lowercase with hyphens, ending in a version number that goes up with each new copy:
@@ -112,7 +121,7 @@ const app = S365.init('#my-tool');
 | `S365.loadSheet(sheetId, gid)` | read a link-shared sheet (no publishing) → row objects |
 | `S365.loadJson('metrics/football.json')` | JSON file from the shared SicEm365 repo (or a full https address) |
 | `S365.paths.logos`, `S365.paths.headshots` | image folders; default to the shared SicEm365 libraries |
-| `S365.logo(team, 'sm'|'md'|'lg', extraClass)` | logo `<img>` HTML; missing logos fall back to initials |
+| `S365.logo(team, 'sm'|'md'|'lg', extraClass, fallbackSrc)` | logo `<img>` HTML; a missing logo tries `fallbackSrc` (e.g. ESPN's logo address), then initials |
 | `S365.headshot(name, 'sm'|'md'|'lg', src)` | round headshot `<img>` HTML (`headshots/firstname-lastname.jpg`) |
 | `S365.slug(name)` | "Texas A&M" → `texas-a-and-m` |
 | `S365.fmtDate(d, 'short'|'long')`, `S365.fmtTime(d)`, `S365.until(d)` | "Sat, Sep 5", "6:30 PM CT", "in 3d 4h" |
@@ -129,8 +138,8 @@ const app = S365.init('#my-tool');
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SicEm365 · TOOL NAME</title>
-<link rel="stylesheet" href="https://jackm365sports-tech.github.io/SicEm365/shared/sicem-theme.css?v=1.0.1">
-<script src="https://jackm365sports-tech.github.io/SicEm365/shared/sicem-embed.js?v=1.0.1"></script>
+<link rel="stylesheet" href="https://jackm365sports-tech.github.io/SicEm365/shared/sicem-theme.css?v=1.0.4">
+<script src="https://jackm365sports-tech.github.io/SicEm365/shared/sicem-embed.js?v=1.0.4"></script>
 <style>
 #my-tool .mt-row { display: flex; align-items: center; gap: var(--s365-3); }
 </style>

@@ -1,4 +1,4 @@
-# SicEm365 shared theme (v1.0.1)
+# SicEm365 shared theme (v1.0.4)
 
 The common look and plumbing for every SicEm365 HTML tool built from December 2026 on.
 Older tools (depth chart, transfer portal tracker, standings pages, lineup tester) keep
@@ -21,7 +21,7 @@ SicEm365 marks: the footer link, the `s365-brandmark` tag in a header corner, an
 ## Who hosts what
 SicEm365 tools live in several repos (each person hosts their own tools), but there is **one copy of the shared
 theme**, here in `jackm365sports-tech/SicEm365`. Every tool, in any repo, links to it with the full address:
-`https://jackm365sports-tech.github.io/SicEm365/shared/sicem-theme.css?v=1.0.1` and `https://jackm365sports-tech.github.io/SicEm365/shared/sicem-embed.js?v=1.0.1`.
+`https://jackm365sports-tech.github.io/SicEm365/shared/sicem-theme.css?v=1.0.4` and `https://jackm365sports-tech.github.io/SicEm365/shared/sicem-embed.js?v=1.0.4`.
 - **Don't copy the shared files into other repos.** Linking means one fix reaches every tool.
 - **Logos:** every tool uses the logo library in this repo by default. Coworkers send missing logos here to be added.
 - **Headshots:** default to this repo's `headshots/`; a tool in another repo can use its own folder with
@@ -37,14 +37,20 @@ theme**, here in `jackm365sports-tech/SicEm365`. Every tool, in any repo, links 
 4. Use the theme variables (`var(--s365-green)`, `var(--s365-gold)` …) in the tool's own CSS, never new hex codes.
 
 ## Standard shapes
-| Shape | Use for | Height |
-|---|---|---|
-| `s365--strip` | upcoming games, stat leaders | one row, ~120–180px |
-| `s365--card` | player card, head-to-head | ~300–480px |
-| `s365--media` | photo carousel (16:9; add `s365--4x3` or `s365--1x1`) | width × ratio |
-| `s365--page` | trackers, game day guide, matchup pages | no cap |
+Small embeds keep the **same shape at every screen width**, like an image: on a phone they get smaller, not taller.
 
-All are full width and report their height automatically. Phones are the main target, so check a narrow width (about 380px) first.
+| Shape | Use for | Shape on every screen |
+|---|---|---|
+| `s365--strip` | upcoming games, stat leaders | fixed **3:1** |
+| `s365--card` | player card, head-to-head | fixed ratio set per tool (add `s365--fixed`; 4:3 unless changed) |
+| `s365--media` | photo carousel | fixed **16:9** (or `s365--4x3`, `s365--1x1`) |
+| `s365--page` | trackers, game day guide, matchup pages | not fixed: height follows the content |
+
+Inside a fixed shape, size everything in `u` (one design pixel): `font-size: calc(15 * var(--u))`.
+A tool can switch to a phone layout under 520px wide while keeping the same shape.
+Rows of items always show **at least two** fully on screen; extra items swipe in from the right, with the next one peeking in.
+In the article, give the iframe the same ratio, and it needs no height:
+`style="width:100%;aspect-ratio:3/1;border:0"`.
 
 ## Logos and headshots
 `S365.logo('Texas A&M', 'lg')` turns the name into the file name (`logos/texas-a-and-m.png`).

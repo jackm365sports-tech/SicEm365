@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SicEm365 Shared Theme · Style Guide</title>
-<link rel="stylesheet" href="sicem-theme.css?v=1.0.1">
-<script src="sicem-embed.js?v=1.0.1"></script>
+<link rel="stylesheet" href="sicem-theme.css?v=1.0.4">
+<script src="sicem-embed.js?v=1.0.4"></script>
 <style>
   body { margin: 0; background: #eef1ee; }
   .sg-wrap { max-width: 860px; margin: 0 auto; padding: 24px 16px 60px; display: grid; gap: 28px; }
@@ -38,17 +38,9 @@
   </section>
 
   <section>
-    <p class="sg-h">Shape: strip <code>s365--strip</code></p>
-    <div class="s365 s365--strip">
-      <header class="s365-header">
-        <div class="s365-header-main"><h2 class="s365-title">Up Next for Baylor Football</h2></div>
-        <a class="s365-btn s365-btn--ghost s365-btn--sm" href="#">Full schedule</a>
-      </header>
-      <div class="s365-body">
-        <div class="s365-scroller" id="strip"></div>
-      </div>
-    </div>
-    <p class="sg-note">Last tile shows a missing logo falling back to initials.</p>
+    <p class="sg-h">Shape: strip <code>s365--strip</code> · fixed 3:1 (live example)</p>
+    <iframe src="../baylor-upcoming-games-4.html?sport=mbb&amp;n=3" title="Upcoming games strip" style="width:100%;aspect-ratio:3/1;border:0;display:block"></iframe>
+    <p class="sg-note">The real upcoming games strip. Small embeds keep the same shape at every width; make the window narrow to see the phone layout.</p>
   </section>
 
   <section>
@@ -151,7 +143,7 @@
     ['Texas A&M', new Date(2027, 8, 18, 11, 0), 'Neutral', 'ABC'],
     ['Made Up State', new Date(2027, 8, 25, 19, 0), 'Home', 'ESPN+']
   ];
-  document.getElementById('strip').innerHTML = games.map(([t, d, site, tv]) => `
+  if (document.getElementById('strip')) document.getElementById('strip').innerHTML = games.map(([t, d, site, tv]) => `
     <div class="s365-card sg-game">
       <span class="s365-badge ${site === 'Home' ? 's365-badge--green' : ''}">${site === 'Home' ? 'vs' : site === 'Away' ? 'at' : 'vs · neutral'}</span>
       ${S365.logo(t, 'lg')}
