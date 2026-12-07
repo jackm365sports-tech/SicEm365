@@ -86,8 +86,11 @@ def photos(tag_id):
         medium = it.get('MediumFileName') or thumb
         if not medium:
             continue
+        size = re.search(r'(\d+)[xX](\d+)\.\w+$', medium)       # e.g. 0083652-ggvc-540X720.jpg
         out.append({
             'id': it.get('MediaItemID'),
+            'w': int(size.group(1)) if size else it.get('MediumWidth'),
+            'h': int(size.group(2)) if size else 720,
             'thumb': PHOTO_BASE + (thumb or medium),
             'medium': PHOTO_BASE + medium,
             'large': PHOTO_BASE + (it.get('LargeFileName') or medium),

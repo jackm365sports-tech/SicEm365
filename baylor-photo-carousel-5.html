@@ -25,18 +25,21 @@ html, body { margin: 0; }
 #bpc .s365-body { flex: 1 1 auto; min-height: 0; padding: calc(10 * var(--u)) calc(12 * var(--u)); display: flex; }
 #bpc .s365-status { margin: auto; padding: 0; font-size: calc(14 * var(--u)); }
 
+/* Cards keep each photo's own shape: same height, width follows the photo (16:9, 3:4, …). */
 #bpc .pc-row {
-  flex: 1; min-width: 0; display: grid; grid-auto-flow: column; grid-auto-columns: calc(196 * var(--u));
+  --th: calc(110 * var(--u));            /* photo height in a card */
+  flex: 1; min-width: 0; display: flex; align-items: center;
   gap: calc(10 * var(--u)); justify-content: safe center;
   overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
 }
 #bpc .pc-row::-webkit-scrollbar { display: none; }
 #bpc .pc-card {
   all: unset; box-sizing: border-box; scroll-snap-align: start; min-width: 0; cursor: zoom-in;
+  flex: 0 0 auto; width: calc(var(--th) * var(--r, 1.7778));
   display: flex; flex-direction: column; gap: calc(5 * var(--u)); align-self: center;
 }
 #bpc .pc-card:focus-visible .pc-thumb { outline: 2px solid var(--s365-gold); outline-offset: 2px; }
-#bpc .pc-thumb { position: relative; aspect-ratio: 16 / 9; border-radius: calc(8 * var(--u)); overflow: hidden; background: #0b0f0c; box-shadow: 0 0 0 1px var(--s365-line); }
+#bpc .pc-thumb { position: relative; height: var(--th); border-radius: calc(8 * var(--u)); overflow: hidden; background: #0b0f0c; box-shadow: 0 0 0 1px var(--s365-line); }
 #bpc .pc-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .25s; }
 #bpc .pc-card:hover .pc-thumb img { transform: scale(1.04); }
 #bpc .pc-num { position: absolute; left: calc(6 * var(--u)); top: calc(6 * var(--u)); font: 800 calc(10 * var(--u))/1 var(--s365-font);
@@ -54,7 +57,7 @@ html, body { margin: 0; }
   #bpc .pc-credit { display: none; }
   #bpc .s365-brandmark { font-size: calc(9.5 * var(--u)); padding: calc(2 * var(--u)) calc(7 * var(--u)); }
   #bpc .s365-body { padding: calc(7 * var(--u)) calc(8 * var(--u)); }
-  #bpc .pc-row { grid-auto-columns: calc(120 * var(--u)); gap: calc(7 * var(--u)); justify-content: start; }
+  #bpc .pc-row { --th: calc(67.5 * var(--u)); gap: calc(7 * var(--u)); justify-content: start; }
   #bpc .pc-card { gap: calc(3 * var(--u)); }
   #bpc .pc-thumb { border-radius: calc(6 * var(--u)); }
   #bpc .pc-name { font-size: calc(10.5 * var(--u)); -webkit-line-clamp: 1; min-height: 0; white-space: nowrap; display: block; text-overflow: ellipsis; }
@@ -110,7 +113,7 @@ html, body { margin: 0; }
     &title=…                  header title (default "Photo Gallery")
 
   The iframe needs allowfullscreen so the lightbox can fill the screen:
-    <iframe src="https://jackm365sports-tech.github.io/SicEm365/baylor-photo-carousel-4.html?carousel=12-31-2026-fb"
+    <iframe src="https://jackm365sports-tech.github.io/SicEm365/baylor-photo-carousel-5.html?carousel=12-31-2026-fb"
             style="width:100%;aspect-ratio:3/1;border:0" allowfullscreen title="Photo carousel"></iframe>
   Where a browser can't go full screen from an embed (iPhone), there is no lightbox: the cards just show
   the photos (no new tabs or windows).
@@ -129,7 +132,7 @@ html, body { margin: 0; }
 (() => {
 // ---- Settings ----------------------------------------------------------
 // Increase the build number every time this file changes.
-const APP_BUILD = '1.0.04';
+const APP_BUILD = '1.0.05';
 const KEY = S365.slug(S365.param('carousel', ''));
 const MAX = Math.round(S365.num('n', 10, 1, 20));
 const TITLE = S365.param('title', 'Photo Gallery');
@@ -145,6 +148,12 @@ S365.init('#bpc');
 
 const pictured = p => p.caption ? esc(p.caption) : (p.pictured && p.pictured.length ? '<b>Pictured:</b> ' + esc(p.pictured.join(', ')) : '');
 const names = p => p.caption || (p.pictured || []).join(', ');
+// Width ÷ height of a photo: from the saved size, or from its file name (…-540X720.jpg).
+const ratio = p => {
+  if (p.w && p.h) return p.w / p.h;
+  const m = String(p.medium || p.thumb || '').match(/(\d+)[xX](\d+)\.\w+$/);
+  return m ? +m[1] / +m[2] : 16 / 9;
+};
 
 // ---- Strip of cards ----------------------------------------------------
 function renderStrip() {
@@ -154,7 +163,7 @@ function renderStrip() {
   root.querySelector('[data-credit]').textContent = credits.length === 1 ? 'Photos: ' + credits[0] : '';
   const lb = canFullscreen(), tag = lb ? 'button' : 'div';
   body.innerHTML = `<div class="pc-row">${photos.map((p, i) => `
-    <${tag} class="pc-card" data-open="${i}" aria-label="${lb ? 'Open photo' : 'Photo'} ${i + 1} of ${photos.length}${names(p) ? ': ' + esc(names(p)) : ''}">
+    <${tag} class="pc-card" style="--r:${ratio(p).toFixed(4)}" data-open="${i}" aria-label="${lb ? 'Open photo' : 'Photo'} ${i + 1} of ${photos.length}${names(p) ? ': ' + esc(names(p)) : ''}">
       <span class="pc-thumb"><img src="${esc(p.thumb)}" alt="" loading="${i < 4 ? 'eager' : 'lazy'}" decoding="async">
         <span class="pc-num">${i + 1}</span><span class="pc-zoom" aria-hidden="true">⤢</span></span>
       <span class="pc-name">${esc(names(p)) || '&nbsp;'}</span>
