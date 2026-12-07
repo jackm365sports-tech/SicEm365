@@ -91,7 +91,9 @@ html, body { margin: 0; }
   .lb-arrow { width: 38px; height: 38px; font-size: 19px; }
   .lb-prev { left: 8px; } .lb-next { right: 8px; }
 }
-body.lb-page { background: #0b0f0c; }
+.no-lightbox #bpc .pc-card { cursor: default; }
+.no-lightbox #bpc .pc-zoom { display: none; }
+.no-lightbox #bpc .pc-card:hover .pc-thumb img { transform: none; }
 </style>
 </head>
 <body>
@@ -108,10 +110,10 @@ body.lb-page { background: #0b0f0c; }
     &title=…                  header title (default "Photo Gallery")
 
   The iframe needs allowfullscreen so the lightbox can fill the screen:
-    <iframe src="https://jackm365sports-tech.github.io/SicEm365/baylor-photo-carousel-2.html?carousel=12-31-2026-fb"
+    <iframe src="https://jackm365sports-tech.github.io/SicEm365/baylor-photo-carousel-3.html?carousel=12-31-2026-fb"
             style="width:100%;aspect-ratio:3/1;border:0" allowfullscreen title="Photo carousel"></iframe>
-  Where a browser can't go full screen from an embed (iPhone), the lightbox opens as its own page instead
-  (this same file with &view=<photo number>), with a button back to the article.
+  Where a browser can't go full screen from an embed (iPhone), there is no lightbox: the cards just show
+  the photos (no new tabs or windows).
 -->
 <div class="s365 s365--strip" id="bpc">
   <header class="s365-header">
@@ -128,11 +130,10 @@ body.lb-page { background: #0b0f0c; }
 (() => {
 // ---- Settings ----------------------------------------------------------
 // Increase the build number every time this file changes.
-const APP_BUILD = '1.0.02';
+const APP_BUILD = '1.0.03';
 const KEY = S365.slug(S365.param('carousel', ''));
 const MAX = Math.round(S365.num('n', 10, 1, 20));
 const TITLE = S365.param('title', 'Photo Gallery');
-const VIEW = Math.round(S365.num('view', 0, 0, 20));   // set when the lightbox was opened as its own page
 
 // ---- Setup -------------------------------------------------------------
 const esc = S365.esc;
@@ -141,7 +142,7 @@ const body = root.querySelector('[data-body]');
 root.dataset.build = APP_BUILD;
 root.querySelector('[data-title]').textContent = TITLE;
 let photos = [];
-if (!VIEW) S365.init('#bpc');
+S365.init('#bpc');
 
 const pictured = p => p.caption ? esc(p.caption) : (p.pictured && p.pictured.length ? '<b>Pictured:</b> ' + esc(p.pictured.join(', ')) : '');
 const names = p => p.caption || (p.pictured || []).join(', ');
@@ -152,26 +153,24 @@ function renderStrip() {
   root.querySelector('[data-count]').textContent = photos.length + (photos.length === 1 ? ' photo' : ' photos');
   const credits = [...new Set(photos.map(p => p.credit).filter(Boolean))];
   root.querySelector('[data-credit]').textContent = credits.length === 1 ? 'Photos: ' + credits[0] : '';
+  const lb = canFullscreen(), tag = lb ? 'button' : 'div';
   body.innerHTML = `<div class="pc-row">${photos.map((p, i) => `
-    <button class="pc-card" data-open="${i}" aria-label="Open photo ${i + 1} of ${photos.length}${names(p) ? ': ' + esc(names(p)) : ''}">
+    <${tag} class="pc-card" data-open="${i}" aria-label="${lb ? 'Open photo' : 'Photo'} ${i + 1} of ${photos.length}${names(p) ? ': ' + esc(names(p)) : ''}">
       <span class="pc-thumb"><img src="${esc(p.thumb)}" alt="" loading="${i < 4 ? 'eager' : 'lazy'}" decoding="async">
         <span class="pc-num">${i + 1}</span><span class="pc-zoom" aria-hidden="true">⤢</span></span>
       <span class="pc-name">${esc(names(p)) || '&nbsp;'}</span>
-    </button>`).join('')}</div>`;
+    </${tag}>`).join('')}</div>`;
 }
 
 // ---- Lightbox ----------------------------------------------------------
 let lb = null, lbIndex = 0;
-const canFullscreen = () => !!(document.fullscreenEnabled || document.webkitFullscreenEnabled) && !VIEW;
-
-// No full screen from inside the article: open the lightbox as its own page (same file, &view=N).
-function openAsPage(start) {
-  const u = new URL(location.href); u.searchParams.set('view', start + 1);
-  window.open(u.href, '_blank');
-}
+// The lightbox only opens where the embed can go full screen (desktop, Android, iPad). Where it can't
+// (iPhone), the cards just aren't clickable: no new tabs or windows.
+const canFullscreen = () => !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+if (!canFullscreen()) document.documentElement.classList.add('no-lightbox');
 
 function openLightbox(start) {
-  if (S365.embedded && !canFullscreen()) return openAsPage(start);   // e.g. iPhone
+  if (!canFullscreen()) return;
   lb = document.createElement('div');
   lb.className = 'lb'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Photo viewer');
   lb.innerHTML = `
@@ -179,7 +178,7 @@ function openLightbox(start) {
       <figure class="lb-slide"><img src="${esc(p.medium)}" srcset="${esc(p.medium)} 1280w, ${esc(p.large)} 2560w" sizes="100vw"
         alt="${esc(names(p) || 'Photo ' + (i + 1))}" loading="${Math.abs(i - start) < 2 ? 'eager' : 'lazy'}" decoding="async"></figure>`).join('')}</div>
     <div class="lb-top"><span class="lb-count" data-lbcount></span>
-      <button class="lb-close" data-close>${VIEW ? '← Back to article' : '✕ Close'}</button></div>
+      <button class="lb-close" data-close>✕ Close</button></div>
     <div class="lb-cap"><div class="lb-text" data-lbtext></div><div class="lb-credit" data-lbcredit></div></div>
     <button class="lb-arrow lb-prev" data-lbprev aria-label="Previous photo">‹</button>
     <button class="lb-arrow lb-next" data-lbnext aria-label="Next photo">›</button>`;
@@ -213,7 +212,7 @@ function openLightbox(start) {
   track.focus({ preventScroll: true });
   if (canFullscreen()) {
     const el = document.documentElement;
-    const fail = () => { closeLightbox(); openAsPage(start); };
+    const fail = () => closeLightbox();
     try {
       const r = el.requestFullscreen ? el.requestFullscreen() : (el.webkitRequestFullscreen && el.webkitRequestFullscreen());
       if (r && r.catch) r.catch(fail);
@@ -222,11 +221,6 @@ function openLightbox(start) {
 }
 
 function closeLightbox() {
-  if (VIEW) {                       // own page: go back to the article
-    window.close();
-    if (history.length > 1) history.back();
-    return;
-  }
   if (!lb) return;
   window.removeEventListener('resize', lb._onresize);
   lb.remove(); lb = null;
@@ -244,8 +238,7 @@ root.addEventListener('click', e => { const c = e.target.closest('[data-open]');
 // ---- Data --------------------------------------------------------------
 function start(data) {
   photos = (data.photos || []).slice(0, MAX);
-  if (VIEW && photos.length) { root.hidden = true; document.body.classList.add('lb-page'); openLightbox(Math.min(VIEW, photos.length) - 1); }
-  else renderStrip();
+  renderStrip();
 }
 if (window.BPC_TEST) start(window.BPC_TEST);
 else if (!KEY) S365.status(body, 'empty', 'No carousel chosen.');
