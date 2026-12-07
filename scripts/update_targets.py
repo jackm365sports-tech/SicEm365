@@ -4,6 +4,13 @@ targets/players.json for the head-to-head embed (ESPN's college targets are alwa
 
 Past seasons are counted once and kept; each player's latest season is recounted every run.
 Each season counts regular season + bowls/playoffs, the same games as ESPN's season rows.
+
+How targets are found: CollegeFootballData marks an incomplete pass thrown to a player as "Target"
+and a catch as "Reception", so targets = incompletions aimed at him + his catches (ESPN's catch
+count when it is higher). Older games were not charted with "Target" at all, so a game only
+counts as charted when at least half of its incompletions have a target; a season gets a
+target number only if every game he caught or was thrown to in was charted ("charted": false
+otherwise, and the embed shows N/A). Interceptions are not counted as targets (no data).
 """
 import csv, io, json, os, re, sys, time, urllib.request, urllib.parse
 from datetime import datetime, timezone
@@ -61,17 +68,32 @@ def espn_seasons(pid):
             espn_rec[y] = espn_rec.get(y, 0) + int(str(s['stats'][i]).replace(',', '') or 0)
     return sorted(years), espn_rec
 
+def game_charted(gid):
+    if gid not in games:
+        rows = cfbd('/plays/stats', gameId=gid)
+        inc = sum(1 for x in rows if x.get('statType') == 'Incompletion')
+        tgt = sum(1 for x in rows if x.get('statType') == 'Target')
+        games[gid] = {'incompletions': inc, 'targets': tgt}
+    g = games[gid]
+    return g['incompletions'] == 0 or g['targets'] >= g['incompletions'] / 2
+
 def count_season(pid, year):
     t = r = 0
+    played = set()
     for st in ('regular', 'postseason'):
         rows = cfbd('/plays/stats', year=year, athleteId=pid, seasonType=st)
+        for x in rows:
+            if x.get('statType') in ('Target', 'Reception'):
+                played.add(str(x.get('gameId')))
         t += sum(1 for x in rows if x.get('statType') == 'Target')
         r += sum(1 for x in rows if x.get('statType') == 'Reception')
-    return t, r
+    charted = all(game_charted(g) for g in sorted(played))
+    return t, r, charted
 
-store = {}
+store, games = {}, {}
 if os.path.exists(OUT):
-    store = json.load(open(OUT)).get('players', {})
+    saved = json.load(open(OUT))
+    store, games = saved.get('players', {}), saved.get('games', {})
 
 calls = 0
 for pid, name in players_from_sheet().items():
@@ -81,14 +103,15 @@ for pid, name in players_from_sheet().items():
     for y in years:
         if y in p['seasons'] and y != years[-1]:
             continue
-        t, r = count_season(pid, y)
-        calls += 2
-        p['seasons'][y] = {'targets': t, 'receptions': r}
-        check = '' if espn_rec.get(y) in (None, r) else f'  (ESPN has {espn_rec[y]} catches)'
-        print(f'{p["name"] or pid} {y}: {t} targets, {r} catches{check}')
+        n = len(games)
+        incomplete, r, charted = count_season(pid, y)
+        calls += 2 + len(games) - n
+        catches = max(r, espn_rec.get(y, 0))
+        p['seasons'][y] = {'targets': incomplete + catches if charted else None, 'catches': catches, 'charted': charted}
+        print(f'{p["name"] or pid} {y}: ' + (f'{incomplete + catches} targets, {catches} catches' if charted else f'not charted ({catches} catches)'))
 
 os.makedirs('targets', exist_ok=True)
-new = {'players': dict(sorted(store.items()))}
+new = {'players': dict(sorted(store.items())), 'games': dict(sorted(games.items()))}
 old = json.load(open(OUT)) if os.path.exists(OUT) else {}
 if {k: v for k, v in old.items() if k != 'updated'} != new:
     new['updated'] = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%MZ')
