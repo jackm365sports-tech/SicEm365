@@ -110,7 +110,7 @@ html, body { margin: 0; }
     &title=…                  header title (default "Photo Gallery")
 
   The iframe needs allowfullscreen so the lightbox can fill the screen:
-    <iframe src="https://jackm365sports-tech.github.io/SicEm365/baylor-photo-carousel-3.html?carousel=12-31-2026-fb"
+    <iframe src="https://jackm365sports-tech.github.io/SicEm365/baylor-photo-carousel-4.html?carousel=12-31-2026-fb"
             style="width:100%;aspect-ratio:3/1;border:0" allowfullscreen title="Photo carousel"></iframe>
   Where a browser can't go full screen from an embed (iPhone), there is no lightbox: the cards just show
   the photos (no new tabs or windows).
@@ -121,7 +121,6 @@ html, body { margin: 0; }
       <h2 class="s365-title" data-title>Photo Gallery</h2>
       <div class="s365-meta"><span data-count></span><span class="pc-credit" data-credit></span></div>
     </div>
-    <div class="s365-header-side"><a class="s365-brandmark" href="https://www.sicem365.com" target="_blank" rel="noopener">SicEm365</a></div>
   </header>
   <div class="s365-body" data-body></div>
 </div>
@@ -130,7 +129,7 @@ html, body { margin: 0; }
 (() => {
 // ---- Settings ----------------------------------------------------------
 // Increase the build number every time this file changes.
-const APP_BUILD = '1.0.03';
+const APP_BUILD = '1.0.04';
 const KEY = S365.slug(S365.param('carousel', ''));
 const MAX = Math.round(S365.num('n', 10, 1, 20));
 const TITLE = S365.param('title', 'Photo Gallery');
