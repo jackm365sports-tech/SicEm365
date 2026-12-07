@@ -1,0 +1,11 @@
+name: Diag targets (temporary)
+on: workflow_dispatch
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: targets-diag }
+      - run: python3 scripts/diag_targets.py
+        env:
+          CFBD_API_KEY: ${{ secrets.CFBD_API_KEY }}
