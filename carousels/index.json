@@ -1,5 +1,11 @@
 {
- "carousels": {},
+ "carousels": {
+  "12-6-2026-fb-dj-lagway": {
+   "name": "Photo Gallery: 12-6-2026 FB DJ Lagway Carousel",
+   "seen": "2026-12-07",
+   "tag": 56124
+  }
+ },
  "galleryTags": {
   "56039": {
    "name": "Photo Gallery: 11-27-2026",
@@ -12,7 +18,11 @@
   "56084": {
    "name": "Photo Gallery: 11-28-2026",
    "seen": "2026-12-07"
+  },
+  "56124": {
+   "name": "Photo Gallery: 12-6-2026 FB DJ Lagway Carousel",
+   "seen": "2026-12-07"
   }
  },
- "lastTag": 56122
+ "lastTag": 56124
 }
