@@ -1,5 +1,7 @@
 name: Diag targets (temporary)
-on: workflow_dispatch
+on:
+  push:
+    branches: [targets-diag]
 jobs:
   d:
     runs-on: ubuntu-latest
