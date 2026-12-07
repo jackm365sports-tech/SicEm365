@@ -1,0 +1,48 @@
+# Counts pass targets (from CollegeFootballData play-by-play) for the WRs, TEs and RBs on the
+# "Head to Head" sheet tab and saves them to targets/players.json for the head-to-head embed.
+# Runs once a day. After adding a receiver to the sheet, start it by hand:
+# Actions tab -> "Update targets" -> "Run workflow".
+name: Update targets
+
+on:
+  schedule:
+    - cron: '23 9 * * *'
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: 'Optional: extra ESPN player ID(s) to count, e.g. 4896389'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-targets
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Count targets
+        run: python3 scripts/update_targets.py
+        env:
+          CFBD_API_KEY: ${{ secrets.CFBD_API_KEY }}
+          EXTRA_IDS: ${{ github.event.inputs.ids }}
+
+      - name: Save them if anything changed
+        run: |
+          git add targets
+          if git diff --cached --quiet; then
+            echo "No changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update targets"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push
