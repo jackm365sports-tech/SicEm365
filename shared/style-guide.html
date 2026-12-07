@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SicEm365 Shared Theme · Style Guide</title>
+<link rel="stylesheet" href="sicem-theme.css?v=1.0.1">
+<script src="sicem-embed.js?v=1.0.1"></script>
+<style>
+  body { margin: 0; background: #eef1ee; }
+  .sg-wrap { max-width: 860px; margin: 0 auto; padding: 24px 16px 60px; display: grid; gap: 28px; }
+  .sg-h { font: 800 13px 'Open Sans', Arial, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #536257; margin: 0 0 8px; }
+  .sg-note { font: 13px/1.5 'Open Sans', Arial, sans-serif; color: #536257; margin: 6px 0 0; }
+  .sg-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .sg-swatch { display: grid; gap: 4px; width: 110px; font: 12px 'Open Sans', Arial, sans-serif; color: #333; }
+  .sg-swatch i { display: block; height: 44px; border-radius: 8px; border: 1px solid #0001; }
+  code { font: 12px ui-monospace, Menlo, monospace; background: #fff; padding: 1px 5px; border-radius: 4px; }
+  /* demo-only pieces */
+  .sg-game { display: grid; gap: 6px; justify-items: center; text-align: center; padding: 12px 8px; }
+  .sg-game .s365-name { font-size: 15px; }
+  .sg-player { display: flex; align-items: center; gap: 14px; padding-bottom: 12px; border-bottom: 2px solid var(--s365-gold); }
+  .sg-vs-head { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .sg-vs-head > div { display: flex; align-items: center; gap: 8px; font-weight: 800; }
+  .sg-vs-head > div:last-child { flex-direction: row-reverse; text-align: right; }
+  .sg-photo { position: absolute; inset: 0; display: grid; place-items: center; color: #fff9; font: 700 14px 'Open Sans', Arial, sans-serif;
+    background: linear-gradient(135deg, #154734, #0b0f0c 70%); }
+  .sg-cap { padding: 8px 12px; color: #e8efe9; font-size: 13px; display: flex; justify-content: space-between; gap: 12px; background: #0b0f0c; }
+  .sg-cap span:last-child { color: #8f9a92; font-size: 11px; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="sg-wrap">
+
+  <section>
+    <p class="sg-h">Colours</p>
+    <div class="sg-row" id="swatches"></div>
+    <p class="sg-note"><b>brand-green / brand-gold</b> are SicEm365's company colours: only for SicEm365 marks (footer link, brand tag, loading dot). Everything else uses Baylor's.<br>Use the variable names in tools, never the hex codes, so a colour change here reaches every tool.</p>
+  </section>
+
+  <section>
+    <p class="sg-h">Shape: strip <code>s365--strip</code></p>
+    <div class="s365 s365--strip">
+      <header class="s365-header">
+        <div class="s365-header-main"><h2 class="s365-title">Up Next for Baylor Football</h2></div>
+        <a class="s365-btn s365-btn--ghost s365-btn--sm" href="#">Full schedule</a>
+      </header>
+      <div class="s365-body">
+        <div class="s365-scroller" id="strip"></div>
+      </div>
+    </div>
+    <p class="sg-note">Last tile shows a missing logo falling back to initials.</p>
+  </section>
+
+  <section>
+    <p class="sg-h">Shape: card <code>s365--card</code> · green card</p>
+    <div class="s365 s365--card s365-bare" style="background:transparent">
+      <div class="s365-card s365-card--green" style="padding:16px 18px;display:grid;gap:12px">
+        <span class="s365-kicker">Player Card</span>
+        <div class="sg-player" id="player"></div>
+        <div class="s365-stats" style="--s365-min:110px">
+          <div class="s365-stat s365-stat--big"><span class="s365-label">Pass Yds</span><b>3,412</b></div>
+          <div class="s365-stat"><span class="s365-label">TD</span><b>28</b></div>
+          <div class="s365-stat"><span class="s365-label">INT</span><b>7</b></div>
+          <div class="s365-stat"><span class="s365-label">Comp %</span><b>66.4</b></div>
+        </div>
+        <div class="sg-row"><a class="s365-btn" href="#">Read More</a><button class="s365-btn s365-btn--ghost">Back</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="sg-h">Shape: card · head-to-head bars <code>s365-vs</code></p>
+    <div class="s365 s365--card">
+      <header class="s365-header"><div class="s365-header-main"><span class="s365-kicker">Head-to-Head</span><h2 class="s365-title">Baylor vs. TCU</h2></div></header>
+      <div class="s365-body">
+        <div class="sg-vs-head" id="vshead"></div>
+        <div id="vs"></div>
+      </div>
+      <footer class="s365-footer"><span>Source: sample numbers</span><span><a href="#">SicEm365.com</a> <span class="s365-build">· build 1.0.01</span></span></footer>
+    </div>
+  </section>
+
+  <section>
+    <p class="sg-h">Shape: media <code>s365--media</code></p>
+    <div class="s365 s365--media">
+      <div class="s365-frame"><div class="sg-photo">Photo 1 of 12</div></div>
+      <div class="sg-cap"><span>Caption goes here under the photo.</span><span>Photo: SicEm365</span></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="sg-h">Shape: page <code>s365--page</code> · controls, badges, table</p>
+    <div class="s365 s365--page">
+      <header class="s365-header">
+        <div class="s365-header-main">
+          <span class="s365-kicker">SicEm365</span>
+          <h2 class="s365-title">Baylor vs. Texas Tech: All-Time Series</h2>
+          <div class="s365-sub">Every meeting, streaks and notable games</div>
+          <div class="s365-meta"><span>Updated Dec 6</span><span class="s365-build">Build 1.0.01</span></div>
+        </div>
+        <div class="s365-header-side"><a class="s365-brandmark" href="#">SicEm365</a></div>
+      </header>
+      <div class="s365-body">
+        <div class="s365-bar">
+          <div class="s365-seg"><button aria-pressed="true">All</button><button>Home</button><button>Away</button></div>
+          <input class="s365-input" type="search" placeholder="Search seasons…">
+          <select class="s365-select"><option>All decades</option></select>
+          <button class="s365-btn s365-btn--outline">Reset</button>
+        </div>
+        <div class="sg-row" style="margin-bottom:12px">
+          <span class="s365-badge s365-badge--win">W</span><span class="s365-badge s365-badge--loss">L</span>
+          <span class="s365-badge s365-badge--tie">T</span><span class="s365-badge s365-badge--live">Live</span>
+          <span class="s365-badge s365-badge--gold">Big 12</span><span class="s365-badge s365-badge--green">Home</span>
+          <span class="s365-badge">Away</span><span class="s365-stars" style="--pct:80" role="img" aria-label="4 stars"></span>
+        </div>
+        <h3 class="s365-section-title">Recent meetings</h3>
+        <div class="s365-table-wrap">
+          <table class="s365-table">
+            <thead><tr><th class="l"><button class="s365-sort" aria-sort="descending">Season</button></th><th>Site</th><th>Result</th><th>Score</th></tr></thead>
+            <tbody>
+              <tr class="is-baylor"><td class="l">2026</td><td>Waco</td><td><span class="s365-badge s365-badge--win">W</span></td><td>31–24</td></tr>
+              <tr><td class="l">2025</td><td>Lubbock</td><td><span class="s365-badge s365-badge--loss">L</span></td><td>17–28</td></tr>
+              <tr><td class="l">2024</td><td>Waco</td><td><span class="s365-badge s365-badge--win">W</span></td><td>59–35</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="s365-section">
+          <h3 class="s365-section-title">States</h3>
+          <div class="s365-grid" style="--s365-min:160px">
+            <div class="s365-card"><span class="s365-skel" style="width:60%"></span><span class="s365-skel" style="margin-top:8px"></span></div>
+            <div class="s365-card" id="st-loading"></div>
+            <div class="s365-card" id="st-empty"></div>
+            <div class="s365-card" id="st-error"></div>
+          </div>
+        </div>
+      </div>
+      <div id="pagefoot"></div>
+    </div>
+  </section>
+
+</div>
+<script>
+(() => {
+  const css = getComputedStyle(document.documentElement);
+  document.getElementById('swatches').innerHTML = ['green','green-2','green-tint','gold','gold-soft','brand-green','brand-gold','ink','muted','line','surface-2','win','loss','live']
+    .map(n => `<div class="sg-swatch"><i style="background:var(--s365-${n})"></i><code>--s365-${n}</code>${css.getPropertyValue('--s365-' + n).trim()}</div>`).join('');
+
+  const games = [
+    ['TCU', new Date(2027, 8, 4, 18, 30), 'Home', 'ESPN'],
+    ['Texas Tech', new Date(2027, 8, 11, 14, 30), 'Away', 'FOX'],
+    ['Texas A&M', new Date(2027, 8, 18, 11, 0), 'Neutral', 'ABC'],
+    ['Made Up State', new Date(2027, 8, 25, 19, 0), 'Home', 'ESPN+']
+  ];
+  document.getElementById('strip').innerHTML = games.map(([t, d, site, tv]) => `
+    <div class="s365-card sg-game">
+      <span class="s365-badge ${site === 'Home' ? 's365-badge--green' : ''}">${site === 'Home' ? 'vs' : site === 'Away' ? 'at' : 'vs · neutral'}</span>
+      ${S365.logo(t, 'lg')}
+      <span class="s365-name">${S365.esc(t)}</span>
+      <span class="s365-muted" style="font-size:12px">${S365.fmtDate(d)} · ${S365.fmtTime(d)} · ${tv}</span>
+    </div>`).join('');
+
+  document.getElementById('player').innerHTML = S365.headshot('DJ Lagway', 'lg') + `
+    <div><h2 style="font-size:21px">DJ Lagway</h2>
+    <div class="s365-muted" style="display:flex;align-items:center;gap:6px;margin-top:4px;font-size:12px">QB · Jr. · ${S365.logo('Florida', 'sm', 's365-logo--chip')} from Florida</div></div>`;
+
+  document.getElementById('vshead').innerHTML = `<div>${S365.logo('Baylor', 'md')}Baylor</div><span class="s365-label">vs</span><div>${S365.logo('TCU', 'md')}TCU</div>`;
+  const rows = [['Points / game', 34.1, 27.3], ['Yards / game', 452, 418], ['Yards allowed', 361, 389, true], ['Turnover margin', 6, -2]];
+  document.getElementById('vs').innerHTML = rows.map(([label, a, b, lowGood]) => {
+    const max = Math.max(Math.abs(a), Math.abs(b)) || 1, aLead = lowGood ? a < b : a > b;
+    return `<div class="s365-vs" style="--a:${Math.abs(a) / max * 100};--b:${Math.abs(b) / max * 100}">
+      <div class="s365-vs-a"><span>${a}</span><div class="s365-vs-track"><div class="s365-vs-fill ${aLead ? 'lead gold' : ''}"></div></div></div>
+      <span class="s365-vs-label">${label}</span>
+      <div class="s365-vs-b"><span>${b}</span><div class="s365-vs-track"><div class="s365-vs-fill ${aLead ? '' : 'lead'}"></div></div></div></div>`;
+  }).join('');
+
+  S365.status(document.getElementById('st-loading'), 'loading');
+  S365.status(document.getElementById('st-empty'), 'empty');
+  S365.status(document.getElementById('st-error'), 'error');
+  document.getElementById('pagefoot').outerHTML = S365.footer('Source: sample data', '1.0.01');
+  S365.init('.sg-wrap');
+})();
+</script>
+</body>
+</html>

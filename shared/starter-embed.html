@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SicEm365 · New Tool</title>
+<!-- Shared SicEm365 look + helpers (full addresses, so previews work anywhere). Bump ?v= when the shared files change. -->
+<link rel="stylesheet" href="https://jackm365sports-tech.github.io/SicEm365/shared/sicem-theme.css?v=1.0.1">
+<script src="https://jackm365sports-tech.github.io/SicEm365/shared/sicem-embed.js?v=1.0.1"></script>
+<style>
+/* Only what is special to this tool goes here. Use the shared variables
+   (var(--s365-green), var(--s365-gold), …) instead of new colour codes. */
+#new-tool .nt-row { display: flex; align-items: center; gap: var(--s365-3); }
+</style>
+</head>
+<body>
+<!--
+  STARTER TEMPLATE: copy this file to the repo root, rename it
+  (e.g. baylor-upcoming-games-1.html), and change the Settings block.
+
+  Pick one shape for the root element:
+    s365--strip   one row (games strip, stat leaders)
+    s365--card    one block (player card, head-to-head)
+    s365--media   photo/video frame (carousel)
+    s365--page    full page (trackers, guides)
+-->
+<div class="s365 s365--card" id="new-tool">
+  <header class="s365-header">
+    <div class="s365-header-main">
+      <span class="s365-kicker">Baylor Football</span>
+      <h2 class="s365-title" data-title>New Tool</h2>
+      <div class="s365-meta"><span data-updated></span><span class="s365-build" data-build></span></div>
+    </div>
+    <div class="s365-header-side"><a class="s365-brandmark" href="https://www.sicem365.com" target="_blank" rel="noopener">SicEm365</a></div>
+  </header>
+  <div class="s365-body" data-body></div>
+  <div data-footer></div>
+</div>
+
+<script>
+(() => {
+// ---- Settings ----------------------------------------------------------
+// Increase the build number every time this file changes.
+const APP_BUILD = '1.0.01';
+const TITLE = S365.param('title', 'New Tool');      // ?title=… in the iframe URL overrides it
+const SOURCE = 'Source: SicEm365';
+// Published-to-web CSV of the tab this tool reads (File → Share → Publish to web → CSV).
+const DATA_URL = '';
+// URL settings this tool understands (list them in the launcher sheet too):
+const COUNT = S365.num('n', 3, 1, 12);             // ?n=5
+
+// ---- Setup -------------------------------------------------------------
+const app = S365.init('#new-tool');                // starts iframe auto-height
+const root = app.root;
+const body = root.querySelector('[data-body]');
+root.querySelector('[data-title]').textContent = TITLE;
+root.querySelector('[data-build]').textContent = 'Build ' + APP_BUILD;
+root.querySelector('[data-footer]').outerHTML = S365.footer(SOURCE);
+
+// ---- Render ------------------------------------------------------------
+function render(rows) {
+  if (!rows.length) return S365.status(body, 'empty');
+  body.innerHTML = rows.slice(0, COUNT).map(r => `
+    <div class="nt-row">${S365.logo(r.Team, 'sm')}<span class="s365-name">${S365.esc(r.Team)}</span></div>
+  `).join('');
+  root.querySelector('[data-updated]').textContent = 'Updated ' + S365.fmtTime(new Date());
+}
+
+// ---- Data --------------------------------------------------------------
+S365.status(body, 'loading');
+if (DATA_URL) {
+  S365.loadCsv(DATA_URL).then(render).catch(() => S365.status(body, 'error'));
+} else {
+  render([{ Team: 'Baylor' }, { Team: 'TCU' }, { Team: 'Texas Tech' }]);   // sample rows until DATA_URL is set
+}
+})();
+</script>
+</body>
+</html>

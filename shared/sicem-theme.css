@@ -1,0 +1,336 @@
+/* =========================================================================
+   SicEm365 shared theme  ·  v1.0.1
+   One look for every SicEm365 HTML tool built from Dec 2026 on.
+
+   How to use (in a tool's <head>):
+     <link rel="stylesheet" href="shared/sicem-theme.css?v=1.0.1">
+   then wrap the tool in:
+     <div class="s365 s365--card" id="my-tool"> ... </div>
+
+   Everything is scoped under .s365 and every class starts with "s365-",
+   so it never collides with a tool's own styles or the SicEm365 site.
+   Change a colour here and every new tool picks it up.
+   Bump the version (here, in sicem-embed.js and in each ?v=) when this file changes.
+   ========================================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap');
+
+/* ---- 1. Design tokens ---------------------------------------------------
+   Set on :root too, so a tool's own CSS can use them anywhere in its page. */
+:root, .s365 {
+  /* Baylor brand */
+  --s365-green: #154734;        /* headers, primary text accents */
+  --s365-green-2: #0f5240;      /* table heads, second-level bars */
+  --s365-green-ink: #1f3328;    /* dark text on light green */
+  --s365-green-tint: #eef3ef;   /* soft green backgrounds, hover */
+  --s365-gold: #ffb81c;         /* accent rule, highlights, focus ring */
+  --s365-gold-soft: #ffdf85;    /* gold text on green */
+  --s365-gold-hover: #ffc94a;
+
+  /* SicEm365 company brand. Used only for SicEm365 marks (footer link,
+     header brand tag, loading dot), never for Baylor content.        */
+  --s365-brand-green: #084a34;
+  --s365-brand-gold: #febe10;
+
+  /* Neutrals */
+  --s365-ink: #111;             /* names, big numbers */
+  --s365-text: #222;            /* body text */
+  --s365-muted: #536257;        /* secondary text */
+  --s365-gray: #7a7a7a;         /* table cells, captions */
+  --s365-line: #e4ebe7;         /* row dividers */
+  --s365-border: #dddddd;       /* outer frame */
+  --s365-surface: #ffffff;
+  --s365-surface-2: #f4f6f3;    /* keys, footers, panels */
+
+  /* Results / states */
+  --s365-win: #1a7f37;
+  --s365-loss: #c8102e;
+  --s365-tie: #8a8f8b;
+  --s365-live: #d62828;
+
+  /* Type */
+  --s365-font: 'Open Sans', Arial, Helvetica, sans-serif;
+  --s365-fs-xs: 11px;
+  --s365-fs-sm: 12px;
+  --s365-fs: 14px;
+  --s365-fs-md: 16px;
+  --s365-fs-lg: clamp(17px, 3cqw, 24px);   /* header titles */
+  --s365-fs-xl: clamp(24px, 4cqw, 36px);   /* big stat numbers */
+
+  /* Space, shape, depth */
+  --s365-1: 4px; --s365-2: 8px; --s365-3: 12px; --s365-4: 16px; --s365-5: 24px; --s365-6: 32px;
+  --s365-radius: 10px;
+  --s365-radius-sm: 7px;
+  --s365-pill: 999px;
+  --s365-shadow: 0 2px 10px rgba(0,0,0,.08);
+  --s365-shadow-lg: 0 12px 45px rgba(0,0,0,.45);
+
+  /* Image sizes */
+  --s365-logo-sm: 28px; --s365-logo-md: 44px; --s365-logo-lg: 72px;
+  --s365-head-sm: 40px; --s365-head-md: 58px; --s365-head-lg: 84px;
+}
+
+/* ---- 2. Base frame ------------------------------------------------------ */
+.s365 {
+  box-sizing: border-box;
+  width: 100%;
+  container-type: inline-size;          /* tools size off the embed width, not the window */
+  font: var(--s365-fs)/1.45 var(--s365-font);
+  color: var(--s365-text);
+  background: var(--s365-surface);
+  border: 1px solid var(--s365-border);
+  border-radius: var(--s365-radius);
+  overflow: hidden;
+  position: relative;
+  -webkit-text-size-adjust: 100%;
+}
+.s365 *, .s365 *::before, .s365 *::after { box-sizing: border-box; }
+.s365 img { max-width: 100%; }
+:where(.s365) a { color: var(--s365-green); }
+.s365 h1, .s365 h2, .s365 h3, .s365 h4 { margin: 0; line-height: 1.2; color: var(--s365-ink); }
+.s365 button { font-family: inherit; }
+.s365 :focus-visible { outline: 2px solid var(--s365-gold); outline-offset: 2px; }
+.s365 .s365-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.s365-bare { border: 0; border-radius: 0; }  /* add next to .s365 to drop the frame */
+
+/* ---- 3. Standard shapes -------------------------------------------------
+   Every shape is full width; the height is set by the content and reported
+   to the article by sicem-embed.js, so there is never a scroll bar.
+     .s365--strip  one row: games strip, stat leaders           (~120–180px)
+     .s365--card   one block: player card, head-to-head         (~300–480px)
+     .s365--media  photo/video frame, 16:9 by default           (width × 9/16)
+     .s365--page   full pages: trackers, guides, matchup pages  (no cap)
+   ------------------------------------------------------------------------ */
+.s365--strip .s365-header { padding: var(--s365-2) var(--s365-3); border-bottom-width: 3px; }
+.s365--strip .s365-title { font-size: var(--s365-fs-md); }
+.s365--strip .s365-body { padding: var(--s365-3); }
+.s365--card .s365-body { padding: var(--s365-4); }
+.s365--media { background: #0b0f0c; border-color: #0b0f0c; }
+.s365--media .s365-frame { position: relative; aspect-ratio: var(--s365-ratio, 16 / 9); background: #0b0f0c; }
+.s365--media.s365--4x3 { --s365-ratio: 4 / 3; }
+.s365--media.s365--1x1 { --s365-ratio: 1 / 1; }
+.s365--page .s365-body { padding: var(--s365-3) var(--s365-4) var(--s365-4); }
+@container (max-width: 520px) {
+  .s365--card .s365-body, .s365--page .s365-body { padding: var(--s365-3); }
+}
+
+/* ---- 4. Header / body / footer ------------------------------------------ */
+.s365-header {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--s365-3);
+  background: var(--s365-green); color: #fff;
+  padding: 14px var(--s365-4);
+  border-bottom: 5px solid var(--s365-gold);
+}
+.s365-header-main { flex: 1; min-width: 0; }
+.s365-kicker { display: block; color: var(--s365-gold); font-size: var(--s365-fs-xs); font-weight: 800; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 2px; }
+.s365-title { margin: 0; color: #fff !important; font-size: var(--s365-fs-lg); font-weight: 800; line-height: 1.2; }
+.s365-sub { margin-top: 4px; color: #e8efe9; font-size: 13px; }
+.s365-meta { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 6px; color: var(--s365-gold-soft); font-size: var(--s365-fs-sm); }
+.s365-build { opacity: .75; }
+.s365-header-side { flex: none; display: flex; gap: var(--s365-2); align-items: center; }
+.s365-header-logo { height: 36px; width: auto; flex: none; }
+
+.s365-body { padding: var(--s365-3) var(--s365-4) var(--s365-4); }
+.s365-section:not(:first-child) { margin-top: var(--s365-5); }
+.s365-section-title { display: flex; align-items: center; gap: var(--s365-2); margin: 0 0 var(--s365-2); font-size: var(--s365-fs-md); font-weight: 800; color: var(--s365-green); }
+.s365-section-title::before { content: ''; width: 4px; height: 1em; background: var(--s365-gold); border-radius: 2px; }
+
+.s365-footer {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px;
+  padding: var(--s365-2) var(--s365-4);
+  background: var(--s365-surface-2); border-top: 1px solid var(--s365-line);
+  color: var(--s365-muted); font-size: var(--s365-fs-xs);
+}
+.s365-footer a { color: var(--s365-brand-green); font-weight: 800; text-decoration: none; }
+.s365-footer a:hover { text-decoration: underline; text-decoration-color: var(--s365-brand-gold); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+/* SicEm365 brand tag for a header corner: <span class="s365-brandmark">SicEm365</span> */
+.s365-brandmark {
+  display: inline-flex; align-items: center; flex: none;
+  padding: 3px 9px; border: 1px solid var(--s365-brand-gold); border-radius: var(--s365-pill);
+  background: var(--s365-brand-green); color: var(--s365-brand-gold);
+  font: 800 var(--s365-fs-xs)/1.3 var(--s365-font); letter-spacing: .04em; white-space: nowrap; text-decoration: none;
+}
+a.s365-brandmark:hover { background: var(--s365-brand-gold); color: var(--s365-brand-green); }
+
+@container (max-width: 520px) {
+  .s365-header { padding: 10px var(--s365-3); }
+  .s365-footer { padding: var(--s365-2) var(--s365-3); }
+  .s365-vs-label { min-width: 64px; font-size: 10px; }
+  .s365-vs-a, .s365-vs-b { gap: 6px; font-size: 13px; }
+}
+
+/* ---- 5. Controls -------------------------------------------------------- */
+.s365-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 36px; padding: 7px 14px;
+  border: 1px solid var(--s365-gold); border-radius: var(--s365-radius-sm);
+  background: var(--s365-gold); color: var(--s365-green);
+  font: 800 13px var(--s365-font); text-decoration: none; cursor: pointer; white-space: nowrap;
+}
+.s365-btn:hover { background: var(--s365-gold-hover); }
+.s365-btn--outline { background: var(--s365-surface); border-color: var(--s365-green); color: var(--s365-green); }
+.s365-btn--outline:hover { background: var(--s365-green); color: #fff; }
+.s365-btn--ghost { background: transparent; border-color: rgba(255,255,255,.45); color: #fff; }  /* on green */
+.s365-btn--ghost:hover { background: rgba(255,255,255,.1); }
+.s365-btn--sm { min-height: 28px; padding: 3px 10px; font-size: var(--s365-fs-xs); border-radius: var(--s365-pill); }
+.s365-btn[disabled] { opacity: .45; cursor: default; }
+
+.s365-icon-btn {
+  display: inline-grid; place-items: center; width: 36px; height: 36px; padding: 0;
+  border: 1px solid var(--s365-line); border-radius: 50%;
+  background: var(--s365-surface); color: var(--s365-green); font-size: 16px; cursor: pointer;
+}
+.s365-icon-btn:hover { border-color: var(--s365-green); }
+
+.s365-bar { display: flex; flex-wrap: wrap; gap: var(--s365-2); align-items: center; padding: var(--s365-2) 0 var(--s365-3); }
+.s365-seg { display: inline-flex; border: 1px solid var(--s365-green); border-radius: var(--s365-radius-sm); overflow: hidden; }
+.s365-seg button { border: 0; background: var(--s365-surface); color: var(--s365-green); padding: 8px 14px; font: 700 13px var(--s365-font); cursor: pointer; }
+.s365-seg button + button { border-left: 1px solid var(--s365-green); }
+.s365-seg button[aria-pressed="true"], .s365-seg button.on { background: var(--s365-green); color: #fff; }
+.s365-input, .s365-select {
+  height: 36px; padding: 7px 10px;
+  border: 1px solid #ccd6cd; border-radius: var(--s365-radius-sm);
+  background: var(--s365-surface); color: var(--s365-green-ink); font: 13px var(--s365-font);
+}
+.s365-input { flex: 1 1 180px; min-width: 150px; }
+
+/* ---- 6. Cards ----------------------------------------------------------- */
+.s365-card { background: var(--s365-surface); border: 1px solid var(--s365-line); border-radius: var(--s365-radius); padding: var(--s365-3); }
+.s365-card--raised { box-shadow: var(--s365-shadow); border-color: transparent; }
+.s365-card--green {                     /* the player-card look */
+  background: var(--s365-green); color: #fff; border: 2px solid var(--s365-gold);
+}
+.s365-card--green h2, .s365-card--green h3, .s365-card--green h4 { color: #fff; }
+.s365-card--green .s365-label { color: #d9e6dd; }
+.s365-card--green .s365-muted { color: var(--s365-gold-soft); }
+.s365-grid { display: grid; gap: var(--s365-3); grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--s365-min, 220px)), 1fr)); }
+
+/* ---- 7. Text helpers ---------------------------------------------------- */
+.s365-muted { color: var(--s365-muted); }
+.s365-label { display: block; font-size: var(--s365-fs-xs); font-weight: 600; color: var(--s365-muted); text-transform: uppercase; letter-spacing: .04em; }
+.s365-name { font-weight: 800; color: var(--s365-ink); line-height: 1.15; }
+.s365-num { font-variant-numeric: tabular-nums; }
+.s365-gold { color: var(--s365-gold); }
+.s365-truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+
+/* ---- 8. Badges ---------------------------------------------------------- */
+.s365-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 7px; border-radius: 4px;
+  font: 800 var(--s365-fs-xs)/1.4 var(--s365-font); letter-spacing: .03em; text-transform: uppercase;
+  background: var(--s365-surface-2); color: var(--s365-green); white-space: nowrap;
+}
+.s365-badge--win  { background: var(--s365-win);  color: #fff; }
+.s365-badge--loss { background: var(--s365-loss); color: #fff; }
+.s365-badge--tie  { background: var(--s365-tie);  color: #fff; }
+.s365-badge--gold { background: var(--s365-gold); color: var(--s365-green); }
+.s365-badge--green{ background: var(--s365-green); color: #fff; }
+.s365-badge--live { background: var(--s365-live); color: #fff; }
+.s365-badge--live::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #fff; animation: s365-pulse 1.4s ease-in-out infinite; }
+@keyframes s365-pulse { 50% { opacity: .25; } }
+
+/* ---- 9. Logos and headshots ---------------------------------------------
+   Logos in /logos are ~300px PNG/SVG of different proportions, so they are
+   always shown with object-fit: contain inside a square box.               */
+.s365-logo { display: inline-block; width: var(--s365-logo-md); height: var(--s365-logo-md); object-fit: contain; flex: none; vertical-align: middle; }
+.s365-logo--sm { width: var(--s365-logo-sm); height: var(--s365-logo-sm); }
+.s365-logo--lg { width: var(--s365-logo-lg); height: var(--s365-logo-lg); }
+.s365-logo--chip { background: #fff; border-radius: 6px; padding: 3px; }   /* on green */
+.s365-logo-fallback {               /* shown when a logo file is missing */
+  display: inline-grid; place-items: center; flex: none; vertical-align: middle;
+  width: var(--s365-logo-md); height: var(--s365-logo-md); border-radius: 50%;
+  background: var(--s365-surface-2); color: var(--s365-green); font: 800 13px var(--s365-font);
+}
+.s365-logo--sm.s365-logo-fallback { width: var(--s365-logo-sm); height: var(--s365-logo-sm); font-size: 10px; }
+.s365-logo--lg.s365-logo-fallback { width: var(--s365-logo-lg); height: var(--s365-logo-lg); font-size: 20px; }
+.s365-head {
+  display: inline-block; width: var(--s365-head-md); height: var(--s365-head-md); flex: none;
+  border-radius: 50%; object-fit: cover; object-position: top;
+  background: #ececec; box-shadow: 0 0 0 1px #dfe4e0;
+}
+.s365-head--sm { width: var(--s365-head-sm); height: var(--s365-head-sm); }
+.s365-head--lg { width: var(--s365-head-lg); height: var(--s365-head-lg); box-shadow: 0 0 0 3px var(--s365-gold); background: #fff; }
+
+/* ---- 10. Stats ---------------------------------------------------------- */
+.s365-stats { display: grid; gap: var(--s365-2) var(--s365-3); grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--s365-min, 96px)), 1fr)); }
+.s365-stat { min-width: 0; }
+.s365-stat b { display: block; font-size: 20px; font-weight: 800; color: var(--s365-ink); line-height: 1.15; font-variant-numeric: tabular-nums; }
+.s365-stat--big b { font-size: var(--s365-fs-xl); color: var(--s365-green); }
+.s365-card--green .s365-stat b { color: #fff; }
+.s365-card--green .s365-stat--big b { color: var(--s365-gold); }
+
+/* Head-to-head bar: <div class="s365-vs" style="--a:62;--b:38"> */
+.s365-vs { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--s365-2); padding: 6px 0; font-variant-numeric: tabular-nums; }
+.s365-vs + .s365-vs { border-top: 1px solid var(--s365-line); }
+.s365-vs-label { grid-column: 2; font-size: var(--s365-fs-xs); font-weight: 700; color: var(--s365-muted); text-transform: uppercase; text-align: center; min-width: 84px; }
+.s365-vs-a, .s365-vs-b { display: flex; align-items: center; gap: 8px; font-weight: 800; color: var(--s365-ink); }
+.s365-vs-a { flex-direction: row-reverse; text-align: right; }
+.s365-vs-track { flex: 1; height: 8px; border-radius: 4px; background: var(--s365-surface-2); overflow: hidden; display: flex; }
+.s365-vs-a .s365-vs-track { justify-content: flex-end; }
+.s365-vs-fill { height: 100%; border-radius: 4px; background: #b9c4bc; }
+.s365-vs-a .s365-vs-fill { width: calc(var(--a, 50) * 1%); }
+.s365-vs-b .s365-vs-fill { width: calc(var(--b, 50) * 1%); }
+.s365-vs-fill.lead { background: var(--s365-green); }
+.s365-vs-fill.lead.gold { background: var(--s365-gold); }
+
+/* Stars (fill with style="--pct:80") */
+.s365-stars { position: relative; display: inline-block; font-size: 18px; line-height: 1; letter-spacing: 1px; color: #d9d9d9; white-space: nowrap; }
+.s365-stars::before { content: '★★★★★'; }
+.s365-stars::after { content: '★★★★★'; position: absolute; inset: 0 auto 0 0; width: calc(var(--pct, 0) * 1%); overflow: hidden; color: #ffc107; }
+
+/* ---- 11. Tables --------------------------------------------------------- */
+.s365-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.s365-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.s365-table th {
+  background: var(--s365-green-2); color: #fff;
+  font: 700 var(--s365-fs-sm)/1.2 var(--s365-font); text-transform: uppercase; letter-spacing: .02em;
+  padding: 10px 8px; text-align: center; white-space: nowrap;
+}
+.s365-table td { padding: 10px 8px; border-bottom: 1px solid var(--s365-line); text-align: center; color: var(--s365-text); }
+.s365-table .l { text-align: left; }
+.s365-table tbody tr:hover { background: #f7f9f7; }
+.s365-table tr.is-baylor td { background: #fff8e6; }
+.s365-table tr.is-baylor td:first-child { box-shadow: inset 4px 0 0 var(--s365-gold); }
+.s365-sort { all: unset; cursor: pointer; display: inline-flex; gap: 4px; align-items: center; }
+.s365-sort::after { content: ''; color: var(--s365-gold); font-size: .75em; }
+.s365-sort[aria-sort="ascending"]::after { content: '▲'; }
+.s365-sort[aria-sort="descending"]::after { content: '▼'; }
+
+/* ---- 12. Horizontal scroller (strips, carousels thumbnails) ------------- */
+.s365-scroller {
+  display: grid; grid-auto-flow: column; grid-auto-columns: var(--s365-item, minmax(200px, 1fr));
+  gap: var(--s365-3); overflow-x: auto; scroll-snap-type: x mandatory;
+  scrollbar-width: thin; padding-bottom: 2px; overscroll-behavior-x: contain;
+}
+.s365-scroller > * { scroll-snap-align: start; }
+@container (max-width: 520px) { .s365-scroller { --s365-item: 78%; } }
+
+/* ---- 13. Loading, empty and error states -------------------------------- */
+.s365-status { padding: var(--s365-5) var(--s365-4); text-align: center; color: var(--s365-muted); }
+.s365-status--error { color: var(--s365-loss); }
+.s365-status--loading::before {               /* SicEm365 gold loading dot */
+  content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 8px; vertical-align: 1px;
+  border-radius: 50%; background: var(--s365-brand-gold); box-shadow: 0 0 0 2px var(--s365-brand-green);
+  animation: s365-pulse 1s ease-in-out infinite;
+}
+.s365-skel { display: block; border-radius: 6px; background: linear-gradient(90deg, #eef1ee 25%, #f7f9f7 50%, #eef1ee 75%); background-size: 200% 100%; animation: s365-shimmer 1.2s linear infinite; min-height: 14px; }
+@keyframes s365-shimmer { to { background-position: -200% 0; } }
+
+/* ---- 14. Overlay / modal (sits inside the iframe) ----------------------- */
+.s365-overlay { position: absolute; inset: 0; background: rgba(0,0,0,.56); z-index: 50; }
+.s365-modal {
+  position: absolute; left: 50%; transform: translateX(-50%); z-index: 51;
+  width: min(96%, 940px); max-height: 90vh; overflow: auto; overscroll-behavior: contain;
+  border-radius: 14px; box-shadow: var(--s365-shadow-lg);
+}
+.s365-close {
+  position: absolute; right: 10px; top: 10px; width: 30px; height: 30px; z-index: 2;
+  border: 1px solid rgba(255,255,255,.45); border-radius: 50%;
+  background: transparent; color: #fff; font-size: 14px; cursor: pointer;
+}
+
+/* ---- 15. Motion preference ---------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .s365 *, .s365 *::before, .s365 *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
