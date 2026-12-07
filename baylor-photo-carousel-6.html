@@ -68,8 +68,9 @@ html, body { margin: 0; }
 .lb { position: fixed; inset: 0; z-index: 100; background: #0b0f0c; color: #fff; font-family: var(--s365-font); display: flex; flex-direction: column; }
 .lb-track { flex: 1; min-height: 0; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior: contain; }
 .lb-track::-webkit-scrollbar { display: none; }
-.lb-slide { flex: 0 0 100%; height: 100%; margin: 0; scroll-snap-align: start; scroll-snap-stop: always; display: grid; place-items: center; }
-.lb-slide img { max-width: 100%; max-height: 100%; width: 100%; height: 100%; object-fit: contain; display: block; }
+/* Each photo is fitted whole: scaled by whichever of its width or height hits the screen edge first. */
+.lb-slide { flex: 0 0 100%; height: 100%; margin: 0; scroll-snap-align: start; scroll-snap-stop: always; position: relative; }
+.lb-slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
 .lb-top { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; gap: 12px;
   padding: max(12px, env(safe-area-inset-top)) 14px 12px; background: linear-gradient(rgba(0,0,0,.6), transparent); }
 .lb-count { font: 800 14px/1 var(--s365-font); font-variant-numeric: tabular-nums; }
@@ -113,7 +114,7 @@ html, body { margin: 0; }
     &title=…                  header title (default "Photo Gallery")
 
   The iframe needs allowfullscreen so the lightbox can fill the screen:
-    <iframe src="https://jackm365sports-tech.github.io/SicEm365/baylor-photo-carousel-5.html?carousel=12-31-2026-fb"
+    <iframe src="https://jackm365sports-tech.github.io/SicEm365/baylor-photo-carousel-6.html?carousel=12-31-2026-fb"
             style="width:100%;aspect-ratio:3/1;border:0" allowfullscreen title="Photo carousel"></iframe>
   Where a browser can't go full screen from an embed (iPhone), there is no lightbox: the cards just show
   the photos (no new tabs or windows).
@@ -132,7 +133,7 @@ html, body { margin: 0; }
 (() => {
 // ---- Settings ----------------------------------------------------------
 // Increase the build number every time this file changes.
-const APP_BUILD = '1.0.05';
+const APP_BUILD = '1.0.06';
 const KEY = S365.slug(S365.param('carousel', ''));
 const MAX = Math.round(S365.num('n', 10, 1, 20));
 const TITLE = S365.param('title', 'Photo Gallery');
