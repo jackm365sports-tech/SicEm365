@@ -82,16 +82,16 @@ html, body { margin: 0; }
 
   Iframe address settings:
     ?a=dave-aranda&b=jeff-traylor   the two IDs from column A (required); a = left, b = right
-    &as=2025&bs=2026                players only: which season to show for a (left) and b (right):
-                                    a year, or "career". Left out = that player's most recent season.
-                                    Use the same ID twice to compare two seasons of one player:
-                                    ?a=dj-lagway&b=dj-lagway&as=2025&bs=2026
-                                    Coaches always show career numbers.
+    Players only, pick a season by adding -s= and a year (or career) to the ID:
+                                    ?a=dj-lagway-s=2025&b=dj-lagway-s=2026   (two seasons of one player)
+                                    ?a=sawyer-robertson-s=career&b=dj-lagway-s=2026
+                                    No -s= = that player's most recent season.
+                                    (&as=2025&bs=2026 also still works.) Coaches always show career numbers.
 
   Player stats come from ESPN (ESPN Link column). Coach numbers come from the sheet.
 
   Example:
-    <iframe src="https://jackm365sports-tech.github.io/SicEm365/baylor-head-to-head-3.html?a=dave-aranda&b=jeff-traylor"
+    <iframe src="https://jackm365sports-tech.github.io/SicEm365/baylor-head-to-head-4.html?a=dave-aranda&b=jeff-traylor"
             style="width:100%;aspect-ratio:2/1;border:0" title="Head-to-Head"></iframe>
 -->
 <div class="s365 s365--card" id="h2h">
@@ -108,15 +108,22 @@ html, body { margin: 0; }
 (() => {
 // ---- Settings ----------------------------------------------------------
 // Increase the build number every time this file changes.
-const APP_BUILD = '1.0.03';
+const APP_BUILD = '1.0.04';
 // "Head to Head" tab of the portal tracker sheet, published to the web as CSV.
 const SHEET_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSLYutPLmXzuAGDxJrLFkQARiYvIVZgVShebS7htpENK4XRKxPNQ0cXOwM5nWqIYhcwBRCTsBiyHeOl/pub?single=true&output=csv&gid=3';
 const ESPN_STATS = id => `https://site.web.api.espn.com/apis/common/v3/sports/football/college-football/athletes/${id}/stats`;
-const A = S365.slug(S365.param('a', '')), B = S365.slug(S365.param('b', ''));
+// a=dj-lagway-s=2025 -> ID "dj-lagway", season "2025". The season can also come from &as= / &bs=.
+function sideParam(key) {
+  const raw = String(S365.param(key, '') || '').trim();
+  const m = raw.match(/^(.*?)[-_ ]?s=(\d{4}|career)$/i);
+  return m ? { id: S365.slug(m[1]), season: m[2].toLowerCase() } : { id: S365.slug(raw), season: '' };
+}
+const SIDE_A = sideParam('a'), SIDE_B = sideParam('b');
+const A = SIDE_A.id, B = SIDE_B.id;
 const ESPN_CORE = 'https://sports.core.api.espn.com/v2/sports/football/leagues/college-football';
 // Season for each side: a year, "career", or '' (most recent season).
 const seasonParam = k => { const v = String(S365.param(k, '') || '').trim().toLowerCase(); return v === 'career' ? 'career' : (/^\d{4}$/.test(v) ? v : ''); };
-const SEASON_A = seasonParam('as'), SEASON_B = seasonParam('bs');
+const SEASON_A = SIDE_A.season || seasonParam('as'), SEASON_B = SIDE_B.season || seasonParam('bs');
 
 // Stats shown for each position group, in order: [label, source, lower is better].
 //   ['site', category, column]  = ESPN's stats table (same as ESPN's player page)
