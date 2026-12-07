@@ -45,7 +45,10 @@ html, body { margin: 0; }
 #h2h .hh-row { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: calc(8 * var(--u)); min-height: 0; }
 #h2h .hh-row + .hh-row { border-top: 1px solid var(--s365-line); }
 #h2h .hh-label { font-size: calc(9.5 * var(--u)); font-weight: 700; color: var(--s365-muted); text-transform: uppercase; letter-spacing: .04em; text-align: center; min-width: calc(92 * var(--u)); line-height: 1.1; }
-#h2h .hh-label small { display: block; font-size: .85em; font-weight: 600; letter-spacing: 0; text-transform: none; }
+/* Different positions: two stats of equal weight, each line leaning toward its own side's number. */
+#h2h .hh-label .hh-la, #h2h .hh-label .hh-lb { display: block; }
+#h2h .hh-label .hh-la { text-align: left; }
+#h2h .hh-label .hh-lb { text-align: right; }
 #h2h .hh-side { display: flex; align-items: center; gap: calc(7 * var(--u)); min-width: 0; }
 #h2h .hh-a { flex-direction: row-reverse; }
 #h2h .hh-val { font-size: calc(15 * var(--u)); font-weight: 800; color: var(--s365-ink); font-variant-numeric: tabular-nums; white-space: nowrap; line-height: 1.1; }
@@ -98,7 +101,7 @@ html, body { margin: 0; }
   The gold tag on a coach's card shows the Tenure column (blank = "Career").
 
   Example:
-    <iframe src="https://jackm365sports-tech.github.io/SicEm365/baylor-head-to-head-9.html?a=dave-aranda&b=jeff-traylor"
+    <iframe src="https://jackm365sports-tech.github.io/SicEm365/baylor-head-to-head-10.html?a=dave-aranda&b=jeff-traylor"
             style="width:100%;aspect-ratio:2/1;border:0" title="Head-to-Head"></iframe>
 -->
 <div class="s365 s365--card" id="h2h">
@@ -115,7 +118,7 @@ html, body { margin: 0; }
 (() => {
 // ---- Settings ----------------------------------------------------------
 // Increase the build number every time this file changes.
-const APP_BUILD = '1.0.09';
+const APP_BUILD = '1.0.10';
 // "Head to Head" tab of the portal tracker sheet, published to the web as CSV.
 const SHEET_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSLYutPLmXzuAGDxJrLFkQARiYvIVZgVShebS7htpENK4XRKxPNQ0cXOwM5nWqIYhcwBRCTsBiyHeOl/pub?single=true&output=csv&gid=3';
 const ESPN_STATS = id => `https://site.web.api.espn.com/apis/common/v3/sports/football/college-football/athletes/${id}/stats`;
@@ -304,7 +307,7 @@ async function playerRows(a, b) {
     } else {
       // Different positions: each side's own stat, both names in the middle, no bars.
       const la = sa ? esc(sa[0]) : '', lb = sb ? esc(sb[0]) : '';
-      const label = la && lb ? (la === lb ? la : `${la}<small>${lb}</small>`) : (la || lb);
+      const label = la && lb ? (la === lb ? la : `<span class="hh-la">${la}</span><span class="hh-lb">${lb}</span>`) : (la || lb);
       rows.push(row(label, null, null, xa.t, xb.t, false, true));
     }
   }
