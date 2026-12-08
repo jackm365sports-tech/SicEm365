@@ -1,7 +1,7 @@
 import asyncio
 from playwright.async_api import async_playwright
-BASE = 'https://jackm365sports-tech.github.io/SicEm365/Team-Conference-Comparison-2.html'
-CASES = [('baylor-vs-tcu', '?type=program&a=baylor&b=tcu'), ('big12-vs-sec', '?type=conf&a=big-12&b=sec'), ('baylor-vs-texas-2014', '?type=program&a=baylor&b=texas&year=2014'), ('player-coach', 'PC')]
+BASE = 'https://jackm365sports-tech.github.io/SicEm365/Team-Conference-Comparison-3.html'
+CASES = [('baylor-vs-tcu-baseball', '?type=program&a=baylor&b=tcu&sport=base'), ('baylor-vs-texas-soccer', '?type=program&a=baylor&b=texas&sport=soc'), ('big12-vs-sec-baseball', '?type=conf&a=big-12&b=sec&sport=base'), ('baylor-vs-tcu-football', '?type=program&a=baylor&b=tcu')]
 WIDTHS = [('desktop', 720), ('phone', 390)]
 async def main():
     async with async_playwright() as p:
