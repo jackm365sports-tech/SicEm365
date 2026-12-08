@@ -74,7 +74,7 @@ html, body { margin: 0; }
 #h2h .hh-label .hh-lb i { color: var(--b-text); }
 #h2h .hh-label .hh-la i { margin-right: .3em; }
 #h2h .hh-label .hh-lb i { margin-left: .3em; }
-#h2h .hh-val { font-size: calc(15 * var(--u)); font-weight: 800; color: #5b605d; font-variant-numeric: tabular-nums; white-space: nowrap; line-height: 1.1; }
+#h2h .hh-val { font-size: calc(15 * var(--u)); font-weight: 800; color: #3a3f3c; font-variant-numeric: tabular-nums; white-space: nowrap; line-height: 1.1; }
 #h2h .hh-a .hh-val.lead { color: var(--a-text); }
 #h2h .hh-b .hh-val.lead { color: var(--b-text); }
 #h2h .hh-track { flex: 1; height: calc(6 * var(--u)); border-radius: 999px; background: var(--s365-surface-2); overflow: hidden; display: flex; min-width: calc(16 * var(--u)); width: 100%; }
@@ -131,7 +131,7 @@ html, body { margin: 0; }
   The gold tag on a coach's card shows the Tenure column (blank = "Career").
 
   Example:
-    <iframe src="https://jackm365sports-tech.github.io/SicEm365/baylor-head-to-head-19.html?a=dave-aranda&b=jeff-traylor"
+    <iframe src="https://jackm365sports-tech.github.io/SicEm365/baylor-head-to-head-20.html?a=dave-aranda&b=jeff-traylor"
             style="width:100%;aspect-ratio:2/1;border:0" title="Head-to-Head"></iframe>
 -->
 <div class="s365 s365--card" id="h2h">
@@ -148,7 +148,7 @@ html, body { margin: 0; }
 (() => {
 // ---- Settings ----------------------------------------------------------
 // Increase the build number every time this file changes.
-const APP_BUILD = '1.0.19';
+const APP_BUILD = '1.0.20';
 // "Head to Head" tab of the portal tracker sheet, published to the web as CSV.
 const SHEET_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSLYutPLmXzuAGDxJrLFkQARiYvIVZgVShebS7htpENK4XRKxPNQ0cXOwM5nWqIYhcwBRCTsBiyHeOl/pub?single=true&output=csv&gid=3';
 const ESPN_STATS = id => `https://site.web.api.espn.com/apis/common/v3/sports/football/college-football/athletes/${id}/stats`;
@@ -214,6 +214,56 @@ function pairsFor(gA, gB, la, lb) {
   if (flipped) return flipped.map(([y, x]) => [find(la, x), find(lb, y)]);
   return Array.from({ length: Math.max(la.length, lb.length) }, (_, k) => [la[k], lb[k]]);
 }
+// Mixed-position rows: each stat's FBS national leader (leaders/football.json, daily job) sets its bar's full length.
+const LEADER = {
+  'site|passing|YDS': 'passing.passingYards', 'site|passing|CMP%': 'passing.completionPct', 'site|passing|TD': 'passing.passingTouchdowns',
+  'site|passing|AVG': 'passing.yardsPerPassAttempt', 'core|passing|passingYardsPerGame': 'passing.passingYardsPerGame',
+  'site|rushing|YDS': 'rushing.rushingYards', 'site|rushing|TD': 'rushing.rushingTouchdowns', 'site|rushing|AVG': 'rushing.yardsPerRushAttempt',
+  'core|rushing|rushingYardsPerGame': 'rushing.rushingYardsPerGame', 'site|receiving|YDS': 'receiving.receivingYards',
+  'site|receiving|TD': 'receiving.receivingTouchdowns', 'site|receiving|REC': 'receiving.receptions', 'site|receiving|AVG': 'receiving.yardsPerReception',
+  'core|receiving|receivingYardsPerGame': 'receiving.receivingYardsPerGame', 'core|receiving|receivingYardsAfterCatch': 'receiving.receivingYardsAfterCatch',
+  'site|defensive|TOT': 'defensive.totalTackles', 'site|defensive|SOLO': 'defensive.soloTackles', 'core|defensive|tacklesForLoss': 'defensive.tacklesForLoss',
+  'site|defensive|SACK': 'defensive.sacks', 'site|defensive|INT': 'defensiveinterceptions.interceptions', 'site|defensive|PD': 'defensive.passesDefended',
+  'site|defensive|FF': 'general.fumblesForced', 'core|general|fumblesRecovered': 'general.fumblesRecovered',
+  'site|kicking|FGM': 'kicking.fieldGoalsMade', 'site|kicking|FGA': 'kicking.fieldGoalAttempts', 'site|kicking|FG%': 'kicking.fieldGoalPct',
+  'site|kicking|LNG': 'kicking.longFieldGoalMade', 'site|kicking|50+': 'kicking.fieldGoalsMade50', 'site|kicking|XP': 'kicking.extraPointsMade',
+  'site|kicking|PTS': 'scoring.totalPoints', 'site|punting|PUNTS': 'punting.punts', 'site|punting|AVG': 'punting.grossAvgPuntYards',
+  'core|punting|netAvgPuntYards': 'punting.netAvgPuntYards', 'core|punting|puntsInside20': 'punting.puntsInside20',
+  'site|punting|LNG': 'punting.longPunt', 'site|punting|YDS': 'punting.puntYards'
+};
+const leaderKey = src => LEADER[(src[0] === 'pair' ? src[1] : src).join('|')];
+let LEADERS = null;
+const loadLeaders = () => LEADERS || (LEADERS = fetch('leaders/football.json', { cache: 'no-cache' })
+  .then(r => r.ok ? r.json() : {}).catch(() => ({})));
+const LOSER = 1 / 3;   // the losing bar when there's no national leader to measure against
+// Bars and winner for a row of two different stats.
+//  Higher-is-better both sides: share of each stat's national leader (same season); closer to the leader wins.
+//    No leader (career, older season): the winner gets a full bar, the loser a third.
+//  Lower-is-better both sides (INT vs. Fumbles Lost): lower wins; the winner gets a third, the loser a full bar.
+//  One of each: no winner; the higher-is-better side shows its share of the leader, the other no bar.
+function mixedBars(sa, sb, va, vb, da, db, leaders) {
+  if (va == null || vb == null) return { fa: 0, fb: 0, aLead: false, bLead: false };
+  const lead = (st, side) => { if (side.season === 'career') return null;
+    const k = leaderKey(st[1]); const L = k && ((leaders.seasons || {})[side.season] || {})[k]; return L > 0 ? L : null; };
+  const lowA = !!sa[2], lowB = !!sb[2];
+  if (!lowA && !lowB) {
+    const La = lead(sa, da), Lb = lead(sb, db);
+    if (La && Lb) {
+      const ra = Math.min(va / La, 1), rb = Math.min(vb / Lb, 1);
+      return { fa: ra, fb: rb, aLead: ra > rb, bLead: rb > ra };
+    }
+    if (va === vb) return { fa: 1, fb: 1, aLead: false, bLead: false };
+    const aWins = va > vb;
+    return { fa: aWins ? 1 : LOSER, fb: aWins ? LOSER : 1, aLead: aWins, bLead: !aWins };
+  }
+  if (lowA && lowB) {
+    if (va === vb) return { fa: 1, fb: 1, aLead: false, bLead: false };
+    const aWins = va < vb;
+    return { fa: aWins ? LOSER : 1, fb: aWins ? 1 : LOSER, aLead: aWins, bLead: !aWins };
+  }
+  const share = (st, v, side) => { const L = lead(st, side); return L ? Math.min(v / L, 1) : 1; };
+  return { fa: lowA ? 0 : share(sa, va, da), fb: lowB ? 0 : share(sb, vb, db), aLead: false, bLead: false };
+}
 // Position (Title / Position column) -> group. Anything not listed counts as defense.
 const GROUP = { QB: 'QB', RB: 'RB', FB: 'RB', WR: 'WR', TE: 'WR', K: 'K', PK: 'K', P: 'P' };
 
@@ -260,13 +310,16 @@ function card(p, spanLabel, teamLine, side) {
     <span class="hh-span">${esc(spanLabel)}</span></div>`;
 }
 // One row. a/b: numbers for the bars (null = no bar); ta/tb: what is shown ('' = blank line).
-function row(label, a, b, ta, tb, lowGood, noBars) {
+// fixed: {fa, fb, aLead, bLead} = bar lengths (0-1) and winner decided elsewhere (mixed-position rows).
+function row(label, a, b, ta, tb, lowGood, noBars, fixed) {
   const has = !noBars && a != null && b != null;
   const max = has ? Math.max(Math.abs(a), Math.abs(b)) || 1 : 1;
-  const aLead = has && a !== b && (lowGood ? a < b : a > b), bLead = has && a !== b && !aLead;
-  const side = (cls, v, t, lead) => `<div class="hh-side ${cls}"><span class="hh-val${lead ? ' lead' : ''}">${esc(t)}</span>
-    <div class="hh-track"><div class="hh-fill${lead ? ' lead' : ''}" style="width:${!has || v == null ? 0 : Math.abs(v) / max * 100}%"></div></div></div>`;
-  return `<div class="hh-row${noBars ? ' no-bars' : ''}">${side('hh-a', a, ta, aLead)}<span class="hh-label">${label}</span>${side('hh-b', b, tb, bLead)}</div>`;
+  let aLead = has && a !== b && (lowGood ? a < b : a > b), bLead = has && a !== b && !aLead;
+  if (fixed) { aLead = fixed.aLead; bLead = fixed.bLead; }
+  const width = (v, f) => fixed ? f * 100 : !has || v == null ? 0 : Math.abs(v) / max * 100;
+  const side = (cls, v, t, lead, f) => `<div class="hh-side ${cls}"><span class="hh-val${lead ? ' lead' : ''}">${esc(t)}</span>
+    <div class="hh-track"><div class="hh-fill${lead ? ' lead' : ''}" style="width:${width(v, f)}%"></div></div></div>`;
+  return `<div class="hh-row${noBars ? ' no-bars' : ''}">${side('hh-a', a, ta, aLead, fixed && fixed.fa)}<span class="hh-label">${label}</span>${side('hh-b', b, tb, bLead, fixed && fixed.fb)}</div>`;
 }
 
 // ---- Coaches: career numbers from the sheet ---------------------------
@@ -356,7 +409,7 @@ const valueOf = (side, src) => {
 const groupOf = p => { const pos = String(p['Title / Position'] || '').toUpperCase().trim(); return GROUP[pos] || (pos ? 'DEF' : 'QB'); };
 async function playerRows(a, b) {
   const gA = groupOf(a), gB = groupOf(b), fullA = STATS[gA], fullB = STATS[gB], same = fullA === fullB;
-  const [da, db] = await Promise.all([loadSide(a, SEASON_A, fullA), loadSide(b, SEASON_B, fullB)]);
+  const [da, db, leaders] = await Promise.all([loadSide(a, SEASON_A, fullA), loadSide(b, SEASON_B, fullB), same ? {} : loadLeaders()]);
   const career = side => side.season === 'career';
   const keep = (st, side) => !(st[3] && st[3].noCareer && career(side));
   // Same position: a stat is dropped for both sides if either side shows career totals.
@@ -372,15 +425,22 @@ async function playerRows(a, b) {
   const pairs = same ? ga.map(st => [st, st]) : pairsFor(gA, gB, ga, gb).filter(([sa, sb]) => sa || sb);
   for (const [sa, sb] of pairs) {
     const xa = shown(sa, da), xb = shown(sb, db);
-    if (same || (sa && sb && sa[0] === sb[0])) {
+    if (same || (sa && sb && JSON.stringify(sa[1]) === JSON.stringify(sb[1]))) {
       const na = xa.t === 'N/A' ? null : num(xa.v), nb = xb.t === 'N/A' ? null : num(xb.v);
       rows.push(row(esc(sa[0]), na, nb, xa.t, xb.t, sa[2]));
     } else {
-      // Different positions: each side's own stat, both names in the middle, no bars.
+      // Different positions: each side's own stat, both names in the middle, bars against national leaders.
       const la = sa ? esc(sa[0]) : '', lb = sb ? esc(sb[0]) : '';
       const ra = la ? `<span class="hh-la"><i aria-hidden="true">◄</i>${la}</span>` : '', rb = lb ? `<span class="hh-lb">${lb}<i aria-hidden="true">►</i></span>` : '';
       const label = ra + rb;
-      rows.push(row(label, null, null, xa.t, xb.t, false, true));
+      const na = sa && xa.t !== 'N/A' ? num(xa.v) : null, nb = sb && xb.t !== 'N/A' ? num(xb.v) : null;
+      if (!sa || !sb) {   // a stat on one side only: its share of the national leader (full if none), no winner
+        const one = (st, v, side) => { if (!st || v == null) return 0; if (st[2]) return 0;
+          const k = leaderKey(st[1]), L = side.season !== 'career' && k && (((leaders.seasons || {})[side.season] || {})[k]);
+          return L > 0 ? Math.min(v / L, 1) : 1; };
+        rows.push(row(label, na, nb, xa.t, xb.t, false, false, { fa: one(sa, na, da), fb: one(sb, nb, db), aLead: false, bLead: false }));
+      }
+      else rows.push(row(label, na, nb, xa.t, xb.t, false, false, mixedBars(sa, sb, na, nb, da, db, leaders)));
     }
   }
   const label = s => s === 'career' ? 'Career' : s ? s + ' season' : '—';
