@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T03:20Z",
+ "updated": "2026-12-08T16:15Z",
  "names": {
   "fbs-independents": "FBS Independents",
   "eastern-intercollegiate-football": "Eastern Intercollegiate Football",
@@ -364,6 +364,2761 @@
      0
     ]
    }
+  },
+  "brent-brennan-arizona": {
+   "name": "Brent Brennan",
+   "seasons": [
+    [
+     "Arizona",
+     2024
+    ],
+    [
+     "Arizona",
+     2025
+    ],
+    [
+     "Arizona",
+     2026
+    ]
+   ],
+   "vs": {
+    "big-12": [
+     15,
+     14,
+     0
+    ],
+    "mountain-west": [
+     3,
+     0,
+     0
+    ],
+    "big-sky": [
+     3,
+     0,
+     0
+    ],
+    "acc": [
+     0,
+     1,
+     0
+    ],
+    "pac-12": [
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  "kenny-dillingham-arizona-state": {
+   "name": "Kenny Dillingham",
+   "seasons": [
+    [
+     "Arizona State",
+     2023
+    ],
+    [
+     "Arizona State",
+     2024
+    ],
+    [
+     "Arizona State",
+     2025
+    ],
+    [
+     "Arizona State",
+     2026
+    ]
+   ],
+   "vs": {
+    "big-12": [
+     18,
+     11,
+     0
+    ],
+    "pac-12": [
+     2,
+     7,
+     0
+    ],
+    "sec": [
+     1,
+     3,
+     0
+    ],
+    "mountain-west": [
+     2,
+     1,
+     0
+    ],
+    "sun-belt": [
+     2,
+     0,
+     0
+    ],
+    "uac": [
+     1,
+     0,
+     0
+    ],
+    "big-sky": [
+     1,
+     0,
+     0
+    ],
+    "acc": [
+     0,
+     1,
+     0
+    ],
+    "meac": [
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  "kalani-sitake-byu": {
+   "name": "Kalani Sitake",
+   "seasons": [
+    [
+     "BYU",
+     2016
+    ],
+    [
+     "BYU",
+     2017
+    ],
+    [
+     "BYU",
+     2018
+    ],
+    [
+     "BYU",
+     2019
+    ],
+    [
+     "BYU",
+     2020
+    ],
+    [
+     "BYU",
+     2021
+    ],
+    [
+     "BYU",
+     2022
+    ],
+    [
+     "BYU",
+     2023
+    ],
+    [
+     "BYU",
+     2024
+    ],
+    [
+     "BYU",
+     2025
+    ],
+    [
+     "BYU",
+     2026
+    ]
+   ],
+   "vs": {
+    "big-12": [
+     26,
+     15,
+     0
+    ],
+    "mountain-west": [
+     15,
+     9,
+     0
+    ],
+    "pac-12": [
+     10,
+     9,
+     0
+    ],
+    "american": [
+     8,
+     3,
+     0
+    ],
+    "fbs-independents": [
+     6,
+     3,
+     0
+    ],
+    "sec": [
+     3,
+     3,
+     0
+    ],
+    "big-sky": [
+     6,
+     0,
+     0
+    ],
+    "conference-usa": [
+     4,
+     1,
+     0
+    ],
+    "mac": [
+     2,
+     2,
+     0
+    ],
+    "sun-belt": [
+     3,
+     1,
+     0
+    ],
+    "acc": [
+     4,
+     0,
+     0
+    ],
+    "big-ten": [
+     2,
+     1,
+     0
+    ],
+    "southland": [
+     1,
+     0,
+     0
+    ],
+    "big-south": [
+     1,
+     0,
+     0
+    ],
+    "wac": [
+     1,
+     0,
+     0
+    ],
+    "uac": [
+     1,
+     0,
+     0
+    ],
+    "mvfc": [
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  "scott-satterfield-cincinnati": {
+   "name": "Scott Satterfield",
+   "seasons": [
+    [
+     "Cincinnati",
+     2023
+    ],
+    [
+     "Cincinnati",
+     2024
+    ],
+    [
+     "Cincinnati",
+     2025
+    ],
+    [
+     "Cincinnati",
+     2026
+    ]
+   ],
+   "vs": {
+    "big-12": [
+     12,
+     24,
+     0
+    ],
+    "mac": [
+     3,
+     1,
+     0
+    ],
+    "acc": [
+     2,
+     1,
+     0
+    ],
+    "uac": [
+     1,
+     0,
+     0
+    ],
+    "coastal-athletic": [
+     1,
+     0,
+     0
+    ],
+    "big-ten": [
+     0,
+     1,
+     0
+    ],
+    "southland": [
+     1,
+     0,
+     0
+    ],
+    "american": [
+     0,
+     1,
+     0
+    ],
+    "socon": [
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  "deion-sanders-colorado": {
+   "name": "Deion Sanders",
+   "seasons": [
+    [
+     "Colorado",
+     2023
+    ],
+    [
+     "Colorado",
+     2024
+    ],
+    [
+     "Colorado",
+     2025
+    ],
+    [
+     "Colorado",
+     2026
+    ]
+   ],
+   "vs": {
+    "big-12": [
+     12,
+     17,
+     0
+    ],
+    "pac-12": [
+     1,
+     8,
+     0
+    ],
+    "big-ten": [
+     1,
+     2,
+     0
+    ],
+    "mountain-west": [
+     3,
+     0,
+     0
+    ],
+    "acc": [
+     1,
+     1,
+     0
+    ],
+    "mvfc": [
+     1,
+     0,
+     0
+    ],
+    "conference-usa": [
+     1,
+     0,
+     0
+    ],
+    "big-sky": [
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  "willie-fritz-houston": {
+   "name": "Willie Fritz",
+   "seasons": [
+    [
+     "Houston",
+     2024
+    ],
+    [
+     "Houston",
+     2025
+    ],
+    [
+     "Houston",
+     2026
+    ]
+   ],
+   "vs": {
+    "big-12": [
+     15,
+     12,
+     0
+    ],
+    "sec": [
+     1,
+     1,
+     0
+    ],
+    "american": [
+     2,
+     0,
+     0
+    ],
+    "pac-12": [
+     2,
+     0,
+     0
+    ],
+    "mountain-west": [
+     0,
+     1,
+     0
+    ],
+    "southland": [
+     1,
+     0,
+     0
+    ],
+    "swac": [
+     1,
+     0,
+     0
+    ],
+    "sun-belt": [
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  "jimmy-rogers-iowa-state": {
+   "name": "Jimmy Rogers",
+   "seasons": [
+    [
+     "Iowa State",
+     2026
+    ]
+   ],
+   "vs": {
+    "big-12": [
+     4,
+     5,
+     0
+    ],
+    "ovc": [
+     1,
+     0,
+     0
+    ],
+    "big-ten": [
+     0,
+     1,
+     0
+    ],
+    "mac": [
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  "lance-leipold-kansas": {
+   "name": "Lance Leipold",
+   "seasons": [
+    [
+     "Kansas",
+     2021
+    ],
+    [
+     "Kansas",
+     2022
+    ],
+    [
+     "Kansas",
+     2023
+    ],
+    [
+     "Kansas",
+     2024
+    ],
+    [
+     "Kansas",
+     2025
+    ],
+    [
+     "Kansas",
+     2026
+    ]
+   ],
+   "vs": {
+    "big-12": [
+     18,
+     36,
+     0
+    ],
+    "mountain-west": [
+     3,
+     1,
+     0
+    ],
+    "sec": [
+     0,
+     3,
+     0
+    ],
+    "mvfc": [
+     2,
+     0,
+     0
+    ],
+    "acc": [
+     1,
+     1,
+     0
+    ],
+    "big-ten": [
+     1,
+     1,
+     0
+    ],
+    "nec": [
+     2,
+     0,
+     0
+    ],
+    "sun-belt": [
+     0,
+     1,
+     0
+    ],
+    "ovc": [
+     1,
+     0,
+     0
+    ],
+    "american": [
+     1,
+     0,
+     0
+    ],
+    "big-south-ovc": [
+     1,
+     0,
+     0
+    ],
+    "conference-usa": [
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  "collin-klein-kansas-state": {
+   "name": "Collin Klein",
+   "seasons": [
+    [
+     "Kansas State",
+     2026
+    ]
+   ],
+   "vs": {
+    "big-12": [
+     1,
+     8,
+     0
+    ],
+    "southland": [
+     1,
+     0,
+     0
+    ],
+    "pac-12": [
+     1,
+     0,
+     0
+    ],
+    "american": [
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  "eric-morris-oklahoma-state": {
+   "name": "Eric Morris",
+   "seasons": [
+    [
+     "Oklahoma State",
+     2026
+    ]
+   ],
+   "vs": {
+    "big-12": [
+     6,
+     3,
+     0
+    ],
+    "american": [
+     0,
+     1,
+     0
+    ],
+    "big-ten": [
+     1,
+     0,
+     0
+    ],
+    "mvfc": [
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  "sonny-dykes-tcu": {
+   "name": "Sonny Dykes",
+   "seasons": [
+    [
+     "TCU",
+     2022
+    ],
+    [
+     "TCU",
+     2023
+    ],
+    [
+     "TCU",
+     2024
+    ],
+    [
+     "TCU",
+     2025
+    ],
+    [
+     "TCU",
+     2026
+    ]
+   ],
+   "vs": {
+    "big-12": [
+     26,
+     19,
+     0
+    ],
+    "acc": [
+     3,
+     2,
+     0
+    ],
+    "pac-12": [
+     1,
+     1,
+     0
+    ],
+    "american": [
+     2,
+     0,
+     0
+    ],
+    "big-ten": [
+     2,
+     0,
+     0
+    ],
+    "sun-belt": [
+     2,
+     0,
+     0
+    ],
+    "wac": [
+     1,
+     0,
+     0
+    ],
+    "sec": [
+     0,
+     1,
+     0
+    ],
+    "southland": [
+     1,
+     0,
+     0
+    ],
+    "nec": [
+     1,
+     0,
+     0
+    ],
+    "uac": [
+     1,
+     0,
+     0
+    ],
+    "swac": [
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  "joey-mcguire-texas-tech": {
+   "name": "Joey McGuire",
+   "seasons": [
+    [
+     "Texas Tech",
+     2022
+    ],
+    [
+     "Texas Tech",
+     2023
+    ],
+    [
+     "Texas Tech",
+     2024
+    ],
+    [
+     "Texas Tech",
+     2025
+    ],
+    [
+     "Texas Tech",
+     2026
+    ]
+   ],
+   "vs": {
+    "big-12": [
+     33,
+     14,
+     0
+    ],
+    "pac-12": [
+     3,
+     2,
+     0
+    ],
+    "uac": [
+     3,
+     0,
+     0
+    ],
+    "american": [
+     2,
+     0,
+     0
+    ],
+    "sec": [
+     1,
+     1,
+     0
+    ],
+    "ovc": [
+     1,
+     0,
+     0
+    ],
+    "acc": [
+     0,
+     1,
+     0
+    ],
+    "mountain-west": [
+     0,
+     1,
+     0
+    ],
+    "swac": [
+     1,
+     0,
+     0
+    ],
+    "mac": [
+     1,
+     0,
+     0
+    ],
+    "big-ten": [
+     0,
+     1,
+     0
+    ],
+    "conference-usa": [
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  "scott-frost-ucf": {
+   "name": "Scott Frost",
+   "seasons": [
+    [
+     "UCF",
+     2025
+    ],
+    [
+     "UCF",
+     2026
+    ]
+   ],
+   "vs": {
+    "big-12": [
+     6,
+     12,
+     0
+    ],
+    "acc": [
+     1,
+     1,
+     0
+    ],
+    "conference-usa": [
+     1,
+     0,
+     0
+    ],
+    "coastal-athletic": [
+     1,
+     0,
+     0
+    ],
+    "swac": [
+     1,
+     0,
+     0
+    ],
+    "sun-belt": [
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  "morgan-scalley-utah": {
+   "name": "Morgan Scalley",
+   "seasons": [
+    [
+     "Utah",
+     2025
+    ],
+    [
+     "Utah",
+     2026
+    ]
+   ],
+   "vs": {
+    "big-12": [
+     10,
+     0,
+     0
+    ],
+    "big-ten": [
+     1,
+     0,
+     0
+    ],
+    "big-sky": [
+     1,
+     0,
+     0
+    ],
+    "sec": [
+     1,
+     0,
+     0
+    ],
+    "pac-12": [
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  "rich-rodriguez-west-virginia": {
+   "name": "Rich Rodriguez",
+   "seasons": [
+    [
+     "West Virginia",
+     2025
+    ],
+    [
+     "West Virginia",
+     2026
+    ]
+   ],
+   "vs": {
+    "big-12": [
+     4,
+     14,
+     0
+    ],
+    "acc": [
+     2,
+     0,
+     0
+    ],
+    "nec": [
+     1,
+     0,
+     0
+    ],
+    "mac": [
+     0,
+     1,
+     0
+    ],
+    "sun-belt": [
+     1,
+     0,
+     0
+    ],
+    "ovc": [
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  "alex-golesh-auburn": {
+   "name": "Alex Golesh",
+   "seasons": [
+    [
+     "Auburn",
+     2026
+    ]
+   ],
+   "vs": {
+    "sec": [
+     5,
+     4,
+     0
+    ],
+    "big-12": [
+     1,
+     0,
+     0
+    ],
+    "sun-belt": [
+     1,
+     0,
+     0
+    ],
+    "socon": [
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  "tremaine-jackson-prairie-view-a-and-m": {
+   "name": "Tremaine Jackson",
+   "seasons": [
+    [
+     "Prairie View A&M",
+     2025
+    ],
+    [
+     "Prairie View A&M",
+     2026
+    ]
+   ],
+   "vs": {
+    "swac": [
+     15,
+     3,
+     0
+    ],
+    "southland": [
+     2,
+     2,
+     0
+    ],
+    "american": [
+     0,
+     1,
+     0
+    ],
+    "independent-dii": [
+     1,
+     0,
+     0
+    ],
+    "meac": [
+     0,
+     1,
+     0
+    ],
+    "uac": [
+     0,
+     1,
+     0
+    ],
+    "big-12": [
+     0,
+     1,
+     0
+    ]
+   }
+  },
+  "sonny-cumbie-louisiana-tech": {
+   "name": "Sonny Cumbie",
+   "seasons": [
+    [
+     "Louisiana Tech",
+     2022
+    ],
+    [
+     "Louisiana Tech",
+     2023
+    ],
+    [
+     "Louisiana Tech",
+     2024
+    ],
+    [
+     "Louisiana Tech",
+     2025
+    ],
+    [
+     "Louisiana Tech",
+     2026
+    ]
+   ],
+   "vs": {
+    "conference-usa": [
+     13,
+     19,
+     0
+    ],
+    "sun-belt": [
+     9,
+     3,
+     0
+    ],
+    "american": [
+     1,
+     4,
+     0
+    ],
+    "sec": [
+     0,
+     4,
+     0
+    ],
+    "southland": [
+     4,
+     0,
+     0
+    ],
+    "acc": [
+     0,
+     2,
+     0
+    ],
+    "wac": [
+     1,
+     0,
+     0
+    ],
+    "big-ten": [
+     0,
+     1,
+     0
+    ],
+    "pac-12": [
+     0,
+     1,
+     0
+    ],
+    "big-12": [
+     0,
+     1,
+     0
+    ]
+   }
+  },
+  "art-briles-baylor": {
+   "name": "Art Briles",
+   "seasons": [
+    [
+     "Baylor",
+     2008
+    ],
+    [
+     "Baylor",
+     2009
+    ],
+    [
+     "Baylor",
+     2010
+    ],
+    [
+     "Baylor",
+     2011
+    ],
+    [
+     "Baylor",
+     2012
+    ],
+    [
+     "Baylor",
+     2013
+    ],
+    [
+     "Baylor",
+     2014
+    ],
+    [
+     "Baylor",
+     2015
+    ]
+   ],
+   "vs": {
+    "big-12": [
+     39,
+     30,
+     0
+    ],
+    "southland": [
+     7,
+     0,
+     0
+    ],
+    "mac": [
+     4,
+     0,
+     0
+    ],
+    "conference-usa": [
+     4,
+     0,
+     0
+    ],
+    "acc": [
+     2,
+     1,
+     0
+    ],
+    "american": [
+     2,
+     1,
+     0
+    ],
+    "big-east": [
+     0,
+     2,
+     0
+    ],
+    "mountain-west": [
+     1,
+     1,
+     0
+    ],
+    "big-ten": [
+     0,
+     2,
+     0
+    ],
+    "pac-12": [
+     2,
+     0,
+     0
+    ],
+    "sun-belt": [
+     2,
+     0,
+     0
+    ],
+    "pac-10": [
+     1,
+     0,
+     0
+    ],
+    "socon": [
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  "guy-morriss-baylor": {
+   "name": "Guy Morriss",
+   "seasons": [
+    [
+     "Baylor",
+     2003
+    ],
+    [
+     "Baylor",
+     2004
+    ],
+    [
+     "Baylor",
+     2005
+    ],
+    [
+     "Baylor",
+     2006
+    ],
+    [
+     "Baylor",
+     2007
+    ]
+   ],
+   "vs": {
+    "big-12": [
+     7,
+     33,
+     0
+    ],
+    "conference-usa": [
+     2,
+     2,
+     0
+    ],
+    "southland": [
+     4,
+     0,
+     0
+    ],
+    "sun-belt": [
+     1,
+     1,
+     0
+    ],
+    "fbs-independents": [
+     1,
+     1,
+     0
+    ],
+    "mountain-west": [
+     0,
+     2,
+     0
+    ],
+    "wac": [
+     1,
+     0,
+     0
+    ],
+    "ovc": [
+     1,
+     0,
+     0
+    ],
+    "pac-10": [
+     0,
+     1,
+     0
+    ],
+    "mac": [
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  "chuck-reedy-baylor": {
+   "name": "Chuck Reedy",
+   "seasons": [
+    [
+     "Baylor",
+     1993
+    ],
+    [
+     "Baylor",
+     1994
+    ],
+    [
+     "Baylor",
+     1995
+    ],
+    [
+     "Baylor",
+     1996
+    ]
+   ],
+   "vs": {
+    "southwest": [
+     12,
+     9,
+     0
+    ],
+    "big-12": [
+     1,
+     7,
+     0
+    ],
+    "big-west": [
+     3,
+     0,
+     0
+    ],
+    "pac-10": [
+     1,
+     2,
+     0
+    ],
+    "big-8": [
+     1,
+     1,
+     0
+    ],
+    "acc": [
+     1,
+     1,
+     0
+    ],
+    "fbs-independents": [
+     2,
+     0,
+     0
+    ],
+    "wac": [
+     1,
+     0,
+     0
+    ],
+    "sec": [
+     0,
+     1,
+     0
+    ],
+    "big-east": [
+     0,
+     1,
+     0
+    ],
+    "conference-usa": [
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  "matt-rhule-baylor": {
+   "name": "Matt Rhule",
+   "seasons": [
+    [
+     "Baylor",
+     2017
+    ],
+    [
+     "Baylor",
+     2018
+    ],
+    [
+     "Baylor",
+     2019
+    ]
+   ],
+   "vs": {
+    "big-12": [
+     13,
+     15,
+     0
+    ],
+    "conference-usa": [
+     3,
+     1,
+     0
+    ],
+    "acc": [
+     0,
+     2,
+     0
+    ],
+    "southland": [
+     2,
+     0,
+     0
+    ],
+    "sec": [
+     1,
+     1,
+     0
+    ],
+    "big-south": [
+     0,
+     1,
+     0
+    ]
+   }
+  },
+  "dave-roberts-baylor": {
+   "name": "Dave Roberts",
+   "seasons": [
+    [
+     "Baylor",
+     1997
+    ],
+    [
+     "Baylor",
+     1998
+    ]
+   ],
+   "vs": {
+    "big-12": [
+     2,
+     14,
+     0
+    ],
+    "big-east": [
+     0,
+     1,
+     0
+    ],
+    "wac": [
+     1,
+     0,
+     0
+    ],
+    "big-ten": [
+     0,
+     1,
+     0
+    ],
+    "pac-10": [
+     0,
+     1,
+     0
+    ],
+    "acc": [
+     1,
+     0,
+     0
+    ],
+    "fbs-independents": [
+     0,
+     1,
+     0
+    ]
+   }
+  },
+  "kevin-steele-baylor": {
+   "name": "Kevin Steele",
+   "seasons": [
+    [
+     "Baylor",
+     1999
+    ],
+    [
+     "Baylor",
+     2000
+    ],
+    [
+     "Baylor",
+     2001
+    ],
+    [
+     "Baylor",
+     2002
+    ]
+   ],
+   "vs": {
+    "big-12": [
+     1,
+     31,
+     0
+    ],
+    "mountain-west": [
+     1,
+     2,
+     0
+    ],
+    "big-west": [
+     2,
+     0,
+     0
+    ],
+    "big-east": [
+     0,
+     1,
+     0
+    ],
+    "big-ten": [
+     0,
+     1,
+     0
+    ],
+    "fbs-independents": [
+     1,
+     0,
+     0
+    ],
+    "sun-belt": [
+     1,
+     0,
+     0
+    ],
+    "gateway-football": [
+     1,
+     0,
+     0
+    ],
+    "pac-10": [
+     0,
+     1,
+     0
+    ],
+    "fcs-independents": [
+     1,
+     0,
+     0
+    ],
+    "wac": [
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  "grant-teaff-baylor": {
+   "name": "Grant Teaff",
+   "seasons": [
+    [
+     "Baylor",
+     1972
+    ],
+    [
+     "Baylor",
+     1973
+    ],
+    [
+     "Baylor",
+     1974
+    ],
+    [
+     "Baylor",
+     1975
+    ],
+    [
+     "Baylor",
+     1976
+    ],
+    [
+     "Baylor",
+     1977
+    ],
+    [
+     "Baylor",
+     1978
+    ],
+    [
+     "Baylor",
+     1979
+    ],
+    [
+     "Baylor",
+     1980
+    ],
+    [
+     "Baylor",
+     1981
+    ],
+    [
+     "Baylor",
+     1982
+    ],
+    [
+     "Baylor",
+     1983
+    ],
+    [
+     "Baylor",
+     1984
+    ],
+    [
+     "Baylor",
+     1985
+    ],
+    [
+     "Baylor",
+     1986
+    ],
+    [
+     "Baylor",
+     1987
+    ],
+    [
+     "Baylor",
+     1988
+    ],
+    [
+     "Baylor",
+     1989
+    ],
+    [
+     "Baylor",
+     1990
+    ],
+    [
+     "Baylor",
+     1991
+    ],
+    [
+     "Baylor",
+     1992
+    ]
+   ],
+   "vs": {
+    "southwest": [
+     83,
+     74,
+     4
+    ],
+    "big-8": [
+     8,
+     12,
+     0
+    ],
+    "sec": [
+     4,
+     7,
+     1
+    ],
+    "fbs-independents": [
+     8,
+     4,
+     0
+    ],
+    "southland": [
+     7,
+     1,
+     0
+    ],
+    "wac": [
+     6,
+     1,
+     0
+    ],
+    "big-ten": [
+     1,
+     3,
+     1
+    ],
+    "pac-10": [
+     2,
+     2,
+     0
+    ],
+    "acc": [
+     2,
+     0,
+     0
+    ],
+    "pcaa": [
+     1,
+     1,
+     0
+    ],
+    "fcs-independents": [
+     2,
+     0,
+     0
+    ],
+    "big-west": [
+     2,
+     0,
+     0
+    ],
+    "missouri-valley": [
+     1,
+     0,
+     0
+    ],
+    "mac": [
+     1,
+     0,
+     0
+    ]
+   }
+  }
+ },
+ "h2h": {
+  "dave-aranda": {
+   "brent-brennan-arizona": [
+    0,
+    1,
+    0
+   ],
+   "kenny-dillingham-arizona-state": [
+    1,
+    1,
+    0
+   ],
+   "kalani-sitake-byu": [
+    1,
+    2,
+    0
+   ],
+   "scott-satterfield-cincinnati": [
+    1,
+    1,
+    0
+   ],
+   "deion-sanders-colorado": [
+    1,
+    1,
+    0
+   ],
+   "willie-fritz-houston": [
+    1,
+    1,
+    0
+   ],
+   "lance-leipold-kansas": [
+    3,
+    1,
+    0
+   ],
+   "sonny-dykes-tcu": [
+    1,
+    4,
+    0
+   ],
+   "joey-mcguire-texas-tech": [
+    2,
+    1,
+    0
+   ],
+   "scott-frost-ucf": [
+    1,
+    0,
+    0
+   ],
+   "alex-golesh-auburn": [
+    0,
+    1,
+    0
+   ],
+   "tremaine-jackson-prairie-view-a-and-m": [
+    1,
+    0,
+    0
+   ],
+   "sonny-cumbie-louisiana-tech": [
+    1,
+    0,
+    0
+   ]
+  },
+  "jeff-traylor": {
+   "kalani-sitake-byu": [
+    0,
+    1,
+    0
+   ],
+   "sonny-cumbie-louisiana-tech": [
+    1,
+    0,
+    0
+   ]
+  },
+  "jeff-traylor-utsa": {
+   "kalani-sitake-byu": [
+    0,
+    1,
+    0
+   ],
+   "sonny-cumbie-louisiana-tech": [
+    1,
+    0,
+    0
+   ]
+  },
+  "brent-brennan-arizona": {
+   "dave-aranda": [
+    1,
+    0,
+    0
+   ],
+   "kenny-dillingham-arizona-state": [
+    2,
+    1,
+    0
+   ],
+   "kalani-sitake-byu": [
+    0,
+    3,
+    0
+   ],
+   "scott-satterfield-cincinnati": [
+    2,
+    0,
+    0
+   ],
+   "deion-sanders-colorado": [
+    1,
+    1,
+    0
+   ],
+   "willie-fritz-houston": [
+    1,
+    1,
+    0
+   ],
+   "jimmy-rogers-iowa-state": [
+    1,
+    0,
+    0
+   ],
+   "lance-leipold-kansas": [
+    1,
+    0,
+    0
+   ],
+   "collin-klein-kansas-state": [
+    1,
+    0,
+    0
+   ],
+   "sonny-dykes-tcu": [
+    1,
+    1,
+    0
+   ],
+   "joey-mcguire-texas-tech": [
+    0,
+    2,
+    0
+   ],
+   "morgan-scalley-utah": [
+    0,
+    1,
+    0
+   ],
+   "rich-rodriguez-west-virginia": [
+    1,
+    0,
+    0
+   ]
+  },
+  "kenny-dillingham-arizona-state": {
+   "dave-aranda": [
+    1,
+    1,
+    0
+   ],
+   "brent-brennan-arizona": [
+    1,
+    2,
+    0
+   ],
+   "kalani-sitake-byu": [
+    1,
+    1,
+    0
+   ],
+   "scott-satterfield-cincinnati": [
+    0,
+    1,
+    0
+   ],
+   "deion-sanders-colorado": [
+    2,
+    1,
+    0
+   ],
+   "willie-fritz-houston": [
+    0,
+    1,
+    0
+   ],
+   "lance-leipold-kansas": [
+    2,
+    0,
+    0
+   ],
+   "collin-klein-kansas-state": [
+    1,
+    0,
+    0
+   ],
+   "eric-morris-oklahoma-state": [
+    0,
+    1,
+    0
+   ],
+   "sonny-dykes-tcu": [
+    1,
+    0,
+    0
+   ],
+   "joey-mcguire-texas-tech": [
+    1,
+    2,
+    0
+   ],
+   "scott-frost-ucf": [
+    1,
+    0,
+    0
+   ],
+   "rich-rodriguez-west-virginia": [
+    1,
+    0,
+    0
+   ]
+  },
+  "kalani-sitake-byu": {
+   "dave-aranda": [
+    2,
+    1,
+    0
+   ],
+   "jeff-traylor": [
+    1,
+    0,
+    0
+   ],
+   "jeff-traylor-utsa": [
+    1,
+    0,
+    0
+   ],
+   "brent-brennan-arizona": [
+    3,
+    0,
+    0
+   ],
+   "kenny-dillingham-arizona-state": [
+    1,
+    1,
+    0
+   ],
+   "scott-satterfield-cincinnati": [
+    3,
+    0,
+    0
+   ],
+   "deion-sanders-colorado": [
+    2,
+    0,
+    0
+   ],
+   "willie-fritz-houston": [
+    1,
+    0,
+    0
+   ],
+   "jimmy-rogers-iowa-state": [
+    1,
+    0,
+    0
+   ],
+   "lance-leipold-kansas": [
+    1,
+    2,
+    0
+   ],
+   "sonny-dykes-tcu": [
+    2,
+    1,
+    0
+   ],
+   "joey-mcguire-texas-tech": [
+    1,
+    2,
+    0
+   ],
+   "scott-frost-ucf": [
+    1,
+    1,
+    0
+   ],
+   "morgan-scalley-utah": [
+    0,
+    1,
+    0
+   ],
+   "rich-rodriguez-west-virginia": [
+    1,
+    0,
+    0
+   ]
+  },
+  "scott-satterfield-cincinnati": {
+   "dave-aranda": [
+    1,
+    1,
+    0
+   ],
+   "brent-brennan-arizona": [
+    0,
+    2,
+    0
+   ],
+   "kenny-dillingham-arizona-state": [
+    1,
+    0,
+    0
+   ],
+   "kalani-sitake-byu": [
+    0,
+    3,
+    0
+   ],
+   "deion-sanders-colorado": [
+    1,
+    1,
+    0
+   ],
+   "willie-fritz-houston": [
+    1,
+    1,
+    0
+   ],
+   "jimmy-rogers-iowa-state": [
+    0,
+    1,
+    0
+   ],
+   "lance-leipold-kansas": [
+    1,
+    1,
+    0
+   ],
+   "collin-klein-kansas-state": [
+    1,
+    0,
+    0
+   ],
+   "sonny-dykes-tcu": [
+    0,
+    2,
+    0
+   ],
+   "joey-mcguire-texas-tech": [
+    1,
+    1,
+    0
+   ],
+   "scott-frost-ucf": [
+    1,
+    0,
+    0
+   ],
+   "morgan-scalley-utah": [
+    0,
+    1,
+    0
+   ],
+   "rich-rodriguez-west-virginia": [
+    0,
+    1,
+    0
+   ]
+  },
+  "deion-sanders-colorado": {
+   "dave-aranda": [
+    1,
+    1,
+    0
+   ],
+   "brent-brennan-arizona": [
+    1,
+    1,
+    0
+   ],
+   "kenny-dillingham-arizona-state": [
+    1,
+    2,
+    0
+   ],
+   "kalani-sitake-byu": [
+    0,
+    2,
+    0
+   ],
+   "scott-satterfield-cincinnati": [
+    1,
+    1,
+    0
+   ],
+   "willie-fritz-houston": [
+    1,
+    1,
+    0
+   ],
+   "lance-leipold-kansas": [
+    0,
+    1,
+    0
+   ],
+   "collin-klein-kansas-state": [
+    1,
+    0,
+    0
+   ],
+   "eric-morris-oklahoma-state": [
+    0,
+    1,
+    0
+   ],
+   "sonny-dykes-tcu": [
+    1,
+    1,
+    0
+   ],
+   "joey-mcguire-texas-tech": [
+    1,
+    1,
+    0
+   ],
+   "scott-frost-ucf": [
+    1,
+    0,
+    0
+   ],
+   "morgan-scalley-utah": [
+    0,
+    1,
+    0
+   ],
+   "rich-rodriguez-west-virginia": [
+    0,
+    1,
+    0
+   ]
+  },
+  "willie-fritz-houston": {
+   "dave-aranda": [
+    1,
+    1,
+    0
+   ],
+   "brent-brennan-arizona": [
+    1,
+    1,
+    0
+   ],
+   "kenny-dillingham-arizona-state": [
+    1,
+    0,
+    0
+   ],
+   "kalani-sitake-byu": [
+    0,
+    1,
+    0
+   ],
+   "scott-satterfield-cincinnati": [
+    1,
+    1,
+    0
+   ],
+   "deion-sanders-colorado": [
+    1,
+    1,
+    0
+   ],
+   "lance-leipold-kansas": [
+    0,
+    1,
+    0
+   ],
+   "collin-klein-kansas-state": [
+    1,
+    0,
+    0
+   ],
+   "eric-morris-oklahoma-state": [
+    1,
+    0,
+    0
+   ],
+   "sonny-dykes-tcu": [
+    1,
+    1,
+    0
+   ],
+   "joey-mcguire-texas-tech": [
+    0,
+    2,
+    0
+   ],
+   "scott-frost-ucf": [
+    2,
+    0,
+    0
+   ],
+   "morgan-scalley-utah": [
+    0,
+    1,
+    0
+   ],
+   "rich-rodriguez-west-virginia": [
+    1,
+    1,
+    0
+   ]
+  },
+  "jimmy-rogers-iowa-state": {
+   "brent-brennan-arizona": [
+    0,
+    1,
+    0
+   ],
+   "kalani-sitake-byu": [
+    0,
+    1,
+    0
+   ],
+   "scott-satterfield-cincinnati": [
+    1,
+    0,
+    0
+   ],
+   "collin-klein-kansas-state": [
+    1,
+    0,
+    0
+   ],
+   "eric-morris-oklahoma-state": [
+    1,
+    0,
+    0
+   ],
+   "scott-frost-ucf": [
+    0,
+    1,
+    0
+   ],
+   "morgan-scalley-utah": [
+    0,
+    1,
+    0
+   ],
+   "rich-rodriguez-west-virginia": [
+    1,
+    0,
+    0
+   ]
+  },
+  "lance-leipold-kansas": {
+   "dave-aranda": [
+    1,
+    3,
+    0
+   ],
+   "brent-brennan-arizona": [
+    0,
+    1,
+    0
+   ],
+   "kenny-dillingham-arizona-state": [
+    0,
+    2,
+    0
+   ],
+   "kalani-sitake-byu": [
+    2,
+    1,
+    0
+   ],
+   "scott-satterfield-cincinnati": [
+    1,
+    1,
+    0
+   ],
+   "deion-sanders-colorado": [
+    1,
+    0,
+    0
+   ],
+   "willie-fritz-houston": [
+    1,
+    0,
+    0
+   ],
+   "collin-klein-kansas-state": [
+    0,
+    1,
+    0
+   ],
+   "eric-morris-oklahoma-state": [
+    0,
+    1,
+    0
+   ],
+   "sonny-dykes-tcu": [
+    0,
+    3,
+    0
+   ],
+   "joey-mcguire-texas-tech": [
+    0,
+    3,
+    0
+   ],
+   "scott-frost-ucf": [
+    1,
+    1,
+    0
+   ],
+   "morgan-scalley-utah": [
+    0,
+    1,
+    0
+   ],
+   "rich-rodriguez-west-virginia": [
+    2,
+    0,
+    0
+   ]
+  },
+  "collin-klein-kansas-state": {
+   "brent-brennan-arizona": [
+    0,
+    1,
+    0
+   ],
+   "kenny-dillingham-arizona-state": [
+    0,
+    1,
+    0
+   ],
+   "scott-satterfield-cincinnati": [
+    0,
+    1,
+    0
+   ],
+   "deion-sanders-colorado": [
+    0,
+    1,
+    0
+   ],
+   "willie-fritz-houston": [
+    0,
+    1,
+    0
+   ],
+   "jimmy-rogers-iowa-state": [
+    0,
+    1,
+    0
+   ],
+   "lance-leipold-kansas": [
+    1,
+    0,
+    0
+   ],
+   "eric-morris-oklahoma-state": [
+    0,
+    1,
+    0
+   ],
+   "sonny-dykes-tcu": [
+    0,
+    1,
+    0
+   ]
+  },
+  "eric-morris-oklahoma-state": {
+   "kenny-dillingham-arizona-state": [
+    1,
+    0,
+    0
+   ],
+   "deion-sanders-colorado": [
+    1,
+    0,
+    0
+   ],
+   "willie-fritz-houston": [
+    0,
+    1,
+    0
+   ],
+   "jimmy-rogers-iowa-state": [
+    0,
+    1,
+    0
+   ],
+   "lance-leipold-kansas": [
+    1,
+    0,
+    0
+   ],
+   "collin-klein-kansas-state": [
+    1,
+    0,
+    0
+   ],
+   "joey-mcguire-texas-tech": [
+    0,
+    1,
+    0
+   ],
+   "scott-frost-ucf": [
+    1,
+    0,
+    0
+   ],
+   "rich-rodriguez-west-virginia": [
+    1,
+    0,
+    0
+   ]
+  },
+  "sonny-dykes-tcu": {
+   "dave-aranda": [
+    4,
+    1,
+    0
+   ],
+   "brent-brennan-arizona": [
+    1,
+    1,
+    0
+   ],
+   "kenny-dillingham-arizona-state": [
+    0,
+    1,
+    0
+   ],
+   "kalani-sitake-byu": [
+    1,
+    2,
+    0
+   ],
+   "scott-satterfield-cincinnati": [
+    2,
+    0,
+    0
+   ],
+   "deion-sanders-colorado": [
+    1,
+    1,
+    0
+   ],
+   "willie-fritz-houston": [
+    1,
+    1,
+    0
+   ],
+   "lance-leipold-kansas": [
+    3,
+    0,
+    0
+   ],
+   "collin-klein-kansas-state": [
+    1,
+    0,
+    0
+   ],
+   "joey-mcguire-texas-tech": [
+    2,
+    1,
+    0
+   ],
+   "scott-frost-ucf": [
+    0,
+    1,
+    0
+   ],
+   "morgan-scalley-utah": [
+    0,
+    1,
+    0
+   ],
+   "rich-rodriguez-west-virginia": [
+    1,
+    1,
+    0
+   ]
+  },
+  "joey-mcguire-texas-tech": {
+   "dave-aranda": [
+    1,
+    2,
+    0
+   ],
+   "brent-brennan-arizona": [
+    2,
+    0,
+    0
+   ],
+   "kenny-dillingham-arizona-state": [
+    2,
+    1,
+    0
+   ],
+   "kalani-sitake-byu": [
+    2,
+    1,
+    0
+   ],
+   "scott-satterfield-cincinnati": [
+    1,
+    1,
+    0
+   ],
+   "deion-sanders-colorado": [
+    1,
+    1,
+    0
+   ],
+   "willie-fritz-houston": [
+    2,
+    0,
+    0
+   ],
+   "lance-leipold-kansas": [
+    3,
+    0,
+    0
+   ],
+   "eric-morris-oklahoma-state": [
+    1,
+    0,
+    0
+   ],
+   "sonny-dykes-tcu": [
+    1,
+    2,
+    0
+   ],
+   "scott-frost-ucf": [
+    1,
+    0,
+    0
+   ],
+   "morgan-scalley-utah": [
+    0,
+    1,
+    0
+   ],
+   "rich-rodriguez-west-virginia": [
+    2,
+    0,
+    0
+   ]
+  },
+  "scott-frost-ucf": {
+   "dave-aranda": [
+    0,
+    1,
+    0
+   ],
+   "kenny-dillingham-arizona-state": [
+    0,
+    1,
+    0
+   ],
+   "kalani-sitake-byu": [
+    1,
+    1,
+    0
+   ],
+   "scott-satterfield-cincinnati": [
+    0,
+    1,
+    0
+   ],
+   "deion-sanders-colorado": [
+    0,
+    1,
+    0
+   ],
+   "willie-fritz-houston": [
+    0,
+    2,
+    0
+   ],
+   "jimmy-rogers-iowa-state": [
+    1,
+    0,
+    0
+   ],
+   "lance-leipold-kansas": [
+    1,
+    1,
+    0
+   ],
+   "eric-morris-oklahoma-state": [
+    0,
+    1,
+    0
+   ],
+   "sonny-dykes-tcu": [
+    1,
+    0,
+    0
+   ],
+   "joey-mcguire-texas-tech": [
+    0,
+    1,
+    0
+   ],
+   "rich-rodriguez-west-virginia": [
+    1,
+    0,
+    0
+   ]
+  },
+  "morgan-scalley-utah": {
+   "brent-brennan-arizona": [
+    1,
+    0,
+    0
+   ],
+   "kalani-sitake-byu": [
+    1,
+    0,
+    0
+   ],
+   "scott-satterfield-cincinnati": [
+    1,
+    0,
+    0
+   ],
+   "deion-sanders-colorado": [
+    1,
+    0,
+    0
+   ],
+   "willie-fritz-houston": [
+    1,
+    0,
+    0
+   ],
+   "jimmy-rogers-iowa-state": [
+    1,
+    0,
+    0
+   ],
+   "lance-leipold-kansas": [
+    1,
+    0,
+    0
+   ],
+   "sonny-dykes-tcu": [
+    1,
+    0,
+    0
+   ],
+   "joey-mcguire-texas-tech": [
+    1,
+    0,
+    0
+   ],
+   "rich-rodriguez-west-virginia": [
+    1,
+    0,
+    0
+   ]
+  },
+  "rich-rodriguez-west-virginia": {
+   "brent-brennan-arizona": [
+    0,
+    1,
+    0
+   ],
+   "kenny-dillingham-arizona-state": [
+    0,
+    1,
+    0
+   ],
+   "kalani-sitake-byu": [
+    0,
+    1,
+    0
+   ],
+   "scott-satterfield-cincinnati": [
+    1,
+    0,
+    0
+   ],
+   "deion-sanders-colorado": [
+    1,
+    0,
+    0
+   ],
+   "willie-fritz-houston": [
+    1,
+    1,
+    0
+   ],
+   "jimmy-rogers-iowa-state": [
+    0,
+    1,
+    0
+   ],
+   "lance-leipold-kansas": [
+    0,
+    2,
+    0
+   ],
+   "eric-morris-oklahoma-state": [
+    0,
+    1,
+    0
+   ],
+   "sonny-dykes-tcu": [
+    1,
+    1,
+    0
+   ],
+   "joey-mcguire-texas-tech": [
+    0,
+    2,
+    0
+   ],
+   "scott-frost-ucf": [
+    0,
+    1,
+    0
+   ],
+   "morgan-scalley-utah": [
+    0,
+    1,
+    0
+   ]
+  },
+  "alex-golesh-auburn": {
+   "dave-aranda": [
+    1,
+    0,
+    0
+   ]
+  },
+  "tremaine-jackson-prairie-view-a-and-m": {
+   "dave-aranda": [
+    0,
+    1,
+    0
+   ]
+  },
+  "sonny-cumbie-louisiana-tech": {
+   "dave-aranda": [
+    0,
+    1,
+    0
+   ],
+   "jeff-traylor": [
+    0,
+    1,
+    0
+   ],
+   "jeff-traylor-utsa": [
+    0,
+    1,
+    0
+   ]
   }
  }
 }
