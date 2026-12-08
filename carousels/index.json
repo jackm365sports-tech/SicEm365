@@ -6,9 +6,9 @@
    "tag": 56124
   },
   "12-7-2026": {
-   "name": "Photo Gallery: 12-7-2026 Carousel 1",
+   "name": "Photo Gallery: 12-7-2026 Carousel",
    "seen": "2026-12-08",
-   "tag": 56140
+   "tag": 56141
   }
  },
  "galleryTags": {
@@ -35,7 +35,11 @@
   "56140": {
    "name": "Photo Gallery: 12-7-2026 Carousel 1",
    "seen": "2026-12-08"
+  },
+  "56141": {
+   "name": "Photo Gallery: 12-7-2026 Carousel",
+   "seen": "2026-12-08"
   }
  },
- "lastTag": 56140
+ "lastTag": 56142
 }
