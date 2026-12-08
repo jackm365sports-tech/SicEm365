@@ -131,7 +131,7 @@ html, body { margin: 0; }
   The gold tag on a coach's card shows the Tenure column (blank = "Career").
 
   Example:
-    <iframe src="https://jackm365sports-tech.github.io/SicEm365/baylor-head-to-head-20.html?a=dave-aranda&b=jeff-traylor"
+    <iframe src="https://jackm365sports-tech.github.io/SicEm365/baylor-head-to-head-21.html?a=dave-aranda&b=jeff-traylor"
             style="width:100%;aspect-ratio:2/1;border:0" title="Head-to-Head"></iframe>
 -->
 <div class="s365 s365--card" id="h2h">
@@ -148,7 +148,7 @@ html, body { margin: 0; }
 (() => {
 // ---- Settings ----------------------------------------------------------
 // Increase the build number every time this file changes.
-const APP_BUILD = '1.0.20';
+const APP_BUILD = '1.0.21';
 // "Head to Head" tab of the portal tracker sheet, published to the web as CSV.
 const SHEET_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSLYutPLmXzuAGDxJrLFkQARiYvIVZgVShebS7htpENK4XRKxPNQ0cXOwM5nWqIYhcwBRCTsBiyHeOl/pub?single=true&output=csv&gid=3';
 const ESPN_STATS = id => `https://site.web.api.espn.com/apis/common/v3/sports/football/college-football/athletes/${id}/stats`;
@@ -301,7 +301,9 @@ function card(p, spanLabel, teamLine, side) {
   let style = '';
   if (!blank(p.Team)) {
     const s = S365.slug(p.Team), key = S365.logoAlias[s] || s, c = COLORS[key], tc = c && (c.primary || c);
-    style = ` style="--logo:url('${esc(S365.logoUrl(p.Team))}')${tc ? ';--tc:' + esc(tc) : ''}"`;
+    // Large logo (logos/hd) for the background; the regular one if a school has no large file.
+    const hd = S365.paths.logos + 'hd/' + key + '.png';
+    style = ` style="--logo:url('${esc(hd)}')${tc ? ';--tc:' + esc(tc) : ''}" data-logo="${esc(S365.logoUrl(p.Team))}" data-hd="${esc(hd)}"`;
   }
   return `<div class="hh-card side-${side}"${style}>${photoHtml(p)}
     <div class="hh-name">${esc(p.Name)}</div>
@@ -473,6 +475,11 @@ async function render(rows) {
   if (!html) return S365.status(body, 'empty', 'No stats found for these two yet.');
   const vars = esc(themeVars('a', theme(a)) + ';' + themeVars('b', theme(b)));
   body.innerHTML = `<div class="hh" style="${vars}">${card(a, sa, ta, 'a')}<div class="hh-rows">${html}</div>${card(b, sb, tb, 'b')}</div>`;
+  body.querySelectorAll('.hh-card[data-hd]').forEach(c => {
+    const img = new Image();
+    img.onerror = () => c.style.setProperty('--logo', `url('${c.dataset.logo}')`);
+    img.src = c.dataset.hd;
+  });
 }
 
 // ---- Data --------------------------------------------------------------
