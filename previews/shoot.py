@@ -1,6 +1,6 @@
 import asyncio
 from playwright.async_api import async_playwright
-BASE = 'https://jackm365sports-tech.github.io/SicEm365/baylor-head-to-head-21.html'
+BASE = 'https://jackm365sports-tech.github.io/SicEm365/baylor-head-to-head-22.html'
 CASES = [('dykes-vs-aranda', '?a=sonny-dykes-tcu&b=dave-aranda')]
 WIDTHS = [('desktop', 720), ('phone', 390)]
 async def main():
