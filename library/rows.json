@@ -1,0 +1,1161 @@
+{
+ "players": [
+  {
+   "name": "Kyler Jordan",
+   "team": "Baylor",
+   "pos": "DE",
+   "espn": "4782658",
+   "why": "Baylor 2026"
+  },
+  {
+   "name": "Jamaal Whyce",
+   "team": "Baylor",
+   "pos": "DL",
+   "espn": "4808747",
+   "why": "Baylor 2026"
+  },
+  {
+   "name": "Colby McCalister",
+   "team": "Baylor",
+   "pos": "S",
+   "espn": "4816073",
+   "why": "Baylor 2026"
+  },
+  {
+   "name": "Devin Turner",
+   "team": "Baylor",
+   "pos": "S",
+   "espn": "4833373",
+   "why": "Baylor 2026"
+  },
+  {
+   "name": "Reggie Bush",
+   "team": "Baylor",
+   "pos": "CB",
+   "espn": "4877626",
+   "why": "Baylor 2026"
+  },
+  {
+   "name": "Kamren Washington",
+   "team": "Baylor",
+   "pos": "DL",
+   "espn": "4879531",
+   "why": "Baylor 2026"
+  },
+  {
+   "name": "Jayden McGowan",
+   "team": "Baylor",
+   "pos": "WR",
+   "espn": "4883774",
+   "why": "Baylor 2026"
+  },
+  {
+   "name": "Gavin Freeman",
+   "team": "Baylor",
+   "pos": "WR",
+   "espn": "4896289",
+   "why": "Baylor 2026"
+  },
+  {
+   "name": "Louis Brown",
+   "team": "Baylor",
+   "pos": "WR",
+   "espn": "4896389",
+   "why": "Baylor 2026"
+  },
+  {
+   "name": "Hawkins Polley",
+   "team": "Baylor",
+   "pos": "TE",
+   "espn": "4910222",
+   "why": "Baylor 2026"
+  },
+  {
+   "name": "Devonte Tezino",
+   "team": "Baylor",
+   "pos": "DL",
+   "espn": "4912039",
+   "why": "Baylor 2026"
+  },
+  {
+   "name": "Tyler Turner",
+   "team": "Baylor",
+   "pos": "S",
+   "espn": "4914227",
+   "why": "Baylor 2026"
+  },
+  {
+   "name": "Micah Gifford",
+   "team": "Baylor",
+   "pos": "S",
+   "espn": "4917621",
+   "why": "Baylor 2026"
+  },
+  {
+   "name": "Matthew Klopfenstein",
+   "team": "Baylor",
+   "pos": "TE",
+   "espn": "4921305",
+   "why": "Baylor 2026"
+  },
+  {
+   "name": "Dawson Pendergrass",
+   "team": "Baylor",
+   "pos": "RB",
+   "espn": "4921517",
+   "why": "Baylor 2026"
+  },
+  {
+   "name": "Trent Thomas",
+   "team": "Baylor",
+   "pos": "DE",
+   "espn": "5076050",
+   "why": "Baylor 2026"
+  },
+  {
+   "name": "Levar Thornton Jr.",
+   "team": "Baylor",
+   "pos": "CB",
+   "espn": "5078158",
+   "why": "Baylor 2026"
+  },
+  {
+   "name": "Palmer Williams",
+   "team": "Baylor",
+   "pos": "P",
+   "espn": "5078459",
+   "why": "Baylor 2026"
+  },
+  {
+   "name": "Nate Kibble",
+   "team": "Baylor",
+   "pos": "OL",
+   "espn": "5079553",
+   "why": "Baylor 2026"
+  },
+  {
+   "name": "D.J. Lagway",
+   "team": "Baylor",
+   "pos": "QB",
+   "espn": "5079555",
+   "why": "Baylor 2026"
+  },
+  {
+   "name": "Drelon Miller",
+   "team": "Baylor",
+   "pos": "WR",
+   "espn": "5079612",
+   "why": "Baylor 2026"
+  },
+  {
+   "name": "Jadon Porter",
+   "team": "Baylor",
+   "pos": "WR",
+   "espn": "5079627",
+   "why": "Baylor 2026"
+  },
+  {
+   "name": "Ryan Davis",
+   "team": "Baylor",
+   "pos": "DE",
+   "espn": "5084043",
+   "why": "Baylor 2026"
+  },
+  {
+   "name": "Hosea Wheeler",
+   "team": "Baylor",
+   "pos": "DL",
+   "espn": "5085436",
+   "why": "Baylor 2026"
+  },
+  {
+   "name": "Garrick Ponder",
+   "team": "Baylor",
+   "pos": "DE",
+   "espn": "5093198",
+   "why": "Baylor 2026"
+  },
+  {
+   "name": "Tony Livingston",
+   "team": "Baylor",
+   "pos": "TE",
+   "espn": "5121893",
+   "why": "Baylor 2026"
+  },
+  {
+   "name": "Koltin Sieracki",
+   "team": "Baylor",
+   "pos": "OL",
+   "espn": "5125717",
+   "why": "Baylor 2026"
+  },
+  {
+   "name": "Nate Bennett",
+   "team": "Baylor",
+   "pos": "QB",
+   "espn": "5145459",
+   "why": "Baylor 2026"
+  },
+  {
+   "name": "Devon Jordan",
+   "team": "Baylor",
+   "pos": "CB",
+   "espn": "5147178",
+   "why": "Baylor 2026"
+  },
+  {
+   "name": "Kyland Reed",
+   "team": "Baylor",
+   "pos": "LB",
+   "espn": "5149009",
+   "why": "Baylor 2026"
+  },
+  {
+   "name": "Daniel Cobbs",
+   "team": "Baylor",
+   "pos": "S",
+   "espn": "5151076",
+   "why": "Baylor 2026"
+  },
+  {
+   "name": "Anthony Crenshaw",
+   "team": "Baylor",
+   "pos": "LB",
+   "espn": "5153853",
+   "why": "Baylor 2026"
+  },
+  {
+   "name": "Kyler Beaty",
+   "team": "Baylor",
+   "pos": "CB",
+   "espn": "5156852",
+   "why": "Baylor 2026"
+  },
+  {
+   "name": "London Smith",
+   "team": "Baylor",
+   "pos": "WR",
+   "espn": "5159048",
+   "why": "Baylor 2026"
+  },
+  {
+   "name": "Ryelan Morris",
+   "team": "Baylor",
+   "pos": "RB",
+   "espn": "5159106",
+   "why": "Baylor 2026"
+  },
+  {
+   "name": "JJ Shelton",
+   "team": "Baylor",
+   "pos": "LB",
+   "espn": "5167190",
+   "why": "Baylor 2026"
+  },
+  {
+   "name": "Jackson Blackwell",
+   "team": "Baylor",
+   "pos": "DL",
+   "espn": "5205092",
+   "why": "Baylor 2026"
+  },
+  {
+   "name": "Leo Almanza Jr.",
+   "team": "Baylor",
+   "pos": "S",
+   "espn": "5207617",
+   "why": "Baylor 2026"
+  },
+  {
+   "name": "Bo Onu",
+   "team": "Baylor",
+   "pos": "S",
+   "espn": "5207658",
+   "why": "Baylor 2026"
+  },
+  {
+   "name": "Kaleb Burns",
+   "team": "Baylor",
+   "pos": "LB",
+   "espn": "5207942",
+   "why": "Baylor 2026"
+  },
+  {
+   "name": "Edward Griffin",
+   "team": "Baylor",
+   "pos": "QB",
+   "espn": "5213685",
+   "why": "Baylor 2026"
+  },
+  {
+   "name": "Travion Barnes",
+   "team": "Baylor",
+   "pos": "LB",
+   "espn": "5219851",
+   "why": "Baylor 2026"
+  },
+  {
+   "name": "Rhett Armstrong",
+   "team": "Baylor",
+   "pos": "PK",
+   "espn": "5222130",
+   "why": "Baylor 2026"
+  },
+  {
+   "name": "DeBraun Hampton",
+   "team": "Baylor",
+   "pos": "WR",
+   "espn": "5222227",
+   "why": "Baylor 2026"
+  },
+  {
+   "name": "Parker Almanza",
+   "team": "Baylor",
+   "pos": "TE",
+   "espn": "5268748",
+   "why": "Baylor 2026"
+  },
+  {
+   "name": "Jordan Davis",
+   "team": "Baylor",
+   "pos": "S",
+   "espn": "5268931",
+   "why": "Baylor 2026"
+  },
+  {
+   "name": "Jae'Lin Battle",
+   "team": "Baylor",
+   "pos": "DL",
+   "espn": "5268983",
+   "why": "Baylor 2026"
+  },
+  {
+   "name": "HD Davis",
+   "team": "Baylor",
+   "pos": "RB",
+   "espn": "5291009",
+   "why": "Baylor 2026"
+  },
+  {
+   "name": "Zavion Hardy",
+   "team": "Baylor",
+   "pos": "DE",
+   "espn": "5294283",
+   "why": "Baylor 2026"
+  },
+  {
+   "name": "Stilton McKelvey",
+   "team": "Baylor",
+   "pos": "CB",
+   "espn": "5295463",
+   "why": "Baylor 2026"
+  },
+  {
+   "name": "Caden Knighten",
+   "team": "Baylor",
+   "pos": "RB",
+   "espn": "5295723",
+   "why": "Baylor 2026"
+  },
+  {
+   "name": "Michael Turner",
+   "team": "Baylor",
+   "pos": "RB",
+   "espn": "5295724",
+   "why": "Baylor 2026"
+  },
+  {
+   "name": "Taz Williams Jr.",
+   "team": "Baylor",
+   "pos": "WR",
+   "espn": "5295733",
+   "why": "Baylor 2026"
+  },
+  {
+   "name": "Jordan Mack",
+   "team": "Baylor",
+   "pos": "DE",
+   "espn": "5295766",
+   "why": "Baylor 2026"
+  },
+  {
+   "name": "Kedrick Walker",
+   "team": "Baylor",
+   "pos": "LB",
+   "espn": "5295775",
+   "why": "Baylor 2026"
+  },
+  {
+   "name": "Traevon Mitchell",
+   "team": "Baylor",
+   "pos": "DL",
+   "espn": "5296021",
+   "why": "Baylor 2026"
+  },
+  {
+   "name": "Kaleb Arterberry",
+   "team": "Baylor",
+   "pos": "LB",
+   "espn": "5393027",
+   "why": "Baylor 2026"
+  },
+  {
+   "name": "Drew Mestemaker",
+   "team": "Oklahoma State",
+   "pos": "QB",
+   "espn": "5219834",
+   "why": "Big 12 leader (passing YDS)"
+  },
+  {
+   "name": "Noah Fifita",
+   "team": "Arizona",
+   "pos": "QB",
+   "espn": "4801717",
+   "why": "Big 12 leader (passing YDS)"
+  },
+  {
+   "name": "Devon Dampier",
+   "team": "Utah",
+   "pos": "QB",
+   "espn": "5105849",
+   "why": "Big 12 leader (passing YDS)"
+  },
+  {
+   "name": "Jaden Craig",
+   "team": "TCU",
+   "pos": "QB",
+   "espn": "5083569",
+   "why": "Big 12 leader (passing YDS)"
+  },
+  {
+   "name": "Bear Bachmeier",
+   "team": "BYU",
+   "pos": "QB",
+   "espn": "5141367",
+   "why": "Big 12 leader (passing YDS)"
+  },
+  {
+   "name": "Aiden Flora",
+   "team": "Iowa State",
+   "pos": "RB",
+   "espn": "5219258",
+   "why": "Big 12 leader (rushing YDS)"
+  },
+  {
+   "name": "Caleb Hawkins",
+   "team": "Oklahoma State",
+   "pos": "RB",
+   "espn": "5258016",
+   "why": "Big 12 leader (rushing YDS)"
+  },
+  {
+   "name": "Cam Cook",
+   "team": "West Virginia",
+   "pos": "RB",
+   "espn": "4918103",
+   "why": "Big 12 leader (rushing YDS)"
+  },
+  {
+   "name": "J'Koby Williams",
+   "team": "Texas Tech",
+   "pos": "RB",
+   "espn": "5086393",
+   "why": "Big 12 leader (rushing YDS)"
+  },
+  {
+   "name": "Cole Tabb",
+   "team": "Cincinnati",
+   "pos": "RB",
+   "espn": "5107875",
+   "why": "Big 12 leader (rushing YDS)"
+  },
+  {
+   "name": "Reed Harris",
+   "team": "Arizona State",
+   "pos": "WR",
+   "espn": "5031157",
+   "why": "Big 12 leader (receiving YDS)"
+  },
+  {
+   "name": "Braden Pegan",
+   "team": "Utah",
+   "pos": "WR",
+   "espn": "4869422",
+   "why": "Big 12 leader (receiving YDS)"
+  },
+  {
+   "name": "Joseph Williams",
+   "team": "Colorado",
+   "pos": "WR",
+   "espn": "5189530",
+   "why": "Big 12 leader (receiving YDS)"
+  },
+  {
+   "name": "Isaiah Mizell",
+   "team": "Arizona",
+   "pos": "WR",
+   "espn": "5198318",
+   "why": "Big 12 leader (receiving YDS)"
+  },
+  {
+   "name": "Justin Bowick",
+   "team": "Oklahoma State",
+   "pos": "WR",
+   "espn": "5083747",
+   "why": "Big 12 leader (receiving YDS)"
+  },
+  {
+   "name": "Gideon Lampron",
+   "team": "Colorado",
+   "pos": "LB",
+   "espn": "5086986",
+   "why": "Big 12 leader (defensive TOT)"
+  },
+  {
+   "name": "Austin Romaine",
+   "team": "Texas Tech",
+   "pos": "LB",
+   "espn": "5084891",
+   "why": "Big 12 leader (defensive TOT)"
+  },
+  {
+   "name": "Owen Long",
+   "team": "Arizona State",
+   "pos": "LB",
+   "espn": "5219133",
+   "why": "Big 12 leader (defensive TOT)"
+  },
+  {
+   "name": "Sullivan Schlimgen",
+   "team": "Iowa State",
+   "pos": "LB",
+   "espn": "5264502",
+   "why": "Big 12 leader (defensive TOT)"
+  },
+  {
+   "name": "Ethan Wesloski",
+   "team": "Oklahoma State",
+   "pos": "LB",
+   "espn": "4912301",
+   "why": "Big 12 leader (defensive TOT)"
+  },
+  {
+   "name": "Anthony Holmes Jr.",
+   "team": "Texas Tech",
+   "pos": "DL",
+   "espn": "4702828",
+   "why": "Big 12 leader (defensive SACKS)"
+  },
+  {
+   "name": "Leroy Harris III",
+   "team": "Kansas",
+   "pos": "DE",
+   "espn": "5223986",
+   "why": "Big 12 leader (defensive SACKS)"
+  },
+  {
+   "name": "Koron Hayward",
+   "team": "TCU",
+   "pos": "LB",
+   "espn": "5084770",
+   "why": "Big 12 leader (defensive SACKS)"
+  },
+  {
+   "name": "Jalen Thompson",
+   "team": "Arizona State",
+   "pos": "DL",
+   "espn": "4870992",
+   "why": "Big 12 leader (defensive SACKS)"
+  },
+  {
+   "name": "Trey White",
+   "team": "Texas Tech",
+   "pos": "LB",
+   "espn": "4898201",
+   "why": "Big 12 leader (defensive SACKS)"
+  },
+  {
+   "name": "LaDainian Fields",
+   "team": "Oklahoma State",
+   "pos": "CB",
+   "espn": "5156853",
+   "why": "Big 12 leader (interceptions INT)"
+  },
+  {
+   "name": "John Curry",
+   "team": "Texas Tech",
+   "pos": "LB",
+   "espn": "4908551",
+   "why": "Big 12 leader (interceptions INT)"
+  },
+  {
+   "name": "Sam Keltner",
+   "team": "Oklahoma State",
+   "pos": "PK",
+   "espn": "5219233",
+   "why": "Big 12 leader (kicking FGM)"
+  },
+  {
+   "name": "Stone Harrington",
+   "team": "Texas Tech",
+   "pos": "PK",
+   "espn": "5103116",
+   "why": "Big 12 leader (kicking FGM)"
+  },
+  {
+   "name": "Carson Smith",
+   "team": "Arizona State",
+   "pos": "PK",
+   "espn": "4872845",
+   "why": "Big 12 leader (kicking FGM)"
+  },
+  {
+   "name": "Simon McClannan",
+   "team": "Kansas State",
+   "pos": "P",
+   "espn": "5092224",
+   "why": "Big 12 leader (punting YPP)"
+  },
+  {
+   "name": "Atticus Bertrams",
+   "team": "UCF",
+   "pos": "P",
+   "espn": "5160651",
+   "why": "Big 12 leader (punting YPP)"
+  },
+  {
+   "name": "Darian Mensah",
+   "team": "Miami",
+   "pos": "QB",
+   "espn": "5121169",
+   "why": "FBS leader (passing YDS)"
+  },
+  {
+   "name": "Caden Veltkamp",
+   "team": "Florida Atlantic",
+   "pos": "QB",
+   "espn": "4869991",
+   "why": "FBS leader (passing YDS)"
+  },
+  {
+   "name": "Kevin Jennings",
+   "team": "SMU",
+   "pos": "QB",
+   "espn": "5084084",
+   "why": "FBS leader (passing YDS)"
+  },
+  {
+   "name": "Marcus Stokes",
+   "team": "Memphis",
+   "pos": "QB",
+   "espn": "5165807",
+   "why": "FBS leader (passing YDS)"
+  },
+  {
+   "name": "Jayden Maiava",
+   "team": "USC",
+   "pos": "QB",
+   "espn": "4685454",
+   "why": "FBS leader (passing YDS)"
+  },
+  {
+   "name": "Sam Leavitt",
+   "team": "LSU",
+   "pos": "QB",
+   "espn": "5078810",
+   "why": "FBS leader (passing YDS)"
+  },
+  {
+   "name": "John Alan Richter",
+   "team": "Toledo",
+   "pos": "QB",
+   "espn": "5082330",
+   "why": "FBS leader (passing YDS)"
+  },
+  {
+   "name": "Jackson Gutierrez",
+   "team": "Navy",
+   "pos": "QB",
+   "espn": "5220473",
+   "why": "FBS leader (rushing YDS)"
+  },
+  {
+   "name": "Dylan Riley",
+   "team": "Boise State",
+   "pos": "RB",
+   "espn": "5146712",
+   "why": "FBS leader (rushing YDS)"
+  },
+  {
+   "name": "Nate Sheppard",
+   "team": "Duke",
+   "pos": "RB",
+   "espn": "5164332",
+   "why": "FBS leader (rushing YDS)"
+  },
+  {
+   "name": "Messiah Burch",
+   "team": "Buffalo",
+   "pos": "RB",
+   "espn": "5151369",
+   "why": "FBS leader (rushing YDS)"
+  },
+  {
+   "name": "Jahiem White",
+   "team": "North Texas",
+   "pos": "RB",
+   "espn": "4911971",
+   "why": "FBS leader (rushing YDS)"
+  },
+  {
+   "name": "Torrance Burgess Jr.",
+   "team": "Texas State",
+   "pos": "RB",
+   "espn": "5088888",
+   "why": "FBS leader (rushing YDS)"
+  },
+  {
+   "name": "Jaylin Carter",
+   "team": "Memphis",
+   "pos": "RB",
+   "espn": "5222671",
+   "why": "FBS leader (rushing YDS)"
+  },
+  {
+   "name": "Jeremiah Smith",
+   "team": "Ohio State",
+   "pos": "WR",
+   "espn": "5079720",
+   "why": "FBS leader (receiving YDS)"
+  },
+  {
+   "name": "Jesse Legree",
+   "team": "Oregon State",
+   "pos": "WR",
+   "espn": "5289510",
+   "why": "FBS leader (receiving YDS)"
+  },
+  {
+   "name": "Carlos Hernandez",
+   "team": "Wake Forest",
+   "pos": "WR",
+   "espn": "5153074",
+   "why": "FBS leader (receiving YDS)"
+  },
+  {
+   "name": "Charlie Becker",
+   "team": "Indiana",
+   "pos": "WR",
+   "espn": "5146735",
+   "why": "FBS leader (receiving YDS)"
+  },
+  {
+   "name": "Umari Hatcher",
+   "team": "Syracuse",
+   "pos": "WR",
+   "espn": "4691315",
+   "why": "FBS leader (receiving YDS)"
+  },
+  {
+   "name": "Isaiah Myers",
+   "team": "Missouri State",
+   "pos": "WR",
+   "espn": "5219476",
+   "why": "FBS leader (receiving YDS)"
+  },
+  {
+   "name": "Malachi Toney",
+   "team": "Miami",
+   "pos": "WR",
+   "espn": "5159175",
+   "why": "FBS leader (receiving YDS)"
+  },
+  {
+   "name": "Collin Dixon",
+   "team": "Illinois",
+   "pos": "WR",
+   "espn": "4923226",
+   "why": "FBS leader (receiving YDS)"
+  },
+  {
+   "name": "Rasean Jones",
+   "team": "Boise State",
+   "pos": "WR",
+   "espn": "5290573",
+   "why": "FBS leader (receiving YDS)"
+  },
+  {
+   "name": "Jared Lloyd",
+   "team": "Missouri State",
+   "pos": "LB",
+   "espn": "5085721",
+   "why": "FBS leader (defensive TOT)"
+  },
+  {
+   "name": "EJ Smith",
+   "team": "Nevada",
+   "pos": "LB",
+   "espn": "5296359",
+   "why": "FBS leader (defensive TOT)"
+  },
+  {
+   "name": "Marcellius Pulliam",
+   "team": "Coastal Carolina",
+   "pos": "LB",
+   "espn": "4918441",
+   "why": "FBS leader (defensive TOT)"
+  },
+  {
+   "name": "Curly Ordonez",
+   "team": "Temple",
+   "pos": "LB",
+   "espn": "5296366",
+   "why": "FBS leader (defensive TOT)"
+  },
+  {
+   "name": "Myles Bradley",
+   "team": "Bowling Green",
+   "pos": "DE",
+   "espn": "5093334",
+   "why": "FBS leader (defensive SACKS)"
+  },
+  {
+   "name": "Andrew Zock",
+   "team": "Toledo",
+   "pos": "DE",
+   "espn": "5224269",
+   "why": "FBS leader (defensive SACKS)"
+  },
+  {
+   "name": "Marlin Dean",
+   "team": "UAB",
+   "pos": "LB",
+   "espn": "5220652",
+   "why": "FBS leader (defensive SACKS)"
+  },
+  {
+   "name": "Alonzo Jackson Jr.",
+   "team": "Louisiana Tech",
+   "pos": "LB",
+   "espn": "5197102",
+   "why": "FBS leader (defensive SACKS)"
+  }
+ ],
+ "coaches": [
+  {
+   "name": "Brent Brennan",
+   "school": "Arizona",
+   "tenure": "Arizona, 2024\u201325",
+   "why": "Big 12 head coach",
+   "W": 13,
+   "L": 12,
+   "T": 0,
+   "CW": 8,
+   "CL": 10,
+   "BW": 0,
+   "CFP": 0,
+   "TEN": 0,
+   "S": 2
+  },
+  {
+   "name": "Kenny Dillingham",
+   "school": "Arizona State",
+   "tenure": "Arizona State, 2023\u201325",
+   "why": "Big 12 head coach",
+   "W": 22,
+   "L": 17,
+   "T": 0,
+   "CW": 16,
+   "CL": 12,
+   "BW": 0,
+   "CFP": 1,
+   "TEN": 1,
+   "S": 3
+  },
+  {
+   "name": "Kalani Sitake",
+   "school": "BYU",
+   "tenure": "BYU, 2016\u201325",
+   "why": "Big 12 head coach",
+   "W": 84,
+   "L": 45,
+   "T": 0,
+   "CW": 17,
+   "CL": 12,
+   "BW": 6,
+   "CFP": 0,
+   "TEN": 4,
+   "S": 10
+  },
+  {
+   "name": "Scott Satterfield",
+   "school": "Cincinnati",
+   "tenure": "Cincinnati, 2023\u201325",
+   "why": "Big 12 head coach",
+   "W": 15,
+   "L": 22,
+   "T": 0,
+   "CW": 9,
+   "CL": 18,
+   "BW": 0,
+   "CFP": 0,
+   "TEN": 0,
+   "S": 3
+  },
+  {
+   "name": "Deion Sanders",
+   "school": "Colorado",
+   "tenure": "Colorado, 2023\u201325",
+   "why": "Big 12 head coach",
+   "W": 16,
+   "L": 21,
+   "T": 0,
+   "CW": 9,
+   "CL": 18,
+   "BW": 0,
+   "CFP": 0,
+   "TEN": 0,
+   "S": 3
+  },
+  {
+   "name": "Willie Fritz",
+   "school": "Houston",
+   "tenure": "Houston, 2024\u201325",
+   "why": "Big 12 head coach",
+   "W": 14,
+   "L": 11,
+   "T": 0,
+   "CW": 9,
+   "CL": 9,
+   "BW": 1,
+   "CFP": 0,
+   "TEN": 1,
+   "S": 2
+  },
+  {
+   "name": "Lance Leipold",
+   "school": "Kansas",
+   "tenure": "Kansas, 2021\u201325",
+   "why": "Big 12 head coach",
+   "W": 27,
+   "L": 35,
+   "T": 0,
+   "CW": 16,
+   "CL": 29,
+   "BW": 1,
+   "CFP": 0,
+   "TEN": 0,
+   "S": 5
+  },
+  {
+   "name": "Sonny Dykes",
+   "school": "TCU",
+   "tenure": "TCU, 2022\u201325",
+   "why": "Big 12 head coach",
+   "W": 36,
+   "L": 17,
+   "T": 0,
+   "CW": 23,
+   "CL": 14,
+   "BW": 3,
+   "CFP": 1,
+   "TEN": 1,
+   "S": 4
+  },
+  {
+   "name": "Joey McGuire",
+   "school": "Texas Tech",
+   "tenure": "Texas Tech, 2022\u201325",
+   "why": "Big 12 head coach",
+   "W": 35,
+   "L": 18,
+   "T": 0,
+   "CW": 24,
+   "CL": 12,
+   "BW": 2,
+   "CFP": 1,
+   "TEN": 1,
+   "S": 4
+  },
+  {
+   "name": "Scott Frost",
+   "school": "UCF",
+   "tenure": "UCF, 2016\u201325",
+   "why": "Big 12 head coach",
+   "W": 24,
+   "L": 14,
+   "T": 0,
+   "CW": 15,
+   "CL": 11,
+   "BW": 1,
+   "CFP": 0,
+   "TEN": 1,
+   "S": 3
+  },
+  {
+   "name": "Morgan Scalley",
+   "school": "Utah",
+   "tenure": "Utah, 2025",
+   "why": "Big 12 head coach",
+   "W": 1,
+   "L": 0,
+   "T": 0,
+   "CW": 0,
+   "CL": 0,
+   "BW": 1,
+   "CFP": 0,
+   "TEN": 0,
+   "S": 1
+  },
+  {
+   "name": "Rich Rodriguez",
+   "school": "West Virginia",
+   "tenure": "West Virginia, 2001\u201325",
+   "why": "Big 12 head coach",
+   "W": 64,
+   "L": 34,
+   "T": 0,
+   "CW": 36,
+   "CL": 21,
+   "BW": 2,
+   "CFP": 0,
+   "TEN": 3,
+   "S": 8
+  },
+  {
+   "name": "Sonny Cumbie",
+   "school": "Louisiana Tech",
+   "tenure": "Louisiana Tech, 2022\u201325",
+   "why": "Baylor 2026 opponent's coach",
+   "W": 19,
+   "L": 31,
+   "T": 0,
+   "CW": 13,
+   "CL": 19,
+   "BW": 1,
+   "CFP": 0,
+   "TEN": 0,
+   "S": 4
+  },
+  {
+   "name": "Art Briles",
+   "school": "Baylor",
+   "tenure": "Baylor, 2008\u201315",
+   "why": "Former Baylor coach",
+   "W": 65,
+   "L": 37,
+   "T": 0,
+   "CW": 39,
+   "CL": 30,
+   "BW": 3,
+   "CFP": 0,
+   "TEN": 4,
+   "S": 8
+  },
+  {
+   "name": "Jim Grobe",
+   "school": "Baylor",
+   "tenure": "Baylor, 2016",
+   "why": "Former Baylor coach",
+   "W": 7,
+   "L": 6,
+   "T": 0,
+   "CW": 3,
+   "CL": 6,
+   "BW": 1,
+   "CFP": 0,
+   "TEN": 0,
+   "S": 1
+  },
+  {
+   "name": "Guy Morriss",
+   "school": "Baylor",
+   "tenure": "Baylor, 2003\u201307",
+   "why": "Former Baylor coach",
+   "W": 18,
+   "L": 40,
+   "T": 0,
+   "CW": 7,
+   "CL": 33,
+   "BW": 0,
+   "CFP": 0,
+   "TEN": 0,
+   "S": 5
+  },
+  {
+   "name": "Chuck Reedy",
+   "school": "Baylor",
+   "tenure": "Baylor, 1993\u201396",
+   "why": "Former Baylor coach",
+   "W": 23,
+   "L": 22,
+   "T": 0,
+   "CW": 13,
+   "CL": 16,
+   "BW": 0,
+   "CFP": 0,
+   "TEN": 0,
+   "S": 4
+  },
+  {
+   "name": "Matt Rhule",
+   "school": "Baylor",
+   "tenure": "Baylor, 2017\u201319",
+   "why": "Former Baylor coach",
+   "W": 19,
+   "L": 20,
+   "T": 0,
+   "CW": 13,
+   "CL": 15,
+   "BW": 1,
+   "CFP": 0,
+   "TEN": 1,
+   "S": 3
+  },
+  {
+   "name": "Dave Roberts",
+   "school": "Baylor",
+   "tenure": "Baylor, 1997\u201398",
+   "why": "Former Baylor coach",
+   "W": 4,
+   "L": 18,
+   "T": 0,
+   "CW": 2,
+   "CL": 14,
+   "BW": 0,
+   "CFP": 0,
+   "TEN": 0,
+   "S": 2
+  },
+  {
+   "name": "Kevin Steele",
+   "school": "Baylor",
+   "tenure": "Baylor, 1999\u20132002",
+   "why": "Former Baylor coach",
+   "W": 9,
+   "L": 36,
+   "T": 0,
+   "CW": 1,
+   "CL": 31,
+   "BW": 0,
+   "CFP": 0,
+   "TEN": 0,
+   "S": 4
+  },
+  {
+   "name": "Grant Teaff",
+   "school": "Baylor",
+   "tenure": "Baylor, 1972\u201392",
+   "why": "Former Baylor coach",
+   "W": 128,
+   "L": 105,
+   "T": 6,
+   "CW": 83,
+   "CL": 74,
+   "BW": 4,
+   "CFP": 0,
+   "TEN": 1,
+   "S": 21
+  }
+ ]
+}
