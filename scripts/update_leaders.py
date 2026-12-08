@@ -13,7 +13,7 @@ KEY = os.environ.get('CFBD_API_KEY') or sys.exit('CFBD_API_KEY is not set')
 OUT = 'leaders/football.json'
 NOW = datetime.now(timezone.utc)
 CURRENT = NOW.year if NOW.month >= 8 else NOW.year - 1
-FIRST = 2004
+FIRST = 2008   # CollegeFootballData's player stats are thin before this
 
 # (CFBD category, statType) -> our key
 TOTALS = {
@@ -61,7 +61,9 @@ for y in todo:
         try: v = float(r['stat'])
         except (TypeError, ValueError): continue
         p = players[(r.get('playerId'), r.get('team'))]
-        p[(r.get('category'), r.get('statType'))] = v
+        k = (r.get('category'), r.get('statType'))
+        # Regular season and bowl rows come separately: add them up (longest = the bigger one).
+        p[k] = max(p.get(k, 0), v) if k[1] == 'LONG' else p.get(k, 0) + v
         p['team'] = r.get('team')
     tg = {t: sum(sum(x) for x in recs.values()) for t, recs in fb['seasons'].get(str(y), {}).get('teams', {}).items()}
     best = {}
