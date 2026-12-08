@@ -4,7 +4,9 @@ Tenure "UTSA, 2020–26" -> UTSA, 2020 through 2026 ("2027–" runs to the curre
 Tenure "Career" -> every head-coaching season CollegeFootballData lists for that coach.
 First Game / Last Game (optional dates) trim the first / last season of a stint to the coach's own games
 (fired or hired mid-season).
-Uses conferences/football.json (team records by season). Writes conferences/coaches-football.json.
+Also: each pair of coaches' record against each other (games where both coached), in "h2h".
+Team schedules are cached in conferences/team-games.json (past seasons never change).
+Writes conferences/coaches-football.json.
 """
 import csv, io, json, os, re, sys, urllib.request, urllib.parse
 from datetime import datetime, timezone
@@ -53,30 +55,31 @@ def record(games, school):
         v = vs.setdefault(opp, [0, 0, 0]); v[0 if us > them else 1 if us < them else 2] += 1
     return vs
 
+GAMES_FILE = 'conferences/team-games.json'
+GAMES = json.load(open(GAMES_FILE)) if os.path.exists(GAMES_FILE) else {}
+KEEP = ('startDate', 'homeTeam', 'awayTeam', 'homePoints', 'awayPoints', 'homeConference', 'awayConference')
 def season_games(school, year):
-    return sorted((g for g in cfbd('/games', year=year, team=school, seasonType='both')
-                   if g.get('homePoints') is not None and g.get('awayPoints') is not None), key=lambda g: g.get('startDate') or '')
+    k = f'{school}|{year}'
+    if k not in GAMES or year >= CURRENT:
+        GAMES[k] = sorted(({f: g.get(f) for f in KEEP} for g in cfbd('/games', year=year, team=school, seasonType='both')
+                           if g.get('homePoints') is not None and g.get('awayPoints') is not None), key=lambda g: g.get('startDate') or '')
+    return GAMES[k]
 
-def by_dates(school, year, first, last):
-    """The sheet's First Game / Last Game dates cut a season down to the coach's own games."""
-    games = [g for g in season_games(school, year)
-             if (not first or (g.get('startDate') or '')[:10] >= first) and (not last or (g.get('startDate') or '')[:10] <= last)]
-    print(f'   {school} {year}: {len(games)} games between {first or "start"} and {last or "end"}')
-    return record(games, school)
-
-def partial(name, school, year):
-    """If CollegeFootballData shows the coach led only part of this season, his record in just his games; else None."""
+def coach_games(name, school, year, cut):
+    """The games this coach coached in one season: trimmed by the sheet's First/Last Game dates, or by
+    CollegeFootballData's games-coached count (first n, or last n if hired mid-season); otherwise all."""
+    games = season_games(school, year)
+    if cut:
+        first, last = cut
+        return [g for g in games if (not first or (g['startDate'] or '')[:10] >= first) and (not last or (g['startDate'] or '')[:10] <= last)]
     for c in coach_rows(name):
         for s in c.get('seasons', []):
             if s.get('school') != school or int(s.get('year', 0)) != year: continue
             n = s.get('games') or 0
-            games = season_games(school, year)
-            if not n or n >= len(games): return None
-            hire = (c.get('hireDate') or '')[:10]
-            mine = games[-n:] if hire and hire > f'{year}-08-01' else games[:n]   # hired mid-season -> his are the last n
-            print(f'   {name}: {school} {year} = {n} of {len(games)} games')
-            return record(mine, school)
-    return None
+            if n and n < len(games):
+                hire = (c.get('hireDate') or '')[:10]
+                return games[-n:] if hire and hire > f'{year}-08-01' else games[:n]
+    return games
 
 def tenure_seasons(tenure):
     m = re.match(r'^(.*?),\s*(\d{4})\s*[–-]\s*(\d{2,4})?\s*$', tenure)
@@ -86,7 +89,7 @@ def tenure_seasons(tenure):
     return [(m.group(1).strip(), y) for y in range(start, end + 1)]
 
 rows = [{k.strip(): (v or '').strip() for k, v in r.items() if k} for r in csv.DictReader(io.StringIO(get(SHEET_CSV)))]
-out = {}
+out = {}; coached = {}
 for row in rows:
     if not row.get('Type', '').lower().startswith('coach'): continue
     tenure = row.get('Tenure', '')
@@ -108,17 +111,32 @@ for row in rows:
         if ss and (r.get('First Game') or r.get('Last Game')):
             if r.get('First Game'): cuts.setdefault(ss[0], [None, None])[0] = iso(r['First Game'])
             if r.get('Last Game'): cuts.setdefault(ss[-1], [None, None])[1] = iso(r['Last Game'])
-    vs = {}
+    vs = {}; mine = {}
     for school, y in seasons:
-        rec = by_dates(school, y, *cuts[(school, y)]) if (school, y) in cuts else partial(row['Name'], school, y)
-        if rec is None:
-            rec = fb['seasons'].get(str(y), {}).get('teams', {}).get(school, {})
-        for conf, (w, l, t) in rec.items():
+        games = coach_games(row['Name'], school, y, cuts.get((school, y)))
+        for conf, (w, l, t) in record(games, school).items():
             v = vs.setdefault(conf, [0, 0, 0]); v[0] += w; v[1] += l; v[2] += t
+        for g in games:
+            home = g['homeTeam'] == school
+            us, them = (g['homePoints'], g['awayPoints']) if home else (g['awayPoints'], g['homePoints'])
+            mine[((g['startDate'] or '')[:10], g['homeTeam'], g['awayTeam'])] = (school, 1 if us > them else -1 if us < them else 0)
+    coached[row['ID']] = mine
     out[row['ID']] = {'name': row['Name'], 'seasons': [[s, y] for s, y in seasons],
                       'vs': dict(sorted(vs.items(), key=lambda kv: -(kv[1][0] + kv[1][1] + kv[1][2])))}
     tot = [sum(v[i] for v in vs.values()) for i in range(3)]
     trim = ', '.join(f'{s} {y}: {a or "start"} to {b or "end"}' for (s, y), (a, b) in cuts.items())
     print(row['ID'], f'{len(seasons)} seasons', 'total %d-%d-%d' % tuple(tot), f'(trimmed {trim})' if trim else '')
-json.dump({'updated': NOW.strftime('%Y-%m-%dT%H:%MZ'), 'names': fb['names'], 'coaches': out},
+# Head-to-head: games both coaches coached, on opposite sidelines.
+h2h = {}
+for a, ga in coached.items():
+    for b, gb in coached.items():
+        if a == b or out[a]['name'] == out[b]['name']: continue   # same coach (Career row vs. job row)
+        rec = [0, 0, 0]
+        for k, (school, r) in ga.items():
+            if k in gb and gb[k][0] != school: rec[0 if r > 0 else 1 if r < 0 else 2] += 1
+        if sum(rec): h2h.setdefault(a, {})[b] = rec
+for a in h2h:
+    for b, r in h2h[a].items(): print('   h2h', a, 'vs', b, '%d-%d-%d' % tuple(r))
+json.dump({'updated': NOW.strftime('%Y-%m-%dT%H:%MZ'), 'names': fb['names'], 'coaches': out, 'h2h': h2h},
           open('conferences/coaches-football.json', 'w'), indent=1)
+json.dump(dict(sorted(GAMES.items())), open(GAMES_FILE, 'w'), separators=(',', ':'))
