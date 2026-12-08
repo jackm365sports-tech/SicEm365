@@ -1,1 +1,5 @@
-<HTTPError 401: 'Unauthorized'>
+Sport,Season,Title,Team,Conference,Shared,Notes
+Football,1996,National,Florida,SEC,,
+Football,1997,National,Michigan,Big Ten,Yes,AP title; Nebraska won the coaches' poll
+Football,1997,National,Nebraska,Big 12,Yes,Coaches' poll title; Michigan won the AP
+Football,1998,National,Tennessee,SEC,,BCS
