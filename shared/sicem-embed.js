@@ -229,7 +229,21 @@
     'mississippi': 'ole-miss', 'miami-fl': 'miami', 'miami-ohio': 'miami-oh', 'pitt': 'pittsburgh',
     'sfa': 'stephen-f-austin', 'sam-houston-state': 'sam-houston', 'utsa-roadrunners': 'utsa',
     'connecticut': 'uconn', 'massachusetts': 'umass', 'louisiana-monroe': 'ulm', 'cal': 'california',
-    'north-carolina-state': 'nc-state', 'ole-miss-rebels': 'ole-miss', 'bu': 'baylor-bu'
+    'north-carolina-state': 'nc-state', 'ole-miss-rebels': 'ole-miss', 'bu': 'baylor-bu',
+    // Conferences (logo files are short names: big-12, sec, acc, big-ten, pac-12, american, ...)
+    'big-12-conference': 'big-12', 'southeastern-conference': 'sec', 'atlantic-coast-conference': 'acc',
+    'big-ten-conference': 'big-ten', 'pac-12-conference': 'pac-12', 'american-conference': 'american',
+    'american-athletic-conference': 'american', 'aac': 'american', 'mountain-west-conference': 'mountain-west', 'mwc': 'mountain-west',
+    'sun-belt-conference': 'sun-belt', 'mid-american-conference': 'mac', 'cusa': 'conference-usa', 'c-usa': 'conference-usa',
+    'big-east-conference': 'big-east', 'west-coast-conference': 'wcc', 'atlantic-10-conference': 'atlantic-10', 'a-10': 'atlantic-10',
+    'a10': 'atlantic-10', 'missouri-valley-conference': 'missouri-valley', 'mvc': 'missouri-valley',
+    'missouri-valley-football-conference': 'missouri-valley', 'mvfc': 'missouri-valley', 'southern-conference': 'socon',
+    'southland-conference': 'southland', 'southwestern-athletic-conference': 'swac', 'mid-eastern-athletic-conference': 'meac',
+    'ohio-valley-conference': 'ovc', 'northeast-conference': 'nec', 'big-sky-conference': 'big-sky', 'big-south-conference': 'big-south',
+    'big-west-conference': 'big-west', 'coastal-athletic-association': 'caa', 'horizon-league': 'horizon', 'ivy': 'ivy-league',
+    'metro-atlantic-athletic-conference': 'maac', 'atlantic-sun-conference': 'asun', 'atlantic-sun': 'asun', 'summit': 'summit-league',
+    'patriot': 'patriot-league', 'western-athletic-conference': 'wac', 'united-athletic-conference': 'uac',
+    'pioneer-football-league': 'pioneer', 'america-east-conference': 'america-east', 'b1g': 'big-ten', 'big-xii': 'big-12'
   };
   // These logo files are SVG; everything else is PNG.
   S365.svgLogos = ['appalachian-state', 'ball-state', 'bowling-green', 'central-michigan', 'charlotte', 'delaware',
