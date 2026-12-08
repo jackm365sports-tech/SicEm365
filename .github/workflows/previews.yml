@@ -1,0 +1,19 @@
+name: Head-to-head previews (temporary)
+on:
+  push:
+    branches: [previews]
+    paths: [previews/shoot.py]
+permissions:
+  contents: write
+jobs:
+  shoot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - run: python previews/shoot.py
+      - run: |
+          git add previews
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Previews" && git push
