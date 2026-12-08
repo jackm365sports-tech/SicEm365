@@ -128,9 +128,12 @@ def games_teams(season):
                 teams.append((c['team'].get('location') or c['team'].get('displayName'), conf_of.get(c['team']['id'], ''), sc, c.get('homeAway')))
             notes = ' / '.join(n.get('headline', '') for n in comp.get('notes', []))
             stype = (e.get('seasonType') or e.get('season') or {}).get('type')
-            # ESPN doesn't mark the women's soccer NCAA Tournament: every D1 game from mid-November on is a tournament game
-            # (conference tournaments finish the week before).
-            if SPORT == 'soc' and f'{season}-11-12' <= str(e.get('date', ''))[:10] <= f'{season}-12-31':
+            # ESPN doesn't mark the women's soccer NCAA Tournament. From November on, conference tournaments are
+            # games inside one conference, so a game between two conferences is a tournament game (and anything
+            # from Nov. 18 on is, since every conference tournament is over by then).
+            day = str(e.get('date', ''))[:10]
+            if SPORT == 'soc' and f'{season}-11-01' <= day <= f'{season}-12-31' and len(teams) == 2 and teams[0][1] and teams[1][1] \
+                    and (teams[0][1] != teams[1][1] or day >= f'{season}-11-18'):
                 stype, notes = 3, notes or 'NCAA Tournament'
             if SPORT == 'soc' and str(e.get('date', ''))[:4] > str(season): continue   # spring games
             out.append((e['id'], teams, stype, notes))
