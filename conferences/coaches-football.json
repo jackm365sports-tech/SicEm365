@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T03:14Z",
+ "updated": "2026-12-08T03:20Z",
  "names": {
   "fbs-independents": "FBS Independents",
   "eastern-intercollegiate-football": "Eastern Intercollegiate Football",
@@ -114,8 +114,8 @@
    ],
    "vs": {
     "big-12": [
-     29,
-     36,
+     27,
+     33,
      0
     ],
     "sun-belt": [
