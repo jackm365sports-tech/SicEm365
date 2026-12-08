@@ -26,6 +26,9 @@ KEYS = {'american athletic': 'american', 'american': 'american', 'mid-american':
 # 4-team CFP era (2014-2023): the two semifinal bowls each season (their notes don't always say "Playoff").
 SEMIS = {2014: 'rose|sugar', 2015: 'orange|cotton', 2016: 'peach|fiesta', 2017: 'rose|sugar', 2018: 'orange|cotton',
          2019: 'peach|fiesta', 2020: 'rose|sugar', 2021: 'orange|cotton', 2022: 'peach|fiesta', 2023: 'rose|sugar'}
+# Semifinals whose notes are blank in the data.
+PLAYOFF_GAMES = {2015: [{'Clemson', 'Oklahoma'}, {'Alabama', 'Michigan State'}],
+                 2016: [{'Alabama', 'Washington'}, {'Clemson', 'Ohio State'}]}
 if os.environ.get('REDO_SEASONS'):     # e.g. "2014-2023" to recount seasons already stored
     lo, _, hi = os.environ['REDO_SEASONS'].partition('-')
     REDO = set(range(int(lo), int(hi or lo) + 1))
@@ -72,8 +75,9 @@ for y in todo:
             t = teams.setdefault(team, {}).setdefault(oppc, [0, 0, 0]); t[0 if r > 0 else 1 if r < 0 else 2] += 1
         if g.get('seasonType') == 'postseason':
             notes = g.get('notes') or ''
-            is_playoff = bool(re.search(r'playoff|\bcfp\b', notes, re.I)) or \
-                bool(SEMIS.get(y) and re.search(SEMIS[y], notes, re.I))
+            is_playoff = bool(re.search(r'playoff|\bcfp\b|fcs championship', notes, re.I)) or \
+                bool(SEMIS.get(y) and re.search(SEMIS[y], notes, re.I)) or \
+                {g['homeTeam'], g['awayTeam']} in PLAYOFF_GAMES.get(y, [])
             for team, conf, r in ((g['homeTeam'], hc, res), (g['awayTeam'], ac, -res)):
                 p = post.setdefault(conf, [0, 0, 0]); p[0 if r > 0 else 1 if r < 0 else 2] += 1
                 if is_playoff:
@@ -81,7 +85,7 @@ for y in todo:
                     q['w' if r > 0 else 'l'] += 1
                     if team not in q['teams']: q['teams'].append(team)
     seasons[str(y)] = {'pairs': pairs, 'postseason': post, 'playoff': playoff, 'teams': teams}
-    if y in REDO:
+    if y in REDO and os.environ.get('SHOW_NOTES'):
         print('   postseason notes:', sorted({(g.get('notes') or '-')[:60] + ' [' + (g.get('homeClassification') or '') + ']' for g in games if g.get('seasonType') == 'postseason'})[:40])
     print(y, len(games), 'games,', len(pairs), 'conference pairs,', sum(len(v['teams']) for v in playoff.values()), 'playoff teams')
 
