@@ -46,6 +46,11 @@ KEYS = {'american athletic conference': 'american', 'american conference': 'amer
         'summit league': 'summit-league', 'patriot league': 'patriot-league', 'western athletic conference': 'wac', 'horizon league': 'horizon',
         'big sky conference': 'big-sky', 'big south conference': 'big-south', 'big west conference': 'big-west', 'america east conference': 'america-east',
         'united athletic conference': 'uac', 'division i independents': 'independents'}
+def is_post(stype):
+    # ESPN season types: 2 regular season, 3 postseason; baseball also uses 4 (super regionals) and 5 (College World Series).
+    try: return int(stype) >= 3
+    except (TypeError, ValueError): return False
+
 def ckey(name):
     n = (name or '').strip()
     return KEYS.get(n.lower()) or re.sub(r'[^a-z0-9]+', '-', re.sub(r'\s+conference$', '', n.lower())).strip('-') if n else None
@@ -184,15 +189,15 @@ for y in todo:
             rec = pairs.setdefault(f'{a}|{b}', [0, 0, 0]); rec[0 if r > 0 else 1 if r < 0 else 2] += 1
         for team, oppc, r in ((t1, k2, res), (t2, k1, -res)):
             t = teams.setdefault(team, {}).setdefault(oppc, [0, 0, 0]); t[0 if r > 0 else 1 if r < 0 else 2] += 1
-        ncaa = str(stype) == '3' and ((SPORT == 'soc') or (bool(notes) and bool(IS_NCAA.search(notes)) and not NOT_NCAA.search(notes)))
+        ncaa = is_post(stype) and ((SPORT == 'soc') or (bool(notes) and bool(IS_NCAA.search(notes)) and not NOT_NCAA.search(notes)))
         if HISTORY:
             home, away = (side[1], side[0]) if side[0][3] == 'away' else (side[0], side[1])
             hs, as_ = (s2, s1) if side[0][3] == 'away' else (s1, s2)
             hk, ak = (k2, k1) if side[0][3] == 'away' else (k1, k2)
-            fl = ('c' if k1 == k2 and k1 != 'independents' else '') + ('s' if str(stype) == '3' else '') + ('p' if ncaa else '')
+            fl = ('c' if k1 == k2 and k1 != 'independents' else '') + ('s' if is_post(stype) else '') + ('p' if ncaa else '')
             num = lambda v: int(v) if float(v).is_integer() else v
             hist.append([day, home[0], away[0], hk, ak, num(hs), num(as_), fl])
-        if str(stype) == '3':
+        if is_post(stype):
             for team, conf, r in ((t1, k1, res), (t2, k2, -res)):
                 p = post.setdefault(conf, [0, 0, 0]); p[0 if r > 0 else 1 if r < 0 else 2] += 1
                 if ncaa:
@@ -204,7 +209,7 @@ for y in todo:
     if HISTORY:
         os.makedirs(f'history/{SPORT}', exist_ok=True)
         json.dump({'season': y, 'games': sorted(hist)}, open(hist_path(y), 'w'), separators=(',', ':'))
-    sample = sorted({n for _, _, st, n, _ in games if str(st) == '3' and n})[:6]
+    sample = sorted({n for _, _, st, n, _ in games if is_post(st) and n})[:6]
     if sample: print('   postseason labels:', sample)
 
 store['seasons'] = dict(sorted(seasons.items()))
