@@ -131,6 +131,7 @@ html, body { margin: 0; }
     sport=   fb (default), mbb, wbb, base (baseball), soc (women's soccer)
     from=    first season (default: the earliest stored, 1996 at most)
     to=      last season  (default: the latest stored)
+    year=    one season only (same as from= and to= set to that year), e.g. year=2014
              Basketball seasons go by the year they end (2025 = 2024-25).
     Names are school / conference names in lowercase with dashes: texas-tech, ole-miss, big-ten, mountain-west.
 
@@ -141,7 +142,7 @@ html, body { margin: 0; }
   Conference and national titles come from the "Titles" tab of the portal tracker sheet (one row per title).
 
   Example:
-    <iframe src="https://jackm365sports-tech.github.io/SicEm365/baylor-team-head-to-head-1.html?type=program&a=baylor&b=tcu&from=2010"
+    <iframe src="https://jackm365sports-tech.github.io/SicEm365/Team-Conference-Comparison-2.html?type=program&a=baylor&b=tcu&from=2010"
             style="width:100%;aspect-ratio:2/1;border:0" title="Head-to-Head"></iframe>
 -->
 <div class="s365 s365--card" id="h2h">
@@ -158,7 +159,7 @@ html, body { margin: 0; }
 (() => {
 // ---- Settings ----------------------------------------------------------
 // Increase the build number every time this file changes.
-const APP_BUILD = '1.0.1';
+const APP_BUILD = '1.0.2';
 // "Titles" tab of the portal tracker sheet, published to the web as CSV.
 const TITLES_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSLYutPLmXzuAGDxJrLFkQARiYvIVZgVShebS7htpENK4XRKxPNQ0cXOwM5nWqIYhcwBRCTsBiyHeOl/pub?single=true&output=csv&gid=5';
 const FIRST = 1996;   // nothing older is used
@@ -191,7 +192,7 @@ const SPORT_KEY = SPORTS[String(S365.param('sport', 'fb')).toLowerCase()] ? Stri
 const SPORT = SPORTS[SPORT_KEY];
 const A = S365.slug(S365.param('a', '')), B = S365.slug(S365.param('b', ''));
 const yearParam = k => { const v = parseInt(S365.param(k, ''), 10); return v > 1800 ? v : null; };
-let FROM = yearParam('from'), TO = yearParam('to');
+let FROM = yearParam('year') || yearParam('from'), TO = yearParam('year') || yearParam('to');
 
 // ---- Setup -------------------------------------------------------------
 const app = S365.init('#h2h');
@@ -310,7 +311,7 @@ async function programs() {
   ].join('');
   const side = (team, s) => { const k = keyOf(team); return { key: k, name: team, small: CONF_NAMES[s.conf] || s.conf, smallText: CONF_NAMES[s.conf] || s.conf,
     logos: [S365.paths.logos + 'secondary/' + k + '.png', S365.paths.logos + 'hd/' + k + '.png', S365.logoUrl(k)] }; };
-  draw(side(ta, a), side(tb, b), `${SPORT.name}, ${years(FROM, TO)}`, html, `${SPORT.name} · ${years(FROM, TO)} seasons`);
+  draw(side(ta, a), side(tb, b), `${SPORT.name}, ${years(FROM, TO)}`, html, `${SPORT.name} · ${years(FROM, TO)}${FROM === TO ? ' season' : ''}`);
 }
 
 // ---- Conferences (any sport) ------------------------------------------
@@ -357,7 +358,7 @@ async function conferences() {
   ].join('');
   const nm = k => CONF_NAMES[k] || String((data.names || {})[k] || k).replace(/\s+Conference$/, '');
   const side = k => ({ key: k, name: nm(k), smallText: '', logos: [S365.logoUrl(k)] });
-  draw(side(ka), side(kb), `${SPORT.name}, ${years(FROM, TO)}`, html, `${SPORT.name} · ${years(FROM, TO)} seasons · conference records`);
+  draw(side(ka), side(kb), `${SPORT.name}, ${years(FROM, TO)}`, html, `${SPORT.name} · ${years(FROM, TO)} · conferences`);
 }
 
 function draw(a, b, span, html, meta) {
