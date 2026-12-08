@@ -55,10 +55,12 @@ jobs:
 
       - name: Coach records vs. conferences
         run: python3 scripts/update_coach_conf.py
+        continue-on-error: true
         env:
           CFBD_API_KEY: ${{ secrets.CFBD_API_KEY }}
 
       - name: Save them if anything changed
+        if: always()
         run: |
           git add conferences
           if git diff --cached --quiet; then echo "No changes."; exit 0; fi

@@ -8,8 +8,14 @@ Also: each pair of coaches' record against each other (games where both coached)
 Team schedules are cached in conferences/team-games.json (past seasons never change).
 Writes conferences/coaches-football.json.
 """
-import csv, io, json, os, re, sys, urllib.request, urllib.parse
+import csv, io, json, os, re, sys, time, urllib.request, urllib.error, urllib.parse
 from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
+CT = ZoneInfo('America/Chicago')
+def local_day(ts):
+    """Game date in Central time (a night kickoff is the next day in UTC)."""
+    try: return datetime.fromisoformat(str(ts).replace('Z', '+00:00')).astimezone(CT).strftime('%Y-%m-%d')
+    except Exception: return str(ts or '')[:10]
 
 SHEET_CSV = ('https://docs.google.com/spreadsheets/d/e/2PACX-1vSLYutPLmXzuAGDxJrLFkQARiYvIVZgVShebS7htpENK4XRKxPNQ0cXOwM5nWqIYhcwBRCTsBiyHeOl'
              '/pub?single=true&output=csv&gid=3')
@@ -28,8 +34,14 @@ def get(url, headers=None):
     with urllib.request.urlopen(req, timeout=60) as r: return r.read().decode('utf-8')
 
 def cfbd(path, **params):
-    return json.loads(get('https://api.collegefootballdata.com' + path + '?' + urllib.parse.urlencode(params),
-                          {'Authorization': 'Bearer ' + KEY, 'Accept': 'application/json'}))
+    url = 'https://api.collegefootballdata.com' + path + '?' + urllib.parse.urlencode(params)
+    for attempt in range(8):
+        try:
+            time.sleep(0.4)   # stay under the per-minute limit
+            return json.loads(get(url, {'Authorization': 'Bearer ' + KEY, 'Accept': 'application/json'}))
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or attempt == 7: raise
+            time.sleep(20 * (attempt + 1))
 
 _coach = {}
 def coach_rows(name):
@@ -63,6 +75,7 @@ def season_games(school, year):
     if k not in GAMES or year >= CURRENT:
         GAMES[k] = sorted(({f: g.get(f) for f in KEEP} for g in cfbd('/games', year=year, team=school, seasonType='both')
                            if g.get('homePoints') is not None and g.get('awayPoints') is not None), key=lambda g: g.get('startDate') or '')
+        json.dump(GAMES, open(GAMES_FILE, 'w'), separators=(',', ':'))
     return GAMES[k]
 
 def coach_games(name, school, year, cut):
@@ -71,7 +84,7 @@ def coach_games(name, school, year, cut):
     games = season_games(school, year)
     if cut:
         first, last = cut
-        return [g for g in games if (not first or (g['startDate'] or '')[:10] >= first) and (not last or (g['startDate'] or '')[:10] <= last)]
+        return [g for g in games if (not first or local_day(g['startDate']) >= first) and (not last or local_day(g['startDate']) <= last)]
     for c in coach_rows(name):
         for s in c.get('seasons', []):
             if s.get('school') != school or int(s.get('year', 0)) != year: continue
@@ -119,7 +132,7 @@ for row in rows:
         for g in games:
             home = g['homeTeam'] == school
             us, them = (g['homePoints'], g['awayPoints']) if home else (g['awayPoints'], g['homePoints'])
-            mine[((g['startDate'] or '')[:10], g['homeTeam'], g['awayTeam'])] = (school, 1 if us > them else -1 if us < them else 0)
+            mine[(local_day(g['startDate']), g['homeTeam'], g['awayTeam'])] = (school, 1 if us > them else -1 if us < them else 0)
     coached[row['ID']] = mine
     out[row['ID']] = {'name': row['Name'], 'seasons': [[s, y] for s, y in seasons],
                       'vs': dict(sorted(vs.items(), key=lambda kv: -(kv[1][0] + kv[1][1] + kv[1][2])))}
