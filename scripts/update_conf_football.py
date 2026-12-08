@@ -23,6 +23,15 @@ KEYS = {'american athletic': 'american', 'american': 'american', 'mid-american':
         'pioneer': 'pioneer', 'caa': 'caa', 'colonial': 'caa', 'united athletic': 'uac', 'wac': 'wac', 'western athletic': 'wac',
         'big south-ovc': 'big-south-ovc', 'big east': 'big-east', 'atlantic 10': 'atlantic-10', 'maac': 'maac'}
 
+# 4-team CFP era (2014-2023): the two semifinal bowls each season (their notes don't always say "Playoff").
+SEMIS = {2014: 'rose|sugar', 2015: 'orange|cotton', 2016: 'peach|fiesta', 2017: 'rose|sugar', 2018: 'orange|cotton',
+         2019: 'peach|fiesta', 2020: 'rose|sugar', 2021: 'orange|cotton', 2022: 'peach|fiesta', 2023: 'rose|sugar'}
+if os.environ.get('REDO_SEASONS'):     # e.g. "2014-2023" to recount seasons already stored
+    lo, _, hi = os.environ['REDO_SEASONS'].partition('-')
+    REDO = set(range(int(lo), int(hi or lo) + 1))
+else:
+    REDO = set()
+
 def key(name):
     n = (name or '').strip()
     if not n: return None
@@ -40,7 +49,7 @@ def cfbd(path, **params):
 
 store = json.load(open(OUT)) if os.path.exists(OUT) else {'names': {}, 'seasons': {}}
 names, seasons = store['names'], store['seasons']
-todo = [y for y in range(FIRST, CURRENT + 1) if str(y) not in seasons][:MAX_NEW]
+todo = sorted(REDO) + [y for y in range(FIRST, CURRENT + 1) if str(y) not in seasons and y not in REDO][:MAX_NEW]
 if str(CURRENT) in seasons: todo.append(CURRENT)   # the current season is always refreshed
 calls = 0
 for y in todo:
@@ -62,7 +71,9 @@ for y in todo:
         for team, oppc, r in ((g['homeTeam'], ac, res), (g['awayTeam'], hc, -res)):
             t = teams.setdefault(team, {}).setdefault(oppc, [0, 0, 0]); t[0 if r > 0 else 1 if r < 0 else 2] += 1
         if g.get('seasonType') == 'postseason':
-            is_playoff = bool(re.search(r'playoff|\bcfp\b', g.get('notes') or '', re.I))
+            notes = g.get('notes') or ''
+            is_playoff = bool(re.search(r'playoff|\bcfp\b', notes, re.I)) or \
+                bool(SEMIS.get(y) and re.search(SEMIS[y], notes, re.I))
             for team, conf, r in ((g['homeTeam'], hc, res), (g['awayTeam'], ac, -res)):
                 p = post.setdefault(conf, [0, 0, 0]); p[0 if r > 0 else 1 if r < 0 else 2] += 1
                 if is_playoff:
@@ -70,6 +81,8 @@ for y in todo:
                     q['w' if r > 0 else 'l'] += 1
                     if team not in q['teams']: q['teams'].append(team)
     seasons[str(y)] = {'pairs': pairs, 'postseason': post, 'playoff': playoff, 'teams': teams}
+    if y in REDO:
+        print('   postseason notes:', sorted({(g.get('notes') or '-')[:60] + ' [' + (g.get('homeClassification') or '') + ']' for g in games if g.get('seasonType') == 'postseason'})[:40])
     print(y, len(games), 'games,', len(pairs), 'conference pairs,', sum(len(v['teams']) for v in playoff.values()), 'playoff teams')
 
 store['seasons'] = dict(sorted(seasons.items()))
