@@ -1,8 +1,8 @@
 import asyncio
 from playwright.async_api import async_playwright
-BASE = 'https://jackm365sports-tech.github.io/SicEm365/baylor-head-to-head-29.html'
-CASES = [('dykes-vs-aranda', '?a=sonny-dykes-tcu&b=dave-aranda'), ('traylor-vs-aranda', '?a=jeff-traylor&b=dave-aranda')]
-WIDTHS = [('desktop', 720), ('phone', 390), ('small-phone', 360)]
+BASE = 'https://jackm365sports-tech.github.io/SicEm365/baylor-team-head-to-head-1.html'
+CASES = [('baylor-vs-tcu', '?type=program&a=baylor&b=tcu'), ('big12-vs-sec', '?type=conf&a=big-12&b=sec'), ('big12-vs-sec-mbb', '?type=conf&a=big-12&b=sec&sport=mbb&from=2015')]
+WIDTHS = [('desktop', 720), ('phone', 390)]
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch()
@@ -17,4 +17,10 @@ async def main():
                 await (await pg.query_selector('#f')).screenshot(path=f'previews/{wname}-{name}.png')
             await ctx.close()
         await b.close()
+import urllib.request
+try:
+    t = urllib.request.urlopen('https://docs.google.com/spreadsheets/d/e/2PACX-1vSLYutPLmXzuAGDxJrLFkQARiYvIVZgVShebS7htpENK4XRKxPNQ0cXOwM5nWqIYhcwBRCTsBiyHeOl/pub?single=true&output=csv&gid=5', timeout=30).read()[:300]
+except Exception as e:
+    t = repr(e).encode()
+open('previews/titles.txt', 'wb').write(t)
 asyncio.run(main())
