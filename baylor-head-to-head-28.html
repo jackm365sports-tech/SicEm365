@@ -27,7 +27,7 @@ html, body { margin: 0; }
 /* Person cards */
 #h2h .hh-card { min-width: 0; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: calc(4 * var(--u));
   color: var(--s365-ink); border: calc(2 * var(--u)) solid var(--s365-gold); border-radius: calc(12 * var(--u)); padding: calc(10 * var(--u)) calc(8 * var(--u)); overflow: hidden;
-  /* Team logo at 140% of the card's width, centered (edges cropped), with the team's primary color over it at 25%. */
+  /* Team secondary logo at 140% of the card's width, centered (edges cropped), with the team's primary color over it at 25%. */
   position: relative; isolation: isolate; background: #fff var(--logo, none) center / 140% auto no-repeat; }
 /* Team colors for each side: border, photo ring, initials, season tag. */
 #h2h .hh-card.side-a { --main: var(--a-main); --accent: var(--a-accent); --on: var(--a-on); --text: var(--a-text); }
@@ -136,7 +136,7 @@ html, body { margin: 0; }
   The gold tag on a coach's card shows the Tenure column (blank = "Career").
 
   Example:
-    <iframe src="https://jackm365sports-tech.github.io/SicEm365/baylor-head-to-head-27.html?a=dave-aranda&b=jeff-traylor"
+    <iframe src="https://jackm365sports-tech.github.io/SicEm365/baylor-head-to-head-28.html?a=dave-aranda&b=jeff-traylor"
             style="width:100%;aspect-ratio:2/1;border:0" title="Head-to-Head"></iframe>
 -->
 <div class="s365 s365--card" id="h2h">
@@ -153,7 +153,7 @@ html, body { margin: 0; }
 (() => {
 // ---- Settings ----------------------------------------------------------
 // Increase the build number every time this file changes.
-const APP_BUILD = '1.0.27';
+const APP_BUILD = '1.0.28';
 // "Head to Head" tab of the portal tracker sheet, published to the web as CSV.
 const SHEET_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSLYutPLmXzuAGDxJrLFkQARiYvIVZgVShebS7htpENK4XRKxPNQ0cXOwM5nWqIYhcwBRCTsBiyHeOl/pub?single=true&output=csv&gid=3';
 const ESPN_STATS = id => `https://site.web.api.espn.com/apis/common/v3/sports/football/college-football/athletes/${id}/stats`;
@@ -310,9 +310,9 @@ function card(p, spanLabel, teamLine, side) {
   let style = '';
   if (!blank(p.Team)) {
     const s = S365.slug(p.Team), key = S365.logoAlias[s] || s, c = COLORS[key], tc = c && (c.primary || c);
-    // Large logo (logos/hd) for the background; the regular one if a school has no large file.
-    const hd = S365.paths.logos + 'hd/' + key + '.png';
-    style = ` style="--logo:url('${esc(hd)}')${tc ? ';--tc:' + esc(tc) : ''}" data-logo="${esc(S365.logoUrl(p.Team))}" data-hd="${esc(hd)}"`;
+    // Background: the school's secondary logo; if it has none, the large primary logo, then the regular one.
+    const sec = S365.paths.logos + 'secondary/' + key + '.png', hd = S365.paths.logos + 'hd/' + key + '.png';
+    style = ` style="--logo:url('${esc(sec)}')${tc ? ';--tc:' + esc(tc) : ''}" data-logos="${esc([sec, hd, S365.logoUrl(p.Team)].join('|'))}"`;
   }
   return `<div class="hh-card side-${side}"${style}>${photoHtml(p)}
     <div class="hh-name">${esc(p.Name)}</div>
@@ -493,10 +493,12 @@ async function render(rows) {
   if (!html) return S365.status(body, 'empty', 'No stats found for these two yet.');
   const vars = esc(themeVars('a', theme(a)) + ';' + themeVars('b', theme(b)));
   body.innerHTML = `<div class="hh" style="${vars}">${card(a, sa, ta, 'a')}<div class="hh-rows">${html}</div>${card(b, sb, tb, 'b')}</div>`;
-  body.querySelectorAll('.hh-card[data-hd]').forEach(c => {
-    const img = new Image();
-    img.onerror = () => c.style.setProperty('--logo', `url('${c.dataset.logo}')`);
-    img.src = c.dataset.hd;
+  body.querySelectorAll('.hh-card[data-logos]').forEach(c => {
+    const list = c.dataset.logos.split('|');
+    const tryNext = i => { if (i >= list.length) return; const img = new Image();
+      img.onload = () => c.style.setProperty('--logo', `url('${list[i]}')`);
+      img.onerror = () => tryNext(i + 1); img.src = list[i]; };
+    tryNext(0);
   });
 }
 
