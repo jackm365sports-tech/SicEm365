@@ -119,6 +119,18 @@ def games_teams(season):
         return tid, conf, evs
     with ThreadPoolExecutor(8) as ex: res = list(ex.map(team, ids))
     conf_of = {tid: conf for tid, conf, _ in res}
+    if SPORT == 'base':
+        # Team schedules stop partway through the NCAA Tournament: add every scoreboard day from
+        # conference-tournament week through the College World Series.
+        days = [date(season, 5, 15) + timedelta(days=i) for i in range(50)]
+        def day(d):
+            evs = []
+            for extra in ('', '&groups=26'):
+                r = get(f'{SITE}/scoreboard?dates={d:%Y%m%d}&limit=1000{extra}') or {}
+                evs += r.get('events', [])
+            return evs
+        with ThreadPoolExecutor(6) as ex: sb = [e for evs in ex.map(day, days) for e in evs]
+        res.append(('_scoreboard', '', sb))
     # ESPN's soccer/baseball conference data is patchy: use each school's basketball conference that school year
     # (soccer -> women's basketball, baseball -> men's), keeping ESPN's own answer where it has one.
     src, yr = ('wbb', season + 1) if SPORT == 'soc' else ('mbb', season)
