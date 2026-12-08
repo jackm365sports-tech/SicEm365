@@ -1,7 +1,7 @@
 import asyncio
 from playwright.async_api import async_playwright
-BASE = 'https://jackm365sports-tech.github.io/SicEm365/baylor-team-head-to-head-1.html'
-CASES = [('baylor-vs-tcu', '?type=program&a=baylor&b=tcu'), ('big12-vs-sec', '?type=conf&a=big-12&b=sec'), ('big12-vs-sec-mbb', '?type=conf&a=big-12&b=sec&sport=mbb&from=2015')]
+BASE = 'https://jackm365sports-tech.github.io/SicEm365/Team-Conference-Comparison-2.html'
+CASES = [('baylor-vs-tcu', '?type=program&a=baylor&b=tcu'), ('big12-vs-sec', '?type=conf&a=big-12&b=sec'), ('baylor-vs-texas-2014', '?type=program&a=baylor&b=texas&year=2014'), ('player-coach', 'PC')]
 WIDTHS = [('desktop', 720), ('phone', 390)]
 async def main():
     async with async_playwright() as p:
@@ -11,7 +11,7 @@ async def main():
             pg = await ctx.new_page()
             for name, q in CASES:
                 html = f'<body style="margin:0;padding:16px;background:#f4f4f4;font-family:sans-serif"><div style="width:{w}px">' \
-                       f'<iframe id="f" src="{BASE}{q}" style="width:100%;aspect-ratio:2/1;border:0;display:block"></iframe></div></body>'
+                       f'<iframe id="f" src="{(BASE + q) if q != 'PC' else 'https://jackm365sports-tech.github.io/SicEm365/Player-Coach-Comparison-29.html?a=sonny-dykes-tcu&b=dave-aranda'}" style="width:100%;aspect-ratio:2/1;border:0;display:block"></iframe></div></body>'
                 await pg.set_content(html)
                 await pg.wait_for_timeout(6000)
                 await (await pg.query_selector('#f')).screenshot(path=f'previews/{wname}-{name}.png')
