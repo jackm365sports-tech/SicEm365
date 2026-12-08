@@ -80,7 +80,7 @@ def games_scoreboard(season):
     with ThreadPoolExecutor(6) as ex: evs = [e for ws in ex.map(week, weeks) for e in ws]
     conf_ids = {}
     for e in evs:
-        for c in e['competitions'][0]['competitors']:
+        for c in (e.get('competitions') or [{}])[0].get('competitors', []):
             if c['team'].get('conferenceId'): conf_ids[c['team']['conferenceId']] = None
     for cid in conf_ids:
         g = get(f'{CORE}/seasons/{season}/types/2/groups/{cid}') or {}
