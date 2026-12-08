@@ -141,7 +141,7 @@ def games_teams(season):
     seen, out = set(), []
     for _, _, evs in res:
         for e in evs:
-            if e['id'] in seen or not e.get('competitions'): continue
+            if not e.get('id') or e['id'] in seen or not e.get('competitions'): continue
             comp = e['competitions'][0]
             if not comp.get('status', {}).get('type', {}).get('completed'): continue
             seen.add(e['id'])
