@@ -1,0 +1,158 @@
+"""Conference-vs-conference records, NCAA Tournament records/appearances and team-vs-conference
+records by season for men's & women's basketball, women's soccer and baseball, from ESPN.
+
+SPORT=mbb|wbb|soc|base. Writes conferences/<sport>.json in the same shape as football.json.
+Coverage (what ESPN has complete): basketball 2002-, baseball 2021-, soccer 2023-.
+Past seasons are fetched once; the current season is refetched every run.
+"""
+import json, os, re, sys, time, urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from datetime import date, datetime, timedelta, timezone
+
+SPORT = os.environ.get('SPORT', 'mbb')
+CFG = {
+    'mbb':  dict(path='basketball/mens-college-basketball', first=2002, start=(11, 1), end=(4, 12), mode='scoreboard'),
+    'wbb':  dict(path='basketball/womens-college-basketball', first=2002, start=(11, 1), end=(4, 12), mode='scoreboard'),
+    'base': dict(path='baseball/college-baseball', first=2021, mode='teams'),
+    'soc':  dict(path='soccer/usa.ncaa.w.1', first=2023, mode='teams'),
+}[SPORT]
+SITE = 'https://site.api.espn.com/apis/site/v2/sports/' + CFG['path']
+CORE = 'https://sports.core.api.espn.com/v2/sports/' + CFG['path'].replace('/', '/leagues/', 1)
+OUT = f'conferences/{SPORT}.json'
+NOW = datetime.now(timezone.utc)
+# Season label = the year the season ends (2025 = 2024-25 basketball); soccer = fall year.
+if SPORT in ('mbb', 'wbb'): CURRENT = NOW.year + 1 if NOW.month >= 10 else NOW.year
+elif SPORT == 'base': CURRENT = NOW.year if NOW.month >= 2 else NOW.year - 1
+else: CURRENT = NOW.year if NOW.month >= 8 else NOW.year - 1
+MAX_NEW = int(os.environ.get('MAX_NEW_SEASONS', '30'))
+NOT_NCAA = re.compile(r'\bNIT\b|\bWNIT\b|\bCBI\b|\bCIT\b|\bWBI\b|invitational|crown|classic|vegas|\bTBC\b|conference|tournament -|' +
+                      r'big 12|sec |acc |big ten|big east|pac-12|american|mountain west|atlantic 10|west coast|missouri valley', re.I)
+KEYS = {'american athletic conference': 'american', 'american conference': 'american', 'mid-american conference': 'mac',
+        'conference usa': 'conference-usa', 'atlantic coast conference': 'acc', 'southeastern conference': 'sec', 'big 12 conference': 'big-12',
+        'big ten conference': 'big-ten', 'pac-12 conference': 'pac-12', 'pac-10 conference': 'pac-10', 'big east conference': 'big-east',
+        'west coast conference': 'wcc', 'atlantic 10 conference': 'atlantic-10', 'missouri valley conference': 'missouri-valley',
+        'mountain west conference': 'mountain-west', 'sun belt conference': 'sun-belt', 'southern conference': 'socon',
+        'southland conference': 'southland', 'southwestern athletic conference': 'swac', 'mid-eastern athletic conference': 'meac',
+        'ohio valley conference': 'ovc', 'northeast conference': 'nec', 'coastal athletic association': 'caa', 'colonial athletic association': 'caa',
+        'ivy league': 'ivy-league', 'metro atlantic athletic conference': 'maac', 'atlantic sun conference': 'asun', 'asun conference': 'asun',
+        'summit league': 'summit-league', 'patriot league': 'patriot-league', 'western athletic conference': 'wac', 'horizon league': 'horizon',
+        'big sky conference': 'big-sky', 'big south conference': 'big-south', 'big west conference': 'big-west', 'america east conference': 'america-east',
+        'united athletic conference': 'uac', 'division i independents': 'independents'}
+def ckey(name):
+    n = (name or '').strip()
+    return KEYS.get(n.lower()) or re.sub(r'[^a-z0-9]+', '-', re.sub(r'\s+conference$', '', n.lower())).strip('-') if n else None
+
+def get(url, tries=4):
+    for a in range(tries):
+        try:
+            req = urllib.request.Request(url, headers={'User-Agent': 'SicEm365'})
+            with urllib.request.urlopen(req, timeout=60) as r: return json.loads(r.read())
+        except urllib.error.HTTPError as e:
+            if e.code == 404: return None
+            if a == tries - 1: raise
+        except Exception:
+            if a == tries - 1: raise
+        time.sleep(2 * (a + 1))
+
+group_names = {}
+def group_name(ref):
+    if ref not in group_names:
+        g = get(ref.replace('http://', 'https://')) or {}
+        group_names[ref] = (g.get('name') or g.get('shortName') or '') if g.get('isConference', True) else ''
+    return group_names[ref]
+
+def games_scoreboard(season):
+    """All Division I games of one season, a week at a time."""
+    d = date(season - 1, *CFG['start']); end = date(season, *CFG['end'])
+    weeks = []
+    while d <= end:
+        weeks.append((d, min(d + timedelta(days=6), end))); d += timedelta(days=7)
+    def week(w):
+        r = get(f"{SITE}/scoreboard?dates={w[0]:%Y%m%d}-{w[1]:%Y%m%d}&groups=50&limit=1000") or {}
+        return r.get('events', [])
+    with ThreadPoolExecutor(6) as ex: evs = [e for ws in ex.map(week, weeks) for e in ws]
+    conf_ids = {}
+    for e in evs:
+        for c in e['competitions'][0]['competitors']:
+            if c['team'].get('conferenceId'): conf_ids[c['team']['conferenceId']] = None
+    for cid in conf_ids:
+        g = get(f'{CORE}/seasons/{season}/types/2/groups/{cid}') or {}
+        conf_ids[cid] = g.get('name') or g.get('shortName') or ''
+    out = []
+    for e in evs:
+        comp = e['competitions'][0]
+        if not comp.get('status', {}).get('type', {}).get('completed'): continue
+        teams = []
+        for c in comp['competitors']:
+            teams.append((c['team'].get('location') or c['team'].get('displayName'), conf_ids.get(c['team'].get('conferenceId'), ''), c.get('score'), c.get('homeAway')))
+        notes = ' / '.join(n.get('headline', '') for n in comp.get('notes', []))
+        out.append((e['id'], teams, e.get('season', {}).get('type'), notes))
+    return out
+
+def games_teams(season):
+    """Every team's schedule (baseball/soccer scoreboards are incomplete), with each team's conference that season."""
+    tl = get(f'{SITE}/teams?limit=1000') or {}
+    ids = [t['team']['id'] for t in tl['sports'][0]['leagues'][0]['teams']]
+    def team(tid):
+        info = get(f'{CORE}/seasons/{season}/teams/{tid}') or {}
+        conf = group_name(info['groups']['$ref']) if info.get('groups') else ''
+        sched = get(f'{SITE}/teams/{tid}/schedule?season={season}') or {}
+        return tid, conf, sched.get('events', [])
+    with ThreadPoolExecutor(8) as ex: res = list(ex.map(team, ids))
+    conf_of = {tid: conf for tid, conf, _ in res}
+    seen, out = set(), []
+    for _, _, evs in res:
+        for e in evs:
+            if e['id'] in seen: continue
+            comp = e['competitions'][0]
+            if not comp.get('status', {}).get('type', {}).get('completed'): continue
+            seen.add(e['id'])
+            teams = []
+            for c in comp['competitors']:
+                sc = c.get('score'); sc = sc.get('value') if isinstance(sc, dict) else sc
+                teams.append((c['team'].get('location') or c['team'].get('displayName'), conf_of.get(c['team']['id'], ''), sc, c.get('homeAway')))
+            notes = ' / '.join(n.get('headline', '') for n in comp.get('notes', []))
+            out.append((e['id'], teams, (e.get('seasonType') or e.get('season') or {}).get('type'), notes))
+    return out
+
+store = json.load(open(OUT)) if os.path.exists(OUT) else {'names': {}, 'seasons': {}}
+names, seasons = store['names'], store['seasons']
+todo = [y for y in range(CFG['first'], CURRENT + 1) if str(y) not in seasons][:MAX_NEW]
+if str(CURRENT) in seasons: todo.append(CURRENT)
+for y in todo:
+    games = (games_scoreboard if CFG['mode'] == 'scoreboard' else games_teams)(y)
+    pairs, post, playoff, teams = {}, {}, {}, {}
+    for gid, side, stype, notes in games:
+        if len(side) != 2: continue
+        (t1, c1, s1, _), (t2, c2, s2, _) = side
+        try: s1, s2 = float(s1), float(s2)
+        except (TypeError, ValueError): continue
+        k1, k2 = ckey(c1), ckey(c2)
+        if not k1 or not k2: continue     # a non-Division I opponent
+        names.setdefault(k1, c1); names.setdefault(k2, c2)
+        res = 1 if s1 > s2 else -1 if s1 < s2 else 0
+        if k1 != k2:
+            a, b = sorted([k1, k2]); r = res if a == k1 else -res
+            rec = pairs.setdefault(f'{a}|{b}', [0, 0, 0]); rec[0 if r > 0 else 1 if r < 0 else 2] += 1
+        for team, oppc, r in ((t1, k2, res), (t2, k1, -res)):
+            t = teams.setdefault(team, {}).setdefault(oppc, [0, 0, 0]); t[0 if r > 0 else 1 if r < 0 else 2] += 1
+        if str(stype) == '3':
+            ncaa = not NOT_NCAA.search(notes) if notes else True
+            for team, conf, r in ((t1, k1, res), (t2, k2, -res)):
+                p = post.setdefault(conf, [0, 0, 0]); p[0 if r > 0 else 1 if r < 0 else 2] += 1
+                if ncaa:
+                    q = playoff.setdefault(conf, {'w': 0, 'l': 0, 't': 0, 'teams': []})
+                    q['w' if r > 0 else 'l' if r < 0 else 't'] += 1
+                    if team not in q['teams']: q['teams'].append(team)
+    seasons[str(y)] = {'pairs': pairs, 'postseason': post, 'playoff': playoff, 'teams': teams}
+    print(SPORT, y, len(games), 'games,', len(pairs), 'pairs,', sum(len(v['teams']) for v in playoff.values()), 'NCAA tournament teams')
+    sample = sorted({n for _, _, st, n in games if str(st) == '3' and n})[:6]
+    if sample: print('   postseason labels:', sample)
+
+store['seasons'] = dict(sorted(seasons.items()))
+store['updated'] = NOW.strftime('%Y-%m-%dT%H:%MZ')
+store['coverage'] = f"{CFG['first']}-"
+store['note'] = ('Season = year the season ends (soccer: fall year). pairs "a|b": [a wins, b wins, ties]. '
+                 'postseason/teams: [wins, losses, ties]. playoff = NCAA Tournament games; appearances = len(teams).')
+os.makedirs('conferences', exist_ok=True)
+json.dump(store, open(OUT, 'w'), separators=(',', ':'))
