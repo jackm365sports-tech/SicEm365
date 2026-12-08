@@ -128,7 +128,7 @@ html, body { margin: 0; }
   Iframe address settings:
     ?type=program&a=baylor&b=tcu            two schools (football, baseball, women's soccer; basketball coming)
     ?type=conf&a=big-12&b=sec&sport=mbb     two conferences
-    sport=   fb (default), mbb, wbb, base (baseball), soc (women's soccer)
+    sport=   fb (default), mbb, wbb, bsb (baseball), soc (women's soccer)
     from=    first season (default: the earliest stored, 1996 at most)
     to=      last season  (default: the latest stored)
     year=    one season only (same as from= and to= set to that year), e.g. year=2014
@@ -145,7 +145,7 @@ html, body { margin: 0; }
   (Conference, Conference Tournament) counts in Conf. Titles.
 
   Example:
-    <iframe src="https://jackm365sports-tech.github.io/SicEm365/Team-Conference-Comparison-4.html?type=program&a=baylor&b=tcu&from=2010"
+    <iframe src="https://jackm365sports-tech.github.io/SicEm365/Team-Conference-Comparison-5.html?type=program&a=baylor&b=tcu&from=2010"
             style="width:100%;aspect-ratio:2/1;border:0" title="Head-to-Head"></iframe>
 -->
 <div class="s365 s365--card" id="h2h">
@@ -162,7 +162,7 @@ html, body { margin: 0; }
 (() => {
 // ---- Settings ----------------------------------------------------------
 // Increase the build number every time this file changes.
-const APP_BUILD = '1.0.4';
+const APP_BUILD = '1.0.5';
 // "Titles" tab of the portal tracker sheet, published to the web as CSV.
 const TITLES_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSLYutPLmXzuAGDxJrLFkQARiYvIVZgVShebS7htpENK4XRKxPNQ0cXOwM5nWqIYhcwBRCTsBiyHeOl/pub?single=true&output=csv&gid=5';
 const FIRST = 1996;   // nothing older is used
@@ -171,7 +171,7 @@ const SPORTS = {
   fb:   { dir: 'football', name: 'Football', playoff: 'CFP', wins: 10, titles: ['football', 'fb'] },
   mbb:  { dir: 'mbb', name: "Men's Basketball", playoff: 'NCAA Tourney', wins: 25, titles: ["men's basketball", 'mbb', 'basketball'] },
   wbb:  { dir: 'wbb', name: "Women's Basketball", playoff: 'NCAA Tourney', wins: 25, titles: ["women's basketball", 'wbb'] },
-  base: { dir: 'base', name: 'Baseball', playoff: 'NCAA Tourney', wins: 40, titles: ['baseball', 'base'] },
+  bsb:  { dir: 'base', name: 'Baseball', playoff: 'NCAA Tourney', wins: 40, titles: ['baseball', 'bsb', 'base'] },
   soc:  { dir: 'soc', name: "Women's Soccer", playoff: 'NCAA Tourney', wins: 15, titles: ["women's soccer", 'soc', 'soccer'] }
 };
 // Short names for conference cards (anything else: the stored name without "Conference").
@@ -192,7 +192,9 @@ const CONF_KEYS = { 'american athletic': 'american', american: 'american', 'mid-
 const confKey = n => { const t = String(n || '').trim().toLowerCase().replace(/\s+conference$/, ''); return CONF_KEYS[t] || S365.slug(t); };
 
 const TYPE = /^conf/i.test(S365.param('type', '')) ? 'conf' : 'program';
-const SPORT_KEY = SPORTS[String(S365.param('sport', 'fb')).toLowerCase()] ? String(S365.param('sport', 'fb')).toLowerCase() : 'fb';
+const SPORT_ALIAS = { base: 'bsb', baseball: 'bsb', football: 'fb' };   // older or spelled-out names still work
+const SPORT_RAW = String(S365.param('sport', 'fb')).toLowerCase(), SPORT_IN = SPORT_ALIAS[SPORT_RAW] || SPORT_RAW;
+const SPORT_KEY = SPORTS[SPORT_IN] ? SPORT_IN : 'fb';
 const SPORT = SPORTS[SPORT_KEY];
 const A = S365.slug(S365.param('a', '')), B = S365.slug(S365.param('b', ''));
 const yearParam = k => { const v = parseInt(S365.param(k, ''), 10); return v > 1800 ? v : null; };
