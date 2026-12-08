@@ -1,7 +1,7 @@
 import asyncio
 from playwright.async_api import async_playwright
-BASE = 'https://jackm365sports-tech.github.io/SicEm365/baylor-head-to-head-22.html'
-CASES = [('dykes-vs-aranda', '?a=sonny-dykes-tcu&b=dave-aranda')]
+BASE = 'https://jackm365sports-tech.github.io/SicEm365/baylor-head-to-head-23.html'
+CASES = [('dykes-vs-aranda', '?a=sonny-dykes-tcu&b=dave-aranda'), ('traylor-vs-aranda', '?a=jeff-traylor&b=dave-aranda')]
 WIDTHS = [('desktop', 720), ('phone', 390)]
 async def main():
     async with async_playwright() as p:
@@ -19,4 +19,3 @@ async def main():
             await ctx.close()
         await b.close()
 asyncio.run(main())
-# rerun 1796746810
