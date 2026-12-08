@@ -131,7 +131,7 @@ html, body { margin: 0; }
   The gold tag on a coach's card shows the Tenure column (blank = "Career").
 
   Example:
-    <iframe src="https://jackm365sports-tech.github.io/SicEm365/baylor-head-to-head-23.html?a=dave-aranda&b=jeff-traylor"
+    <iframe src="https://jackm365sports-tech.github.io/SicEm365/baylor-head-to-head-24.html?a=dave-aranda&b=jeff-traylor"
             style="width:100%;aspect-ratio:2/1;border:0" title="Head-to-Head"></iframe>
 -->
 <div class="s365 s365--card" id="h2h">
@@ -148,7 +148,7 @@ html, body { margin: 0; }
 (() => {
 // ---- Settings ----------------------------------------------------------
 // Increase the build number every time this file changes.
-const APP_BUILD = '1.0.23';
+const APP_BUILD = '1.0.24';
 // "Head to Head" tab of the portal tracker sheet, published to the web as CSV.
 const SHEET_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSLYutPLmXzuAGDxJrLFkQARiYvIVZgVShebS7htpENK4XRKxPNQ0cXOwM5nWqIYhcwBRCTsBiyHeOl/pub?single=true&output=csv&gid=3';
 const ESPN_STATS = id => `https://site.web.api.espn.com/apis/common/v3/sports/football/college-football/athletes/${id}/stats`;
@@ -297,6 +297,22 @@ function theme(p) {
   return { main, accent, on: lum(main) > .45 ? '#111111' : '#ffffff', text: lum(main) > .3 ? '#111111' : main };
 }
 const themeVars = (k, t) => `--${k}-main:${t.main};--${k}-accent:${t.accent};--${k}-on:${t.on};--${k}-text:${t.text}`;
+// "Baylor head coach, 2020–26" -> job on one line, years on the next.
+const roleHtml = t => { const m = String(t).match(/^(.*),\s*(\d{4}.*)$/); return m ? `${esc(m[1])}<br>${esc(m[2])}` : esc(t); };
+// Bars snapped to whole screen pixels, so every row's bar is the same thickness on phones.
+function snapBars() {
+  const d = window.devicePixelRatio || 1;
+  document.querySelectorAll('#h2h .hh-track').forEach(t => {
+    t.style.height = ''; t.style.transform = '';
+    const h = Math.max(1, Math.round(t.getBoundingClientRect().height * d)) / d;
+    t.style.height = h + 'px';
+    const top = t.getBoundingClientRect().top;
+    t.style.transform = `translateY(${Math.round(top * d) / d - top}px)`;
+  });
+}
+let snapQueued = false;
+const queueSnap = () => { if (!snapQueued) { snapQueued = true; requestAnimationFrame(() => { snapQueued = false; snapBars(); }); } };
+window.addEventListener('resize', queueSnap);
 function card(p, spanLabel, teamLine, side) {
   let style = '';
   if (!blank(p.Team)) {
@@ -307,7 +323,7 @@ function card(p, spanLabel, teamLine, side) {
   }
   return `<div class="hh-card side-${side}"${style}>${photoHtml(p)}
     <div class="hh-name">${esc(p.Name)}</div>
-    <div class="hh-role">${esc(p['Title / Position'] || '')}</div>
+    <div class="hh-role">${roleHtml(p['Title / Position'] || '')}</div>
     <div class="hh-season">${blank(p.Team) ? '' : S365.logo(p.Team, 'sm')}<span>${esc(teamLine)}</span></div>
     <span class="hh-span">${esc(spanLabel)}</span></div>`;
 }
@@ -484,6 +500,8 @@ async function render(rows) {
   if (!html) return S365.status(body, 'empty', 'No stats found for these two yet.');
   const vars = esc(themeVars('a', theme(a)) + ';' + themeVars('b', theme(b)));
   body.innerHTML = `<div class="hh" style="${vars}">${card(a, sa, ta, 'a')}<div class="hh-rows">${html}</div>${card(b, sb, tb, 'b')}</div>`;
+  queueSnap();
+  if (window.ResizeObserver) new ResizeObserver(queueSnap).observe(body);
   body.querySelectorAll('.hh-card[data-hd]').forEach(c => {
     const img = new Image();
     img.onerror = () => c.style.setProperty('--logo', `url('${c.dataset.logo}')`);
