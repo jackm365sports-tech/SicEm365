@@ -111,7 +111,12 @@ def games_teams(season):
         info = get(f'{CORE}/seasons/{season}/teams/{tid}') or {}
         conf = group_name(info['groups']['$ref']) if info.get('groups') else ''
         sched = get(f'{SITE}/teams/{tid}/schedule?season={season}') or {}
-        return tid, conf, sched.get('events', [])
+        evs = sched.get('events', [])
+        if SPORT == 'base':   # baseball's default schedule leaves out most postseason games: ask for them too
+            post = get(f'{SITE}/teams/{tid}/schedule?season={season}&seasontype=3') or {}
+            have = {e['id'] for e in evs}
+            evs += [e for e in post.get('events', []) if e['id'] not in have]
+        return tid, conf, evs
     with ThreadPoolExecutor(8) as ex: res = list(ex.map(team, ids))
     conf_of = {tid: conf for tid, conf, _ in res}
     # ESPN's soccer/baseball conference data is patchy: use each school's basketball conference that school year
