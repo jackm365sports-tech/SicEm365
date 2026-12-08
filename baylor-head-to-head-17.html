@@ -90,6 +90,10 @@ html, body { margin: 0; }
   #h2h .hh-span { font-size: calc(8 * var(--u)); padding: calc(2 * var(--u)) calc(5 * var(--u)); margin-top: calc(2 * var(--u)); letter-spacing: .02em; }
   #h2h .hh-rows { column-gap: calc(4 * var(--u)); }
   #h2h .hh-label { font-size: calc(7.5 * var(--u)); min-width: calc(58 * var(--u)); max-width: calc(74 * var(--u)); letter-spacing: .02em; }
+  /* Two stat names in one row: one line each, a bit smaller, so they never wrap into each other. */
+  #h2h .hh-label:has(.hh-la, .hh-lb) { font-size: calc(6.5 * var(--u)); max-width: none; letter-spacing: 0; line-height: 1.05; }
+  #h2h .hh-label .hh-la, #h2h .hh-label .hh-lb { white-space: nowrap; }
+  #h2h .hh-label .hh-lb { margin-top: .25em; }
   #h2h .hh-val { font-size: calc(10.5 * var(--u)); }
   #h2h .hh-track { height: calc(3.5 * var(--u)); min-width: calc(8 * var(--u)); }
 }
@@ -114,7 +118,7 @@ html, body { margin: 0; }
   The gold tag on a coach's card shows the Tenure column (blank = "Career").
 
   Example:
-    <iframe src="https://jackm365sports-tech.github.io/SicEm365/baylor-head-to-head-16.html?a=dave-aranda&b=jeff-traylor"
+    <iframe src="https://jackm365sports-tech.github.io/SicEm365/baylor-head-to-head-17.html?a=dave-aranda&b=jeff-traylor"
             style="width:100%;aspect-ratio:2/1;border:0" title="Head-to-Head"></iframe>
 -->
 <div class="s365 s365--card" id="h2h">
@@ -131,7 +135,7 @@ html, body { margin: 0; }
 (() => {
 // ---- Settings ----------------------------------------------------------
 // Increase the build number every time this file changes.
-const APP_BUILD = '1.0.16';
+const APP_BUILD = '1.0.17';
 // "Head to Head" tab of the portal tracker sheet, published to the web as CSV.
 const SHEET_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSLYutPLmXzuAGDxJrLFkQARiYvIVZgVShebS7htpENK4XRKxPNQ0cXOwM5nWqIYhcwBRCTsBiyHeOl/pub?single=true&output=csv&gid=3';
 const ESPN_STATS = id => `https://site.web.api.espn.com/apis/common/v3/sports/football/college-football/athletes/${id}/stats`;
