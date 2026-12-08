@@ -54,7 +54,8 @@ store = json.load(open(OUT)) if os.path.exists(OUT) else {'seasons': {}}
 store.setdefault('seasons', {})
 todo = [y for y in range(FIRST, CURRENT + 1) if str(y) not in store['seasons']] + ([CURRENT] if str(CURRENT) in store['seasons'] else [])
 for y in todo:
-    rows = cfbd('/stats/player/season', year=y, seasonType='both')
+    fbs = {t['school'] for t in cfbd('/teams/fbs', year=y)}
+    rows = [r for r in cfbd('/stats/player/season', year=y, seasonType='both') if r.get('team') in fbs]
     players = defaultdict(dict)
     for r in rows:
         try: v = float(r['stat'])
