@@ -4,6 +4,9 @@ records by season for men's & women's basketball, women's soccer and baseball, f
 SPORT=mbb|wbb|soc|base. Writes conferences/<sport>.json in the same shape as football.json.
 Coverage (what ESPN has complete): basketball 2002-, baseball 2021-, soccer 2023-.
 Past seasons are fetched once; the current season is refetched every run.
+For the sports in HISTORY_SPORTS it also saves every game, for the program comparison embed:
+history/<sport>/<season>.json  {"games": [[date, home, away, home conf, away conf, home score, away score, flags], ...]}
+flags: c = conference game, s = postseason, p = NCAA Tournament. Seasons missing that file are refetched.
 """
 import json, os, re, sys, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -25,6 +28,9 @@ if SPORT in ('mbb', 'wbb'): CURRENT = NOW.year + 1 if NOW.month >= 10 else NOW.y
 elif SPORT == 'base': CURRENT = NOW.year if NOW.month >= 2 else NOW.year - 1
 else: CURRENT = NOW.year if NOW.month >= 8 else NOW.year - 1
 MAX_NEW = int(os.environ.get('MAX_NEW_SEASONS', '30'))
+HISTORY_SPORTS = {'base', 'soc'}       # add 'mbb', then 'wbb', when their program comparisons are turned on
+HISTORY = SPORT in HISTORY_SPORTS
+hist_path = lambda y: f'history/{SPORT}/{y}.json'
 NOT_NCAA = re.compile(r'\bNIT\b|\bWNIT\b|\bCBI\b|\bCIT\b|\bWBI\b|invitational|crown|classic|vegas|\bTBC\b|conference|tournament -|' +
                       r'big 12|sec |acc |big ten|big east|pac-12|american|mountain west|atlantic 10|west coast|missouri valley', re.I)
 IS_NCAA = re.compile(r"basketball championship|ncaa|region|final four|first four|opening round|national championship|"
@@ -94,7 +100,7 @@ def games_scoreboard(season):
         for c in comp['competitors']:
             teams.append((c['team'].get('location') or c['team'].get('displayName'), conf_ids.get(c['team'].get('conferenceId'), ''), c.get('score'), c.get('homeAway')))
         notes = ' / '.join(n.get('headline', '') for n in comp.get('notes', []))
-        out.append((e['id'], teams, e.get('season', {}).get('type'), notes))
+        out.append((e['id'], teams, e.get('season', {}).get('type'), notes, str(e.get('date', ''))[:10]))
     return out
 
 def games_teams(season):
@@ -136,17 +142,17 @@ def games_teams(season):
                     and (teams[0][1] != teams[1][1] or day >= f'{season}-11-18'):
                 stype, notes = 3, notes or 'NCAA Tournament'
             if SPORT == 'soc' and str(e.get('date', ''))[:4] > str(season): continue   # spring games
-            out.append((e['id'], teams, stype, notes))
+            out.append((e['id'], teams, stype, notes, day))
     return out
 
 store = json.load(open(OUT)) if os.path.exists(OUT) else {'names': {}, 'seasons': {}}
 names, seasons = store['names'], store['seasons']
-todo = [y for y in range(CFG['first'], CURRENT + 1) if str(y) not in seasons][:MAX_NEW]
-if str(CURRENT) in seasons: todo.append(CURRENT)
+todo = [y for y in range(CFG['first'], CURRENT + 1) if str(y) not in seasons or (HISTORY and not os.path.exists(hist_path(y)))][:MAX_NEW]
+if str(CURRENT) in seasons and CURRENT not in todo: todo.append(CURRENT)
 for y in todo:
     games = (games_scoreboard if CFG['mode'] == 'scoreboard' else games_teams)(y)
-    pairs, post, playoff, teams, members = {}, {}, {}, {}, {}
-    for gid, side, stype, notes in games:
+    pairs, post, playoff, teams, members, hist = {}, {}, {}, {}, {}, []
+    for gid, side, stype, notes, day in games:
         if len(side) != 2: continue
         (t1, c1, s1, _), (t2, c2, s2, _) = side
         try: s1, s2 = float(s1), float(s2)
@@ -161,8 +167,15 @@ for y in todo:
             rec = pairs.setdefault(f'{a}|{b}', [0, 0, 0]); rec[0 if r > 0 else 1 if r < 0 else 2] += 1
         for team, oppc, r in ((t1, k2, res), (t2, k1, -res)):
             t = teams.setdefault(team, {}).setdefault(oppc, [0, 0, 0]); t[0 if r > 0 else 1 if r < 0 else 2] += 1
+        ncaa = str(stype) == '3' and ((SPORT == 'soc') or (bool(notes) and bool(IS_NCAA.search(notes)) and not NOT_NCAA.search(notes)))
+        if HISTORY:
+            home, away = (side[1], side[0]) if side[0][3] == 'away' else (side[0], side[1])
+            hs, as_ = (s2, s1) if side[0][3] == 'away' else (s1, s2)
+            hk, ak = (k2, k1) if side[0][3] == 'away' else (k1, k2)
+            fl = ('c' if k1 == k2 and k1 != 'independents' else '') + ('s' if str(stype) == '3' else '') + ('p' if ncaa else '')
+            num = lambda v: int(v) if float(v).is_integer() else v
+            hist.append([day, home[0], away[0], hk, ak, num(hs), num(as_), fl])
         if str(stype) == '3':
-            ncaa = (SPORT == 'soc') or (bool(notes) and bool(IS_NCAA.search(notes)) and not NOT_NCAA.search(notes))
             for team, conf, r in ((t1, k1, res), (t2, k2, -res)):
                 p = post.setdefault(conf, [0, 0, 0]); p[0 if r > 0 else 1 if r < 0 else 2] += 1
                 if ncaa:
@@ -171,7 +184,10 @@ for y in todo:
                     if team not in q['teams']: q['teams'].append(team)
     seasons[str(y)] = {'pairs': pairs, 'postseason': post, 'playoff': playoff, 'teams': teams, 'members': dict(sorted(members.items()))}
     print(SPORT, y, len(games), 'games,', len(pairs), 'pairs,', sum(len(v['teams']) for v in playoff.values()), 'NCAA tournament teams')
-    sample = sorted({n for _, _, st, n in games if str(st) == '3' and n})[:6]
+    if HISTORY:
+        os.makedirs(f'history/{SPORT}', exist_ok=True)
+        json.dump({'season': y, 'games': sorted(hist)}, open(hist_path(y), 'w'), separators=(',', ':'))
+    sample = sorted({n for _, _, st, n, _ in games if str(st) == '3' and n})[:6]
     if sample: print('   postseason labels:', sample)
 
 store['seasons'] = dict(sorted(seasons.items()))
