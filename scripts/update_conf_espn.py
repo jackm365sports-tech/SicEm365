@@ -48,7 +48,7 @@ def get(url, tries=4):
             req = urllib.request.Request(url, headers={'User-Agent': 'SicEm365'})
             with urllib.request.urlopen(req, timeout=60) as r: return json.loads(r.read())
         except urllib.error.HTTPError as e:
-            if e.code == 404: return None
+            if e.code in (400, 404): return None
             if a == tries - 1: raise
         except Exception:
             if a == tries - 1: raise
@@ -68,8 +68,13 @@ def games_scoreboard(season):
     while d <= end:
         weeks.append((d, min(d + timedelta(days=6), end))); d += timedelta(days=7)
     def week(w):
-        r = get(f"{SITE}/scoreboard?dates={w[0]:%Y%m%d}-{w[1]:%Y%m%d}&groups=50&limit=1000") or {}
-        return r.get('events', [])
+        r = get(f"{SITE}/scoreboard?dates={w[0]:%Y%m%d}-{w[1]:%Y%m%d}&groups=50&limit=1000")
+        if r is not None: return r.get('events', [])
+        evs = []                     # older seasons don't take date ranges: one day at a time
+        for i in range((w[1] - w[0]).days + 1):
+            r = get(f"{SITE}/scoreboard?dates={w[0] + timedelta(days=i):%Y%m%d}&groups=50&limit=1000") or {}
+            evs += r.get('events', [])
+        return evs
     with ThreadPoolExecutor(6) as ex: evs = [e for ws in ex.map(week, weeks) for e in ws]
     conf_ids = {}
     for e in evs:
@@ -100,6 +105,12 @@ def games_teams(season):
         return tid, conf, sched.get('events', [])
     with ThreadPoolExecutor(8) as ex: res = list(ex.map(team, ids))
     conf_of = {tid: conf for tid, conf, _ in res}
+    if SPORT == 'soc':
+        # ESPN has no soccer conferences: use each school's women's basketball conference that school year.
+        wbb = json.load(open('conferences/wbb.json')) if os.path.exists('conferences/wbb.json') else {'seasons': {}, 'names': {}}
+        members = wbb['seasons'].get(str(season + 1), wbb['seasons'].get(str(season), {})).get('members', {})
+        loc = {t['team']['id']: t['team'].get('location') for t in tl['sports'][0]['leagues'][0]['teams']}
+        conf_of = {tid: wbb['names'].get(members.get(loc.get(tid)), '') for tid in ids}
     seen, out = set(), []
     for _, _, evs in res:
         for e in evs:
@@ -121,7 +132,7 @@ todo = [y for y in range(CFG['first'], CURRENT + 1) if str(y) not in seasons][:M
 if str(CURRENT) in seasons: todo.append(CURRENT)
 for y in todo:
     games = (games_scoreboard if CFG['mode'] == 'scoreboard' else games_teams)(y)
-    pairs, post, playoff, teams = {}, {}, {}, {}
+    pairs, post, playoff, teams, members = {}, {}, {}, {}, {}
     for gid, side, stype, notes in games:
         if len(side) != 2: continue
         (t1, c1, s1, _), (t2, c2, s2, _) = side
@@ -130,6 +141,7 @@ for y in todo:
         k1, k2 = ckey(c1), ckey(c2)
         if not k1 or not k2: continue     # a non-Division I opponent
         names.setdefault(k1, c1); names.setdefault(k2, c2)
+        members[t1] = k1; members[t2] = k2
         res = 1 if s1 > s2 else -1 if s1 < s2 else 0
         if k1 != k2:
             a, b = sorted([k1, k2]); r = res if a == k1 else -res
@@ -144,7 +156,7 @@ for y in todo:
                     q = playoff.setdefault(conf, {'w': 0, 'l': 0, 't': 0, 'teams': []})
                     q['w' if r > 0 else 'l' if r < 0 else 't'] += 1
                     if team not in q['teams']: q['teams'].append(team)
-    seasons[str(y)] = {'pairs': pairs, 'postseason': post, 'playoff': playoff, 'teams': teams}
+    seasons[str(y)] = {'pairs': pairs, 'postseason': post, 'playoff': playoff, 'teams': teams, 'members': dict(sorted(members.items()))}
     print(SPORT, y, len(games), 'games,', len(pairs), 'pairs,', sum(len(v['teams']) for v in playoff.values()), 'NCAA tournament teams')
     sample = sorted({n for _, _, st, n in games if str(st) == '3' and n})[:6]
     if sample: print('   postseason labels:', sample)
