@@ -1,76 +1,86 @@
 """FBS national leaders by season, for the head-to-head's bars in mixed-position rows.
 
-From ESPN's season stats for every FBS player. Counting stats: the highest total. Rates and averages
-use NCAA-style minimums (see MIN below) so a one-carry 60-yard average can't "lead the nation".
-Writes leaders/football.json: {"seasons": {"2025": {"rushing.rushingYards": 1846, ...}}}.
-Past seasons are fetched once; the current season every run.
+From CollegeFootballData's season stats for every FBS player (regular season + bowls). Counting stats: the
+highest total. Rates use NCAA-style minimums per team game (MIN below); per-game stats divide by the team's
+games that season (from conferences/football.json). Keys match ESPN's stat names used by the embed.
+Writes leaders/football.json. Past seasons are fetched once; the current season every run.
 """
-import json, os, time, urllib.request
+import json, os, sys, time, urllib.request, urllib.parse
+from collections import defaultdict
 from datetime import datetime, timezone
 
+KEY = os.environ.get('CFBD_API_KEY') or sys.exit('CFBD_API_KEY is not set')
 OUT = 'leaders/football.json'
 NOW = datetime.now(timezone.utc)
 CURRENT = NOW.year if NOW.month >= 8 else NOW.year - 1
 FIRST = 2004
-BASE = 'https://site.web.api.espn.com/apis/common/v3/sports/football/college-football/statistics/byathlete'
 
-# stat -> (attempts stat, minimum per game played). Per-game stats need 75% of the season's most games played.
-MIN = {
-    'passing.completionPct': ('passing.passingAttempts', 15), 'passing.yardsPerPassAttempt': ('passing.passingAttempts', 15),
-    'rushing.yardsPerRushAttempt': ('rushing.rushingAttempts', 10), 'receiving.yardsPerReception': ('receiving.receptions', 2.5),
-    'kicking.fieldGoalPct': ('kicking.fieldGoalAttempts', 1), 'kicking.extraPointPct': ('kicking.extraPointAttempts', 2),
-    'punting.grossAvgPuntYards': ('punting.punts', 3.6), 'punting.netAvgPuntYards': ('punting.punts', 3.6),
+# (CFBD category, statType) -> our key
+TOTALS = {
+    ('passing', 'YDS'): 'passing.passingYards', ('passing', 'TD'): 'passing.passingTouchdowns',
+    ('rushing', 'YDS'): 'rushing.rushingYards', ('rushing', 'TD'): 'rushing.rushingTouchdowns',
+    ('receiving', 'REC'): 'receiving.receptions', ('receiving', 'YDS'): 'receiving.receivingYards', ('receiving', 'TD'): 'receiving.receivingTouchdowns',
+    ('defensive', 'TOT'): 'defensive.totalTackles', ('defensive', 'SOLO'): 'defensive.soloTackles', ('defensive', 'TFL'): 'defensive.tacklesForLoss',
+    ('defensive', 'SACKS'): 'defensive.sacks', ('defensive', 'PD'): 'defensive.passesDefended', ('interceptions', 'INT'): 'defensiveinterceptions.interceptions',
+    ('fumbles', 'REC'): 'general.fumblesRecovered', ('kicking', 'FGM'): 'kicking.fieldGoalsMade', ('kicking', 'FGA'): 'kicking.fieldGoalAttempts',
+    ('kicking', 'LONG'): 'kicking.longFieldGoalMade', ('kicking', 'XPM'): 'kicking.extraPointsMade', ('kicking', 'PTS'): 'scoring.totalPoints',
+    ('punting', 'NO'): 'punting.punts', ('punting', 'YDS'): 'punting.puntYards', ('punting', 'LONG'): 'punting.longPunt',
+    ('punting', 'In 20'): 'punting.puntsInside20',
 }
-PER_GAME = {'passing.passingYardsPerGame', 'rushing.rushingYardsPerGame', 'receiving.receivingYardsPerGame', 'scoring.totalPointsPerGame'}
+# rate key -> (numerator, denominator, minimum denominator per team game, multiplier)
+RATES = {
+    'passing.completionPct': (('passing', 'COMPLETIONS'), ('passing', 'ATT'), 15, 100),
+    'passing.yardsPerPassAttempt': (('passing', 'YDS'), ('passing', 'ATT'), 15, 1),
+    'rushing.yardsPerRushAttempt': (('rushing', 'YDS'), ('rushing', 'CAR'), 10, 1),
+    'receiving.yardsPerReception': (('receiving', 'YDS'), ('receiving', 'REC'), 2.5, 1),
+    'kicking.fieldGoalPct': (('kicking', 'FGM'), ('kicking', 'FGA'), 1, 100),
+    'punting.grossAvgPuntYards': (('punting', 'YDS'), ('punting', 'NO'), 3.6, 1),
+}
+PER_GAME = {'passing.passingYardsPerGame': ('passing', 'YDS'), 'rushing.rushingYardsPerGame': ('rushing', 'YDS'),
+            'receiving.receivingYardsPerGame': ('receiving', 'YDS')}
 
-def get(url):
+def cfbd(path, **params):
+    url = 'https://api.collegefootballdata.com' + path + '?' + urllib.parse.urlencode(params)
     for a in range(4):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'SicEm365'}), timeout=60) as r:
-                return json.loads(r.read())
+            req = urllib.request.Request(url, headers={'Authorization': 'Bearer ' + KEY, 'Accept': 'application/json'})
+            with urllib.request.urlopen(req, timeout=120) as r: return json.loads(r.read())
         except Exception:
             if a == 3: raise
-            time.sleep(3 * (a + 1))
+            time.sleep(5 * (a + 1))
 
-def season_players(y):
-    players = {}
-    for cat in ('offense', 'defense', 'specialTeams'):
-        page = 1
-        while True:
-            d = get(f'{BASE}?season={y}&seasontype=2&limit=500&page={page}&category={cat}&qualified=false')
-            names = {c['name']: c['names'] for c in d.get('categories', [])}
-            for a in d.get('athletes', []):
-                row = players.setdefault(a['athlete']['id'], {})
-                for c in a.get('categories', []):
-                    for n, v in zip(names.get(c['name'], []), c.get('values', [])):
-                        if v not in (None, ''):
-                            try: row[f"{c['name']}.{n}"] = float(v)
-                            except (TypeError, ValueError): pass
-            pages = (d.get('pagination') or {}).get('pages', 1)
-            if page >= pages: break
-            page += 1
-    return players
-
+fb = json.load(open('conferences/football.json')) if os.path.exists('conferences/football.json') else {'seasons': {}}
 store = json.load(open(OUT)) if os.path.exists(OUT) else {'seasons': {}}
+store.setdefault('seasons', {})
 todo = [y for y in range(FIRST, CURRENT + 1) if str(y) not in store['seasons']] + ([CURRENT] if str(CURRENT) in store['seasons'] else [])
 for y in todo:
-    players = season_players(y)
-    gp_max = max((p.get('general.gamesPlayed', 0) for p in players.values()), default=0)
+    rows = cfbd('/stats/player/season', year=y, seasonType='both')
+    players = defaultdict(dict)
+    for r in rows:
+        try: v = float(r['stat'])
+        except (TypeError, ValueError): continue
+        p = players[(r.get('playerId'), r.get('team'))]
+        p[(r.get('category'), r.get('statType'))] = v
+        p['team'] = r.get('team')
+    tg = {t: sum(sum(x) for x in recs.values()) for t, recs in fb['seasons'].get(str(y), {}).get('teams', {}).items()}
     best = {}
+    def put(k, v):
+        if v is not None and v > best.get(k, float('-inf')): best[k] = v
     for p in players.values():
-        gp = p.get('general.gamesPlayed', 0) or 0
-        for k, v in p.items():
-            if k in MIN:
-                att, per = MIN[k]
-                if p.get(att, 0) < per * max(gp, 1): continue
-            if k in PER_GAME and gp < 0.75 * gp_max: continue
-            if v > best.get(k, float('-inf')): best[k] = v
+        games = tg.get(p['team']) or 12
+        for src, k in TOTALS.items():
+            if src in p: put(k, p[src])
+        for k, (num, den, per, mult) in RATES.items():
+            if p.get(den, 0) >= per * games and p.get(den): put(k, mult * p.get(num, 0) / p[den])
+        for k, src in PER_GAME.items():
+            if src in p: put(k, p[src] / games)
     store['seasons'][str(y)] = {k: round(v, 2) for k, v in sorted(best.items())}
-    print(y, len(players), 'players;', 'rush yds', best.get('rushing.rushingYards'), '| yds/carry', best.get('rushing.yardsPerRushAttempt'),
-          '| comp %', best.get('passing.completionPct'), '| punt avg', best.get('punting.grossAvgPuntYards'))
+    print(y, len(players), 'players;', 'rush yds', best.get('rushing.rushingYards'), '| yds/carry', round(best.get('rushing.yardsPerRushAttempt', 0), 2),
+          '| comp %', round(best.get('passing.completionPct', 0), 1), '| pass yds/g', round(best.get('passing.passingYardsPerGame', 0), 1),
+          '| punt avg', round(best.get('punting.grossAvgPuntYards', 0), 1))
 store['seasons'] = dict(sorted(store['seasons'].items()))
 store['updated'] = NOW.strftime('%Y-%m-%dT%H:%MZ')
-store['minimums'] = {k: f'{per} {att.split(".")[1]} per game' for k, (att, per) in MIN.items()}
-store['minimums']['per-game stats'] = 'played 75% of the most games anyone played that season'
+store['minimums'] = {k: f'{per} per team game ({den[1]})' for k, (num, den, per, mult) in RATES.items()}
+store['note'] = 'Per-game stats use the team\'s games that season. Not available: YAC, net punt avg, 50+ FGs, forced fumbles, XP%.'
 os.makedirs('leaders', exist_ok=True)
 json.dump(store, open(OUT, 'w'), separators=(',', ':'))
