@@ -9,7 +9,7 @@ from datetime import datetime, timezone
 
 KEY = os.environ.get('CFBD_API_KEY') or sys.exit('CFBD_API_KEY is not set')
 OUT = 'conferences/football.json'
-FIRST = int(os.environ.get('FIRST_SEASON', '1869'))
+FIRST = int(os.environ.get('FIRST_SEASON', '1996'))   # the Big 12's first season
 NOW = datetime.now(timezone.utc)
 CURRENT = NOW.year if NOW.month >= 8 else NOW.year - 1
 MAX_NEW = int(os.environ.get('MAX_NEW_SEASONS', '200'))
@@ -52,6 +52,7 @@ def cfbd(path, **params):
 
 store = json.load(open(OUT)) if os.path.exists(OUT) else {'names': {}, 'seasons': {}}
 names, seasons = store['names'], store['seasons']
+for y in [y for y in seasons if int(y) < FIRST]: del seasons[y]   # keep only FIRST_SEASON on
 todo = sorted(REDO) + [y for y in range(FIRST, CURRENT + 1) if str(y) not in seasons and y not in REDO][:MAX_NEW]
 if str(CURRENT) in seasons: todo.append(CURRENT)   # the current season is always refreshed
 calls = 0
@@ -75,8 +76,10 @@ for y in todo:
             t = teams.setdefault(team, {}).setdefault(oppc, [0, 0, 0]); t[0 if r > 0 else 1 if r < 0 else 2] += 1
         if g.get('seasonType') == 'postseason':
             notes = g.get('notes') or ''
-            is_playoff = bool(re.search(r'playoff|\bcfp\b|fcs championship', notes, re.I)) or \
-                bool(SEMIS.get(y) and re.search(SEMIS[y], notes, re.I)) or \
+            # CFP only: FBS vs. FBS (FCS playoff games are left out so they don't mix into CFP numbers).
+            is_fbs = g.get('homeClassification') == 'fbs' and g.get('awayClassification') == 'fbs'
+            is_playoff = is_fbs and bool(re.search(r'playoff|\bcfp\b', notes, re.I)) or \
+                is_fbs and bool(SEMIS.get(y) and re.search(SEMIS[y], notes, re.I)) or \
                 {g['homeTeam'], g['awayTeam']} in PLAYOFF_GAMES.get(y, [])
             for team, conf, r in ((g['homeTeam'], hc, res), (g['awayTeam'], ac, -res)):
                 p = post.setdefault(conf, [0, 0, 0]); p[0 if r > 0 else 1 if r < 0 else 2] += 1
@@ -92,7 +95,7 @@ for y in todo:
 store['seasons'] = dict(sorted(seasons.items()))
 store['updated'] = NOW.strftime('%Y-%m-%dT%H:%MZ')
 store['note'] = ('pairs "a|b": [a wins, b wins, ties]. postseason/teams: [wins, losses, ties]. '
-                 'playoff = games whose notes say Playoff/CFP (CFP for FBS, FCS playoffs for FCS); appearances = len(teams).')
+                 'playoff = College Football Playoff games only (FBS); appearances = len(teams). Seasons start in 1996 (the Big 12).')
 os.makedirs('conferences', exist_ok=True)
 json.dump(store, open(OUT, 'w'), separators=(',', ':'))
 print(f'{calls} CollegeFootballData calls; {len(seasons)} seasons stored')
