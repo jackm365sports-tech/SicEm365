@@ -118,6 +118,7 @@ for row in rows:
     out[row['ID']] = {'name': row['Name'], 'seasons': [[s, y] for s, y in seasons],
                       'vs': dict(sorted(vs.items(), key=lambda kv: -(kv[1][0] + kv[1][1] + kv[1][2])))}
     tot = [sum(v[i] for v in vs.values()) for i in range(3)]
-    print(row['ID'], f'{len(seasons)} seasons', 'total %d-%d-%d' % tuple(tot))
+    trim = ', '.join(f'{s} {y}: {a or "start"} to {b or "end"}' for (s, y), (a, b) in cuts.items())
+    print(row['ID'], f'{len(seasons)} seasons', 'total %d-%d-%d' % tuple(tot), f'(trimmed {trim})' if trim else '')
 json.dump({'updated': NOW.strftime('%Y-%m-%dT%H:%MZ'), 'names': fb['names'], 'coaches': out},
           open('conferences/coaches-football.json', 'w'), indent=1)
