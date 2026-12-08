@@ -29,6 +29,13 @@ html, body { margin: 0; }
   color: var(--s365-ink); border: calc(2 * var(--u)) solid var(--s365-gold); border-radius: calc(12 * var(--u)); padding: calc(10 * var(--u)) calc(8 * var(--u)); overflow: hidden;
   /* Team logo filling the card's height (sides cropped), with the team's primary color over it at 25%. */
   position: relative; isolation: isolate; background: #fff var(--logo, none) center / auto 100% no-repeat; }
+/* Team colors for each side: border, photo ring, initials, season tag. */
+#h2h .hh-card.side-a { --main: var(--a-main); --accent: var(--a-accent); --on: var(--a-on); --text: var(--a-text); }
+#h2h .hh-card.side-b { --main: var(--b-main); --accent: var(--b-accent); --on: var(--b-on); --text: var(--b-text); }
+#h2h .hh-card.side-a, #h2h .hh-card.side-b { border-color: var(--main); }
+#h2h .hh-card .hh-photo { box-shadow: 0 0 0 calc(3 * var(--u)) var(--accent); }
+#h2h .hh-card .hh-initials { color: var(--text); }
+#h2h .hh-card .hh-span { background: var(--main); color: var(--on); }
 #h2h .hh-card::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--tc, var(--s365-green)); opacity: .25; }
 #h2h .hh-name, #h2h .hh-role, #h2h .hh-season span { text-shadow: 0 0 calc(3 * var(--u)) #fff, 0 0 calc(6 * var(--u)) #fff, 0 0 calc(10 * var(--u)) #fff; }
 #h2h .hh-photo { width: calc(82 * var(--u)); height: calc(82 * var(--u)); border-radius: 50%; overflow: hidden; flex: none;
@@ -62,15 +69,21 @@ html, body { margin: 0; }
 /* Different positions: two stats of equal weight, centered; the arrow points to the side each one belongs to. */
 #h2h .hh-label .hh-la, #h2h .hh-label .hh-lb { display: block; }
 #h2h .hh-label .hh-lb { margin-top: .45em; }
-#h2h .hh-label i { font-style: normal; font-size: .8em; color: var(--s365-green); }
+#h2h .hh-label i { font-style: normal; font-size: .8em; }
+#h2h .hh-label .hh-la i { color: var(--a-text); }
+#h2h .hh-label .hh-lb i { color: var(--b-text); }
 #h2h .hh-label .hh-la i { margin-right: .3em; }
 #h2h .hh-label .hh-lb i { margin-left: .3em; }
 #h2h .hh-val { font-size: calc(15 * var(--u)); font-weight: 800; color: var(--s365-ink); font-variant-numeric: tabular-nums; white-space: nowrap; line-height: 1.1; }
-#h2h .hh-val.lead { color: var(--s365-green); }
+#h2h .hh-a .hh-val.lead { color: var(--a-text); }
+#h2h .hh-b .hh-val.lead { color: var(--b-text); }
 #h2h .hh-track { flex: 1; height: calc(6 * var(--u)); border-radius: 999px; background: var(--s365-surface-2); overflow: hidden; display: flex; min-width: calc(16 * var(--u)); width: 100%; }
 #h2h .hh-a .hh-track { justify-content: flex-end; }
-#h2h .hh-fill { height: 100%; border-radius: 999px; background: #b9c4bc; }
-#h2h .hh-fill.lead { background: var(--s365-gold); }
+/* Each side's bars in its team's color; the trailing side's bar is faded. */
+#h2h .hh-fill { height: 100%; border-radius: 999px; opacity: .35; }
+#h2h .hh-a .hh-fill { background: var(--a-main); }
+#h2h .hh-b .hh-fill { background: var(--b-main); }
+#h2h .hh-fill.lead { opacity: 1; }
 #h2h .hh-row.no-bars .hh-track { visibility: hidden; }
 
 /* ---- Phones: same layout, smaller cards ---- */
@@ -81,7 +94,8 @@ html, body { margin: 0; }
   #h2h .s365-body { padding: calc(5 * var(--u)) calc(6 * var(--u)); }
   #h2h .hh { grid-template-columns: calc(76 * var(--u)) minmax(0, 1fr) calc(76 * var(--u)); gap: calc(5 * var(--u)); }
   #h2h .hh-card { padding: calc(5 * var(--u)) calc(4 * var(--u)); border-width: calc(1.5 * var(--u)); border-radius: calc(8 * var(--u)); gap: calc(2 * var(--u)); }
-  #h2h .hh-photo { width: calc(44 * var(--u)); height: calc(44 * var(--u)); box-shadow: 0 0 0 calc(2 * var(--u)) var(--s365-gold); margin-bottom: calc(2 * var(--u)); }
+  #h2h .hh-photo { width: calc(44 * var(--u)); height: calc(44 * var(--u)); margin-bottom: calc(2 * var(--u)); }
+  #h2h .hh-card .hh-photo { box-shadow: 0 0 0 calc(2 * var(--u)) var(--accent); }
   #h2h .hh-initials { font-size: calc(15 * var(--u)); }
   #h2h .hh-name { font-size: calc(10.5 * var(--u)); line-height: 1.1; }
   #h2h .hh-role { display: none; }
@@ -118,7 +132,7 @@ html, body { margin: 0; }
   The gold tag on a coach's card shows the Tenure column (blank = "Career").
 
   Example:
-    <iframe src="https://jackm365sports-tech.github.io/SicEm365/baylor-head-to-head-17.html?a=dave-aranda&b=jeff-traylor"
+    <iframe src="https://jackm365sports-tech.github.io/SicEm365/baylor-head-to-head-18.html?a=dave-aranda&b=jeff-traylor"
             style="width:100%;aspect-ratio:2/1;border:0" title="Head-to-Head"></iframe>
 -->
 <div class="s365 s365--card" id="h2h">
@@ -135,7 +149,7 @@ html, body { margin: 0; }
 (() => {
 // ---- Settings ----------------------------------------------------------
 // Increase the build number every time this file changes.
-const APP_BUILD = '1.0.17';
+const APP_BUILD = '1.0.18';
 // "Head to Head" tab of the portal tracker sheet, published to the web as CSV.
 const SHEET_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSLYutPLmXzuAGDxJrLFkQARiYvIVZgVShebS7htpENK4XRKxPNQ0cXOwM5nWqIYhcwBRCTsBiyHeOl/pub?single=true&output=csv&gid=3';
 const ESPN_STATS = id => `https://site.web.api.espn.com/apis/common/v3/sports/football/college-football/athletes/${id}/stats`;
@@ -221,13 +235,26 @@ function photoHtml(p) {
 // Team colors (logos/colors.json: official primary/secondary for Power 4 schools, ESPN's color for the rest).
 let COLORS = {};
 const colorsReady = fetch('logos/colors.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).then(c => { COLORS = c; }).catch(() => {});
-function card(p, spanLabel, teamLine) {
+// A side's colors from its team: main (border, tag, bars), accent (photo ring), on (tag text), text (numbers on white).
+// Light main colors (gold, light blue) swap with a darker secondary; near-white accents fall back to main.
+const lum = hex => { const n = parseInt(String(hex).slice(1), 16); if (isNaN(n)) return 0;
+  const f = v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; };
+  return .2126 * f(n >> 16 & 255) + .7152 * f(n >> 8 & 255) + .0722 * f(n & 255); };
+function theme(p) {
+  const s = S365.slug(p.Team || ''), c = COLORS[S365.logoAlias[s] || s];
+  let main = (c && (c.primary || c)) || '#154734', accent = (c && c.secondary) || '#ffb81c';
+  if (lum(main) > .45 && accent && lum(accent) < .2) [main, accent] = [accent, main];
+  if (!accent || lum(accent) > .8) accent = main;
+  return { main, accent, on: lum(main) > .45 ? '#111111' : '#ffffff', text: lum(main) > .3 ? '#111111' : main };
+}
+const themeVars = (k, t) => `--${k}-main:${t.main};--${k}-accent:${t.accent};--${k}-on:${t.on};--${k}-text:${t.text}`;
+function card(p, spanLabel, teamLine, side) {
   let style = '';
   if (!blank(p.Team)) {
     const s = S365.slug(p.Team), key = S365.logoAlias[s] || s, c = COLORS[key], tc = c && (c.primary || c);
     style = ` style="--logo:url('${esc(S365.logoUrl(p.Team))}')${tc ? ';--tc:' + esc(tc) : ''}"`;
   }
-  return `<div class="hh-card"${style}>${photoHtml(p)}
+  return `<div class="hh-card side-${side}"${style}>${photoHtml(p)}
     <div class="hh-name">${esc(p.Name)}</div>
     <div class="hh-role">${esc(p['Title / Position'] || '')}</div>
     <div class="hh-season">${blank(p.Team) ? '' : S365.logo(p.Team, 'sm')}<span>${esc(teamLine)}</span></div>
@@ -385,7 +412,8 @@ async function render(rows) {
     root.querySelector('[data-meta]').textContent = (sa === sb ? sa + ' vs. ' + sb : sa + ' vs. ' + sb) + ' · Stats: ESPN';
   }
   if (!html) return S365.status(body, 'empty', 'No stats found for these two yet.');
-  body.innerHTML = `<div class="hh">${card(a, sa, ta)}<div class="hh-rows">${html}</div>${card(b, sb, tb)}</div>`;
+  const vars = esc(themeVars('a', theme(a)) + ';' + themeVars('b', theme(b)));
+  body.innerHTML = `<div class="hh" style="${vars}">${card(a, sa, ta, 'a')}<div class="hh-rows">${html}</div>${card(b, sb, tb, 'b')}</div>`;
 }
 
 // ---- Data --------------------------------------------------------------
