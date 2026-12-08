@@ -46,6 +46,7 @@ html, body { margin: 0; }
 #h2h .hh-role { font-size: calc(10.5 * var(--u)); color: var(--s365-ink); line-height: 1.25; max-width: 100%; }
 #h2h .hh-season { display: inline-flex; align-items: center; justify-content: center; gap: calc(5 * var(--u)); font-size: calc(10.5 * var(--u)); font-weight: 700; color: var(--s365-ink); max-width: 100%; }
 /* What this side shows (2025 season / Career / coach tenure): a gold tag so it can't be missed */
+#h2h .hh-span i, #h2h .hh-span b { font: inherit; }
 #h2h .hh-span { display: inline-block; margin-top: calc(3 * var(--u)); padding: calc(3 * var(--u)) calc(9 * var(--u)); border-radius: 999px;
   background: var(--s365-gold); color: var(--s365-green); font: 800 calc(11 * var(--u))/1.15 var(--s365-font); text-transform: uppercase; letter-spacing: .04em; max-width: 100%; }
 #h2h .hh-season .s365-logo { width: calc(18 * var(--u)); height: calc(18 * var(--u)); background: #fff; border-radius: calc(4 * var(--u)); padding: calc(2 * var(--u)); flex: none; }
@@ -77,7 +78,7 @@ html, body { margin: 0; }
 #h2h .hh-val { font-size: calc(15 * var(--u)); font-weight: 800; color: #3a3f3c; font-variant-numeric: tabular-nums; white-space: nowrap; line-height: 1.1; }
 #h2h .hh-a .hh-val.lead { color: var(--a-text); }
 #h2h .hh-b .hh-val.lead { color: var(--b-text); }
-#h2h .hh-track { flex: 1; height: calc(6 * var(--u)); border-radius: 999px; background: var(--s365-surface-2); overflow: hidden; display: flex; min-width: calc(16 * var(--u)); width: 100%; }
+#h2h .hh-track { flex: 1; height: calc(6 * var(--u)); height: max(2px, round(calc(6 * var(--u)), 1px)); border-radius: 999px; background: var(--s365-surface-2); overflow: hidden; display: flex; min-width: calc(16 * var(--u)); width: 100%; }
 #h2h .hh-a .hh-track { justify-content: flex-end; }
 /* The side that wins a stat: bar in its team's primary color. The other side: standard grey. */
 #h2h .hh-fill { height: 100%; border-radius: 999px; background: #b9c4bc; }
@@ -100,7 +101,9 @@ html, body { margin: 0; }
   #h2h .hh-role { display: none; }
   #h2h .hh-season { font-size: calc(8 * var(--u)); gap: calc(2 * var(--u)); }
   #h2h .hh-season .s365-logo { width: calc(11 * var(--u)); height: calc(11 * var(--u)); padding: calc(1 * var(--u)); }
-  #h2h .hh-span { font-size: calc(8 * var(--u)); padding: calc(2 * var(--u)) calc(5 * var(--u)); margin-top: calc(2 * var(--u)); letter-spacing: .02em; }
+  #h2h .hh-span .hh-sc { display: none; }
+  #h2h .hh-span .hh-yr { display: block; white-space: nowrap; }
+  #h2h .hh-span { line-height: 1.15; font-size: calc(8 * var(--u)); padding: calc(2 * var(--u)) calc(5 * var(--u)); margin-top: calc(2 * var(--u)); letter-spacing: .02em; }
   #h2h .hh-rows { column-gap: calc(4 * var(--u)); }
   #h2h .hh-label { font-size: calc(7.5 * var(--u)); min-width: calc(58 * var(--u)); max-width: calc(74 * var(--u)); letter-spacing: .02em; }
   /* Two stat names in one row: one line each, a bit smaller, so they never wrap into each other. */
@@ -108,7 +111,7 @@ html, body { margin: 0; }
   #h2h .hh-label .hh-la, #h2h .hh-label .hh-lb { white-space: nowrap; }
   #h2h .hh-label .hh-lb { margin-top: .25em; }
   #h2h .hh-val { font-size: calc(10.5 * var(--u)); }
-  #h2h .hh-track { height: calc(3.5 * var(--u)); min-width: calc(8 * var(--u)); }
+  #h2h .hh-track { height: calc(3.5 * var(--u)); height: max(2px, round(calc(3.5 * var(--u)), 1px)); min-width: calc(8 * var(--u)); }
 }
 </style>
 </head>
@@ -131,7 +134,7 @@ html, body { margin: 0; }
   The gold tag on a coach's card shows the Tenure column (blank = "Career").
 
   Example:
-    <iframe src="https://jackm365sports-tech.github.io/SicEm365/baylor-head-to-head-24.html?a=dave-aranda&b=jeff-traylor"
+    <iframe src="https://jackm365sports-tech.github.io/SicEm365/baylor-head-to-head-25.html?a=dave-aranda&b=jeff-traylor"
             style="width:100%;aspect-ratio:2/1;border:0" title="Head-to-Head"></iframe>
 -->
 <div class="s365 s365--card" id="h2h">
@@ -148,7 +151,7 @@ html, body { margin: 0; }
 (() => {
 // ---- Settings ----------------------------------------------------------
 // Increase the build number every time this file changes.
-const APP_BUILD = '1.0.24';
+const APP_BUILD = '1.0.25';
 // "Head to Head" tab of the portal tracker sheet, published to the web as CSV.
 const SHEET_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSLYutPLmXzuAGDxJrLFkQARiYvIVZgVShebS7htpENK4XRKxPNQ0cXOwM5nWqIYhcwBRCTsBiyHeOl/pub?single=true&output=csv&gid=3';
 const ESPN_STATS = id => `https://site.web.api.espn.com/apis/common/v3/sports/football/college-football/athletes/${id}/stats`;
@@ -299,20 +302,8 @@ function theme(p) {
 const themeVars = (k, t) => `--${k}-main:${t.main};--${k}-accent:${t.accent};--${k}-on:${t.on};--${k}-text:${t.text}`;
 // "Baylor head coach, 2020–26" -> job on one line, years on the next.
 const roleHtml = t => { const m = String(t).match(/^(.*),\s*(\d{4}.*)$/); return m ? `${esc(m[1])}<br>${esc(m[2])}` : esc(t); };
-// Bars snapped to whole screen pixels, so every row's bar is the same thickness on phones.
-function snapBars() {
-  const d = window.devicePixelRatio || 1;
-  document.querySelectorAll('#h2h .hh-track').forEach(t => {
-    t.style.height = ''; t.style.transform = '';
-    const h = Math.max(1, Math.round(t.getBoundingClientRect().height * d)) / d;
-    t.style.height = h + 'px';
-    const top = t.getBoundingClientRect().top;
-    t.style.transform = `translateY(${Math.round(top * d) / d - top}px)`;
-  });
-}
-let snapQueued = false;
-const queueSnap = () => { if (!snapQueued) { snapQueued = true; requestAnimationFrame(() => { snapQueued = false; snapBars(); }); } };
-window.addEventListener('resize', queueSnap);
+// "TCU, 2022–26": one line on wide screens; school over years on phones.
+const spanHtml = t => { const m = String(t).match(/^(.*?),\s*(\d{4}.*)$/); return m ? `${esc(m[1])}<i class="hh-sc">, </i><b class="hh-yr">${esc(m[2])}</b>` : esc(t); };
 function card(p, spanLabel, teamLine, side) {
   let style = '';
   if (!blank(p.Team)) {
@@ -325,7 +316,7 @@ function card(p, spanLabel, teamLine, side) {
     <div class="hh-name">${esc(p.Name)}</div>
     <div class="hh-role">${roleHtml(p['Title / Position'] || '')}</div>
     <div class="hh-season">${blank(p.Team) ? '' : S365.logo(p.Team, 'sm')}<span>${esc(teamLine)}</span></div>
-    <span class="hh-span">${esc(spanLabel)}</span></div>`;
+    <span class="hh-span">${spanHtml(spanLabel)}</span></div>`;
 }
 // One row. a/b: numbers for the bars (null = no bar); ta/tb: what is shown ('' = blank line).
 // fixed: {fa, fb, aLead, bLead} = bar lengths (0-1) and winner decided elsewhere (mixed-position rows).
@@ -500,8 +491,6 @@ async function render(rows) {
   if (!html) return S365.status(body, 'empty', 'No stats found for these two yet.');
   const vars = esc(themeVars('a', theme(a)) + ';' + themeVars('b', theme(b)));
   body.innerHTML = `<div class="hh" style="${vars}">${card(a, sa, ta, 'a')}<div class="hh-rows">${html}</div>${card(b, sb, tb, 'b')}</div>`;
-  queueSnap();
-  if (window.ResizeObserver) new ResizeObserver(queueSnap).observe(body);
   body.querySelectorAll('.hh-card[data-hd]').forEach(c => {
     const img = new Image();
     img.onerror = () => c.style.setProperty('--logo', `url('${c.dataset.logo}')`);
