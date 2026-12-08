@@ -1,7 +1,8 @@
 import asyncio
 from playwright.async_api import async_playwright
-BASE = 'https://jackm365sports-tech.github.io/SicEm365/baylor-head-to-head-19.html'
-CASES = [('qb-manning-vs-lagway', '?a=arch-manning-s=2026&b=dj-lagway-s=2026'),
+BASE = 'https://jackm365sports-tech.github.io/SicEm365/baylor-head-to-head-20.html'
+CASES = [('qb-lagway-vs-rb-knighten', '?a=dj-lagway-s=2026&b=zz-test-rb1-s=2026'),
+         ('wr-brown-vs-qb-robertson', '?a=zz-test-wr-s=2026&b=sawyer-robertson-s=2025'),('qb-manning-vs-lagway', '?a=arch-manning-s=2026&b=dj-lagway-s=2026'),
          ('mixed-te-vs-rb', '?a=zz-test-te&b=zz-test-rb1'),
          ('wr-2025-vs-2026', '?a=zz-test-wr-s=2025&b=zz-test-wr-s=2026'),
          ('k-vs-p', '?a=zz-test-k&b=zz-test-p'),
