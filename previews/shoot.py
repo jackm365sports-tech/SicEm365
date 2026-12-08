@@ -15,6 +15,9 @@ async def main():
                 await pg.set_content(html)
                 await pg.wait_for_timeout(6000)
                 await (await pg.query_selector('#f')).screenshot(path=f'previews/{wname}-{name}.png')
+                fr = pg.frames[1]
+                info = await fr.evaluate("JSON.stringify({dpr: devicePixelRatio, t: [...document.querySelectorAll('#h2h .hh-track')].map(t=>{const r=t.getBoundingClientRect();return [t.style.height,t.style.transform,+r.top.toFixed(3),+r.height.toFixed(3)]})})")
+                open(f'previews/{wname}-{name}.txt','w').write(info)
                 print('ok', wname, name)
             await ctx.close()
         await b.close()
