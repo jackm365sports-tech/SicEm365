@@ -1,0 +1,33 @@
+# Builds logos/hd (large primary logos) and logos/secondary (secondary logos) from ESPN.
+# Run by hand after adding new logos: Actions -> "Fetch large logos" -> Run workflow.
+name: Fetch large logos
+
+on:
+  workflow_dispatch:
+    inputs:
+      redo:
+        description: 'Type 1 to replace files that already exist'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow
+      - run: python3 scripts/fetch_hd_logos.py
+        env:
+          REDO: ${{ github.event.inputs.redo }}
+      - run: |
+          git add logos
+          if git diff --cached --quiet; then echo "No changes."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Large and secondary logos"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push
