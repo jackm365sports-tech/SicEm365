@@ -2,7 +2,7 @@
 records by season for men's & women's basketball, women's soccer and baseball, from ESPN.
 
 SPORT=mbb|wbb|soc|base. Writes conferences/<sport>.json in the same shape as football.json.
-Coverage (what ESPN has complete): basketball 2002-, baseball 2021-, soccer 2023-.
+Coverage (what ESPN has complete): basketball 2002-, baseball 2022- (2021 is missing about a third of its games), soccer 2023-.
 Past seasons are fetched once; the current season is refetched every run.
 For the sports in HISTORY_SPORTS it also saves every game, for the program comparison embed:
 history/<sport>/<season>.json  {"games": [[date, home, away, home conf, away conf, home score, away score, flags], ...]}
@@ -16,7 +16,7 @@ SPORT = os.environ.get('SPORT', 'mbb')
 CFG = {
     'mbb':  dict(path='basketball/mens-college-basketball', first=2002, start=(11, 1), end=(4, 12), mode='scoreboard'),
     'wbb':  dict(path='basketball/womens-college-basketball', first=2002, start=(11, 1), end=(4, 12), mode='scoreboard'),
-    'base': dict(path='baseball/college-baseball', first=2021, mode='teams'),
+    'base': dict(path='baseball/college-baseball', first=2022, mode='teams'),
     'soc':  dict(path='soccer/usa.ncaa.w.1', first=2023, mode='teams'),
 }[SPORT]
 SITE = 'https://site.api.espn.com/apis/site/v2/sports/' + CFG['path']
@@ -169,6 +169,7 @@ def games_teams(season):
 
 store = json.load(open(OUT)) if os.path.exists(OUT) else {'names': {}, 'seasons': {}}
 names, seasons = store['names'], store['seasons']
+for y in [y for y in seasons if int(y) < CFG['first']]: del seasons[y]   # keep only CFG['first'] on
 todo = [y for y in range(CFG['first'], CURRENT + 1) if str(y) not in seasons or (HISTORY and not os.path.exists(hist_path(y)))][:MAX_NEW]
 if str(CURRENT) in seasons and CURRENT not in todo: todo.append(CURRENT)
 for y in todo:
