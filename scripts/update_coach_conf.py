@@ -13,16 +13,51 @@ KEY = os.environ.get('CFBD_API_KEY') or sys.exit('CFBD_API_KEY is not set')
 NOW = datetime.now(timezone.utc)
 CURRENT = NOW.year if NOW.month >= 8 else NOW.year - 1
 fb = json.load(open('conferences/football.json'))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+os.environ.setdefault('CFBD_API_KEY', KEY)
+import importlib.util
+_spec = importlib.util.spec_from_file_location('fbkeys', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'conf_keys.py'))
+_m = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(_m); key = _m.key
 
 def get(url, headers=None):
     req = urllib.request.Request(url, headers={'User-Agent': 'SicEm365', **(headers or {})})
     with urllib.request.urlopen(req, timeout=60) as r: return r.read().decode('utf-8')
 
-def career(name):
-    first, _, last = name.strip().partition(' ')
-    rows = json.loads(get('https://api.collegefootballdata.com/coaches?' + urllib.parse.urlencode({'firstName': first, 'lastName': last}),
+def cfbd(path, **params):
+    return json.loads(get('https://api.collegefootballdata.com' + path + '?' + urllib.parse.urlencode(params),
                           {'Authorization': 'Bearer ' + KEY, 'Accept': 'application/json'}))
-    return [(s['school'], int(s['year'])) for c in rows for s in c.get('seasons', []) if (s.get('games') or 0) > 0]
+
+_coach = {}
+def coach_rows(name):
+    if name not in _coach:
+        first, _, last = name.strip().partition(' ')
+        _coach[name] = cfbd('/coaches', firstName=first, lastName=last)
+    return _coach[name]
+
+def career(name):
+    return [(s['school'], int(s['year'])) for c in coach_rows(name) for s in c.get('seasons', []) if (s.get('games') or 0) > 0]
+
+def partial(name, school, year):
+    """If the coach led only part of this season, his record vs. each conference in just his games; else None."""
+    for c in coach_rows(name):
+        for s in c.get('seasons', []):
+            if s.get('school') != school or int(s.get('year', 0)) != year: continue
+            n = s.get('games') or 0
+            games = [g for g in cfbd('/games', year=year, team=school, seasonType='both')
+                     if g.get('homePoints') is not None and g.get('awayPoints') is not None]
+            if not n or n >= len(games): return None
+            games.sort(key=lambda g: g.get('startDate') or '')
+            hire = (c.get('hireDate') or '')[:10]
+            mine = games[-n:] if hire and hire > f'{year}-08-01' else games[:n]   # hired mid-season -> his are the last n
+            vs = {}
+            for g in mine:
+                home = g['homeTeam'] == school
+                opp = key(g['awayConference'] if home else g['homeConference'])
+                us, them = (g['homePoints'], g['awayPoints']) if home else (g['awayPoints'], g['homePoints'])
+                v = vs.setdefault(opp, [0, 0, 0]); v[0 if us > them else 1 if us < them else 2] += 1
+            print(f'   {name}: {school} {year} = {n} of {len(games)} games')
+            return vs
+    return None
 
 def tenure_seasons(tenure):
     m = re.match(r'^(.*?),\s*(\d{4})\s*[–-]\s*(\d{2,4})?\s*$', tenure)
@@ -49,7 +84,9 @@ for row in rows:
         print('skip (tenure not understood):', row.get('ID'), tenure); continue
     vs = {}
     for school, y in seasons:
-        rec = fb['seasons'].get(str(y), {}).get('teams', {}).get(school, {})
+        rec = partial(row['Name'], school, y)
+        if rec is None:
+            rec = fb['seasons'].get(str(y), {}).get('teams', {}).get(school, {})
         for conf, (w, l, t) in rec.items():
             v = vs.setdefault(conf, [0, 0, 0]); v[0] += w; v[1] += l; v[2] += t
     out[row['ID']] = {'name': row['Name'], 'seasons': [[s, y] for s, y in seasons],

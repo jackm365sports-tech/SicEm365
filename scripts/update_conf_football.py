@@ -5,6 +5,7 @@ Writes conferences/football.json. Past seasons are fetched once; the current sea
 refetched every run. Division I only (FBS + FCS). Conference = the one each team was in that season.
 """
 import json, os, re, sys, time, urllib.request, urllib.parse
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from datetime import datetime, timezone
 
 KEY = os.environ.get('CFBD_API_KEY') or sys.exit('CFBD_API_KEY is not set')
@@ -15,13 +16,7 @@ CURRENT = NOW.year if NOW.month >= 8 else NOW.year - 1
 MAX_NEW = int(os.environ.get('MAX_NEW_SEASONS', '200'))
 D1 = {'fbs', 'fcs'}
 # Names that should match the logo files in logos/ (anything else is slugged as-is).
-KEYS = {'american athletic': 'american', 'american': 'american', 'mid-american': 'mac', 'conference usa': 'conference-usa',
-        'fbs independents': 'fbs-independents', 'fcs independents': 'fcs-independents', 'pac-12': 'pac-12', 'pac-10': 'pac-10',
-        'big ten': 'big-ten', 'big 12': 'big-12', 'sec': 'sec', 'acc': 'acc', 'sun belt': 'sun-belt', 'mountain west': 'mountain-west',
-        'big sky': 'big-sky', 'missouri valley': 'missouri-valley', 'southern': 'socon', 'southland': 'southland', 'swac': 'swac',
-        'meac': 'meac', 'ohio valley': 'ovc', 'northeast': 'nec', 'big south': 'big-south', 'ivy': 'ivy-league', 'patriot': 'patriot-league',
-        'pioneer': 'pioneer', 'caa': 'caa', 'colonial': 'caa', 'united athletic': 'uac', 'wac': 'wac', 'western athletic': 'wac',
-        'big south-ovc': 'big-south-ovc', 'big east': 'big-east', 'atlantic 10': 'atlantic-10', 'maac': 'maac'}
+from conf_keys import KEYS, key
 
 # 4-team CFP era (2014-2023): the two semifinal bowls each season (their notes don't always say "Playoff").
 SEMIS = {2014: 'rose|sugar', 2015: 'orange|cotton', 2016: 'peach|fiesta', 2017: 'rose|sugar', 2018: 'orange|cotton',
@@ -34,11 +29,6 @@ if os.environ.get('REDO_SEASONS'):     # e.g. "2014-2023" to recount seasons alr
     REDO = set(range(int(lo), int(hi or lo) + 1))
 else:
     REDO = set()
-
-def key(name):
-    n = (name or '').strip()
-    if not n: return None
-    return KEYS.get(n.lower()) or re.sub(r'[^a-z0-9]+', '-', n.lower()).strip('-')
 
 def cfbd(path, **params):
     url = 'https://api.collegefootballdata.com' + path + '?' + urllib.parse.urlencode(params)
