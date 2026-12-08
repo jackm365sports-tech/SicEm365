@@ -1,5 +1,5 @@
 # Conference-vs-conference records, postseason / playoff (NCAA Tournament) records and appearances,
-# and coach records vs. each conference. Saves conferences/*.json.
+# and coach records vs. each conference. Saves conferences/*.json, plus history/ for the team head-to-head embed.
 # Runs once a day; the first runs fill in past seasons. Start by hand: Actions -> "Update conference records".
 name: Update conference records
 
@@ -59,10 +59,17 @@ jobs:
         env:
           CFBD_API_KEY: ${{ secrets.CFBD_API_KEY }}
 
+      - name: History for the team head-to-head embed (1996 on)
+        if: always()
+        run: python3 scripts/update_history.py
+        continue-on-error: true
+        env:
+          CFBD_API_KEY: ${{ secrets.CFBD_API_KEY }}
+
       - name: Save them if anything changed
         if: always()
         run: |
-          git add conferences
+          git add conferences history
           if git diff --cached --quiet; then echo "No changes."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
