@@ -74,16 +74,15 @@ html, body { margin: 0; }
 #h2h .hh-label .hh-lb i { color: var(--b-text); }
 #h2h .hh-label .hh-la i { margin-right: .3em; }
 #h2h .hh-label .hh-lb i { margin-left: .3em; }
-#h2h .hh-val { font-size: calc(15 * var(--u)); font-weight: 800; color: var(--s365-ink); font-variant-numeric: tabular-nums; white-space: nowrap; line-height: 1.1; }
+#h2h .hh-val { font-size: calc(15 * var(--u)); font-weight: 800; color: #5b605d; font-variant-numeric: tabular-nums; white-space: nowrap; line-height: 1.1; }
 #h2h .hh-a .hh-val.lead { color: var(--a-text); }
 #h2h .hh-b .hh-val.lead { color: var(--b-text); }
 #h2h .hh-track { flex: 1; height: calc(6 * var(--u)); border-radius: 999px; background: var(--s365-surface-2); overflow: hidden; display: flex; min-width: calc(16 * var(--u)); width: 100%; }
 #h2h .hh-a .hh-track { justify-content: flex-end; }
-/* Each side's bars in its team's color; the trailing side's bar is faded. */
-#h2h .hh-fill { height: 100%; border-radius: 999px; opacity: .35; }
-#h2h .hh-a .hh-fill { background: var(--a-main); }
-#h2h .hh-b .hh-fill { background: var(--b-main); }
-#h2h .hh-fill.lead { opacity: 1; }
+/* The side that wins a stat: bar in its team's primary color. The other side: standard grey. */
+#h2h .hh-fill { height: 100%; border-radius: 999px; background: #b9c4bc; }
+#h2h .hh-a .hh-fill.lead { background: var(--a-main); }
+#h2h .hh-b .hh-fill.lead { background: var(--b-main); }
 #h2h .hh-row.no-bars .hh-track { visibility: hidden; }
 
 /* ---- Phones: same layout, smaller cards ---- */
@@ -132,7 +131,7 @@ html, body { margin: 0; }
   The gold tag on a coach's card shows the Tenure column (blank = "Career").
 
   Example:
-    <iframe src="https://jackm365sports-tech.github.io/SicEm365/baylor-head-to-head-18.html?a=dave-aranda&b=jeff-traylor"
+    <iframe src="https://jackm365sports-tech.github.io/SicEm365/baylor-head-to-head-19.html?a=dave-aranda&b=jeff-traylor"
             style="width:100%;aspect-ratio:2/1;border:0" title="Head-to-Head"></iframe>
 -->
 <div class="s365 s365--card" id="h2h">
@@ -149,7 +148,7 @@ html, body { margin: 0; }
 (() => {
 // ---- Settings ----------------------------------------------------------
 // Increase the build number every time this file changes.
-const APP_BUILD = '1.0.18';
+const APP_BUILD = '1.0.19';
 // "Head to Head" tab of the portal tracker sheet, published to the web as CSV.
 const SHEET_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSLYutPLmXzuAGDxJrLFkQARiYvIVZgVShebS7htpENK4XRKxPNQ0cXOwM5nWqIYhcwBRCTsBiyHeOl/pub?single=true&output=csv&gid=3';
 const ESPN_STATS = id => `https://site.web.api.espn.com/apis/common/v3/sports/football/college-football/athletes/${id}/stats`;
