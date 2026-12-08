@@ -7,6 +7,11 @@ on:
   schedule:
     - cron: '37 10 * * *'
   workflow_dispatch:
+    inputs:
+      redo_football:
+        description: 'Optional: football seasons to recount, e.g. 2014-2023'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -26,6 +31,7 @@ jobs:
         run: python3 scripts/update_conf_football.py
         env:
           CFBD_API_KEY: ${{ secrets.CFBD_API_KEY }}
+          REDO_SEASONS: ${{ github.event.inputs.redo_football }}
 
       - name: Men's basketball (ESPN, 2002-)
         run: python3 scripts/update_conf_espn.py
