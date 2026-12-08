@@ -47,6 +47,10 @@ html, body { margin: 0; }
 #h2h .hh-season { display: inline-flex; align-items: center; justify-content: center; gap: calc(5 * var(--u)); font-size: calc(10.5 * var(--u)); font-weight: 700; color: var(--s365-ink); max-width: 100%; }
 /* What this side shows (2025 season / Career / coach tenure): a gold tag so it can't be missed */
 #h2h .hh-span i, #h2h .hh-span b { font: inherit; }
+/* Tenure tag on every screen: school over years. */
+#h2h .hh-span .hh-sc { display: none; }
+#h2h .hh-span .hh-yr { display: block; white-space: nowrap; }
+#h2h .hh-span { line-height: 1.15; }
 #h2h .hh-span { display: inline-block; margin-top: calc(3 * var(--u)); padding: calc(3 * var(--u)) calc(9 * var(--u)); border-radius: 999px;
   background: var(--s365-gold); color: var(--s365-green); font: 800 calc(11 * var(--u))/1.15 var(--s365-font); text-transform: uppercase; letter-spacing: .04em; max-width: 100%; }
 #h2h .hh-season .s365-logo { width: calc(18 * var(--u)); height: calc(18 * var(--u)); background: #fff; border-radius: calc(4 * var(--u)); padding: calc(2 * var(--u)); flex: none; }
@@ -101,9 +105,7 @@ html, body { margin: 0; }
   #h2h .hh-role { display: none; }
   #h2h .hh-season { font-size: calc(8 * var(--u)); gap: calc(2 * var(--u)); }
   #h2h .hh-season .s365-logo { width: calc(11 * var(--u)); height: calc(11 * var(--u)); padding: calc(1 * var(--u)); }
-  #h2h .hh-span .hh-sc { display: none; }
-  #h2h .hh-span .hh-yr { display: block; white-space: nowrap; }
-  #h2h .hh-span { line-height: 1.15; font-size: calc(8 * var(--u)); padding: calc(2 * var(--u)) calc(5 * var(--u)); margin-top: calc(2 * var(--u)); letter-spacing: .02em; }
+  #h2h .hh-span { font-size: calc(8 * var(--u)); padding: calc(2 * var(--u)) calc(5 * var(--u)); margin-top: calc(2 * var(--u)); letter-spacing: .02em; }
   #h2h .hh-rows { column-gap: calc(4 * var(--u)); }
   #h2h .hh-label { font-size: calc(7.5 * var(--u)); min-width: calc(58 * var(--u)); max-width: calc(74 * var(--u)); letter-spacing: .02em; }
   /* Two stat names in one row: one line each, a bit smaller, so they never wrap into each other. */
@@ -134,7 +136,7 @@ html, body { margin: 0; }
   The gold tag on a coach's card shows the Tenure column (blank = "Career").
 
   Example:
-    <iframe src="https://jackm365sports-tech.github.io/SicEm365/baylor-head-to-head-25.html?a=dave-aranda&b=jeff-traylor"
+    <iframe src="https://jackm365sports-tech.github.io/SicEm365/baylor-head-to-head-26.html?a=dave-aranda&b=jeff-traylor"
             style="width:100%;aspect-ratio:2/1;border:0" title="Head-to-Head"></iframe>
 -->
 <div class="s365 s365--card" id="h2h">
@@ -151,7 +153,7 @@ html, body { margin: 0; }
 (() => {
 // ---- Settings ----------------------------------------------------------
 // Increase the build number every time this file changes.
-const APP_BUILD = '1.0.25';
+const APP_BUILD = '1.0.26';
 // "Head to Head" tab of the portal tracker sheet, published to the web as CSV.
 const SHEET_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSLYutPLmXzuAGDxJrLFkQARiYvIVZgVShebS7htpENK4XRKxPNQ0cXOwM5nWqIYhcwBRCTsBiyHeOl/pub?single=true&output=csv&gid=3';
 const ESPN_STATS = id => `https://site.web.api.espn.com/apis/common/v3/sports/football/college-football/athletes/${id}/stats`;
@@ -302,7 +304,7 @@ function theme(p) {
 const themeVars = (k, t) => `--${k}-main:${t.main};--${k}-accent:${t.accent};--${k}-on:${t.on};--${k}-text:${t.text}`;
 // "Baylor head coach, 2020–26" -> job on one line, years on the next.
 const roleHtml = t => { const m = String(t).match(/^(.*),\s*(\d{4}.*)$/); return m ? `${esc(m[1])}<br>${esc(m[2])}` : esc(t); };
-// "TCU, 2022–26": one line on wide screens; school over years on phones.
+// "TCU, 2022–26": school over years.
 const spanHtml = t => { const m = String(t).match(/^(.*?),\s*(\d{4}.*)$/); return m ? `${esc(m[1])}<i class="hh-sc">, </i><b class="hh-yr">${esc(m[2])}</b>` : esc(t); };
 function card(p, spanLabel, teamLine, side) {
   let style = '';
