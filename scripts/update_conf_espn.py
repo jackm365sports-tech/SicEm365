@@ -127,7 +127,12 @@ def games_teams(season):
                 sc = c.get('score'); sc = sc.get('value') if isinstance(sc, dict) else sc
                 teams.append((c['team'].get('location') or c['team'].get('displayName'), conf_of.get(c['team']['id'], ''), sc, c.get('homeAway')))
             notes = ' / '.join(n.get('headline', '') for n in comp.get('notes', []))
-            out.append((e['id'], teams, (e.get('seasonType') or e.get('season') or {}).get('type'), notes))
+            stype = (e.get('seasonType') or e.get('season') or {}).get('type')
+            # ESPN doesn't mark the women's soccer NCAA Tournament: every D1 game from mid-November on is a tournament game
+            # (conference tournaments finish the week before).
+            if SPORT == 'soc' and str(e.get('date', ''))[:10] >= f'{season}-11-12':
+                stype, notes = 3, notes or 'NCAA Tournament'
+            out.append((e['id'], teams, stype, notes))
     return out
 
 store = json.load(open(OUT)) if os.path.exists(OUT) else {'names': {}, 'seasons': {}}
@@ -153,7 +158,7 @@ for y in todo:
         for team, oppc, r in ((t1, k2, res), (t2, k1, -res)):
             t = teams.setdefault(team, {}).setdefault(oppc, [0, 0, 0]); t[0 if r > 0 else 1 if r < 0 else 2] += 1
         if str(stype) == '3':
-            ncaa = bool(notes) and bool(IS_NCAA.search(notes)) and not NOT_NCAA.search(notes)
+            ncaa = (SPORT == 'soc') or (bool(notes) and bool(IS_NCAA.search(notes)) and not NOT_NCAA.search(notes))
             for team, conf, r in ((t1, k1, res), (t2, k2, -res)):
                 p = post.setdefault(conf, [0, 0, 0]); p[0 if r > 0 else 1 if r < 0 else 2] += 1
                 if ncaa:
