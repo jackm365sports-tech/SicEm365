@@ -27,6 +27,8 @@ else: CURRENT = NOW.year if NOW.month >= 8 else NOW.year - 1
 MAX_NEW = int(os.environ.get('MAX_NEW_SEASONS', '30'))
 NOT_NCAA = re.compile(r'\bNIT\b|\bWNIT\b|\bCBI\b|\bCIT\b|\bWBI\b|invitational|crown|classic|vegas|\bTBC\b|conference|tournament -|' +
                       r'big 12|sec |acc |big ten|big east|pac-12|american|mountain west|atlantic 10|west coast|missouri valley', re.I)
+IS_NCAA = re.compile(r"basketball championship|ncaa|region|final four|first four|opening round|national championship|"
+                     r"^championship|college cup|college world series|super regional|regional", re.I)
 KEYS = {'american athletic conference': 'american', 'american conference': 'american', 'mid-american conference': 'mac',
         'conference usa': 'conference-usa', 'atlantic coast conference': 'acc', 'southeastern conference': 'sec', 'big 12 conference': 'big-12',
         'big ten conference': 'big-ten', 'pac-12 conference': 'pac-12', 'pac-10 conference': 'pac-10', 'big east conference': 'big-east',
@@ -85,6 +87,7 @@ def games_scoreboard(season):
         conf_ids[cid] = g.get('name') or g.get('shortName') or ''
     out = []
     for e in evs:
+        if not e.get('competitions'): continue
         comp = e['competitions'][0]
         if not comp.get('status', {}).get('type', {}).get('completed'): continue
         teams = []
@@ -105,16 +108,17 @@ def games_teams(season):
         return tid, conf, sched.get('events', [])
     with ThreadPoolExecutor(8) as ex: res = list(ex.map(team, ids))
     conf_of = {tid: conf for tid, conf, _ in res}
-    if SPORT == 'soc':
-        # ESPN has no soccer conferences: use each school's women's basketball conference that school year.
-        wbb = json.load(open('conferences/wbb.json')) if os.path.exists('conferences/wbb.json') else {'seasons': {}, 'names': {}}
-        members = wbb['seasons'].get(str(season + 1), wbb['seasons'].get(str(season), {})).get('members', {})
-        loc = {t['team']['id']: t['team'].get('location') for t in tl['sports'][0]['leagues'][0]['teams']}
-        conf_of = {tid: wbb['names'].get(members.get(loc.get(tid)), '') for tid in ids}
+    # ESPN's soccer/baseball conference data is patchy: use each school's basketball conference that school year
+    # (soccer -> women's basketball, baseball -> men's), keeping ESPN's own answer where it has one.
+    src, yr = ('wbb', season + 1) if SPORT == 'soc' else ('mbb', season)
+    bb = json.load(open(f'conferences/{src}.json')) if os.path.exists(f'conferences/{src}.json') else {'seasons': {}, 'names': {}}
+    members = bb['seasons'].get(str(yr), bb['seasons'].get(str(yr - 1), {})).get('members', {})
+    loc = {t['team']['id']: t['team'].get('location') for t in tl['sports'][0]['leagues'][0]['teams']}
+    conf_of = {tid: conf_of.get(tid) or bb['names'].get(members.get(loc.get(tid)), '') for tid in ids}
     seen, out = set(), []
     for _, _, evs in res:
         for e in evs:
-            if e['id'] in seen: continue
+            if e['id'] in seen or not e.get('competitions'): continue
             comp = e['competitions'][0]
             if not comp.get('status', {}).get('type', {}).get('completed'): continue
             seen.add(e['id'])
@@ -149,7 +153,7 @@ for y in todo:
         for team, oppc, r in ((t1, k2, res), (t2, k1, -res)):
             t = teams.setdefault(team, {}).setdefault(oppc, [0, 0, 0]); t[0 if r > 0 else 1 if r < 0 else 2] += 1
         if str(stype) == '3':
-            ncaa = not NOT_NCAA.search(notes) if notes else True
+            ncaa = bool(notes) and bool(IS_NCAA.search(notes)) and not NOT_NCAA.search(notes)
             for team, conf, r in ((t1, k1, res), (t2, k2, -res)):
                 p = post.setdefault(conf, [0, 0, 0]); p[0 if r > 0 else 1 if r < 0 else 2] += 1
                 if ncaa:
