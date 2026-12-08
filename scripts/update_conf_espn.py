@@ -130,8 +130,9 @@ def games_teams(season):
             stype = (e.get('seasonType') or e.get('season') or {}).get('type')
             # ESPN doesn't mark the women's soccer NCAA Tournament: every D1 game from mid-November on is a tournament game
             # (conference tournaments finish the week before).
-            if SPORT == 'soc' and str(e.get('date', ''))[:10] >= f'{season}-11-12':
+            if SPORT == 'soc' and f'{season}-11-12' <= str(e.get('date', ''))[:10] <= f'{season}-12-31':
                 stype, notes = 3, notes or 'NCAA Tournament'
+            if SPORT == 'soc' and str(e.get('date', ''))[:4] > str(season): continue   # spring games
             out.append((e['id'], teams, stype, notes))
     return out
 
