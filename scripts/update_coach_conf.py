@@ -2,6 +2,8 @@
 
 Tenure "UTSA, 2020–26" -> UTSA, 2020 through 2026 ("2027–" runs to the current season).
 Tenure "Career" -> every head-coaching season CollegeFootballData lists for that coach.
+First Game / Last Game (optional dates) trim the first / last season of a stint to the coach's own games
+(fired or hired mid-season).
 Uses conferences/football.json (team records by season). Writes conferences/coaches-football.json.
 """
 import csv, io, json, os, re, sys, urllib.request, urllib.parse
@@ -37,26 +39,43 @@ def coach_rows(name):
 def career(name):
     return [(s['school'], int(s['year'])) for c in coach_rows(name) for s in c.get('seasons', []) if (s.get('games') or 0) > 0]
 
+def iso(d):
+    d = (d or '').strip()
+    m = re.match(r'^(\d{1,2})/(\d{1,2})/(\d{4})$', d)
+    return f'{m.group(3)}-{int(m.group(1)):02d}-{int(m.group(2)):02d}' if m else d[:10]
+
+def record(games, school):
+    vs = {}
+    for g in games:
+        home = g['homeTeam'] == school
+        opp = key(g['awayConference'] if home else g['homeConference'])
+        us, them = (g['homePoints'], g['awayPoints']) if home else (g['awayPoints'], g['homePoints'])
+        v = vs.setdefault(opp, [0, 0, 0]); v[0 if us > them else 1 if us < them else 2] += 1
+    return vs
+
+def season_games(school, year):
+    return sorted((g for g in cfbd('/games', year=year, team=school, seasonType='both')
+                   if g.get('homePoints') is not None and g.get('awayPoints') is not None), key=lambda g: g.get('startDate') or '')
+
+def by_dates(school, year, first, last):
+    """The sheet's First Game / Last Game dates cut a season down to the coach's own games."""
+    games = [g for g in season_games(school, year)
+             if (not first or (g.get('startDate') or '')[:10] >= first) and (not last or (g.get('startDate') or '')[:10] <= last)]
+    print(f'   {school} {year}: {len(games)} games between {first or "start"} and {last or "end"}')
+    return record(games, school)
+
 def partial(name, school, year):
-    """If the coach led only part of this season, his record vs. each conference in just his games; else None."""
+    """If CollegeFootballData shows the coach led only part of this season, his record in just his games; else None."""
     for c in coach_rows(name):
         for s in c.get('seasons', []):
             if s.get('school') != school or int(s.get('year', 0)) != year: continue
             n = s.get('games') or 0
-            games = [g for g in cfbd('/games', year=year, team=school, seasonType='both')
-                     if g.get('homePoints') is not None and g.get('awayPoints') is not None]
+            games = season_games(school, year)
             if not n or n >= len(games): return None
-            games.sort(key=lambda g: g.get('startDate') or '')
             hire = (c.get('hireDate') or '')[:10]
             mine = games[-n:] if hire and hire > f'{year}-08-01' else games[:n]   # hired mid-season -> his are the last n
-            vs = {}
-            for g in mine:
-                home = g['homeTeam'] == school
-                opp = key(g['awayConference'] if home else g['homeConference'])
-                us, them = (g['homePoints'], g['awayPoints']) if home else (g['awayPoints'], g['homePoints'])
-                v = vs.setdefault(opp, [0, 0, 0]); v[0 if us > them else 1 if us < them else 2] += 1
             print(f'   {name}: {school} {year} = {n} of {len(games)} games')
-            return vs
+            return record(mine, school)
     return None
 
 def tenure_seasons(tenure):
@@ -82,9 +101,16 @@ for row in rows:
         seasons = tenure_seasons(tenure)
     else:
         print('skip (tenure not understood):', row.get('ID'), tenure); continue
+    # First Game / Last Game on this row (or on the same coach's per-job rows, for a Career row).
+    cuts = {}
+    for r in [row] + [o for o in rows if o is not row and o.get('Name') == row['Name'] and tenure.lower() == 'career']:
+        ss = tenure_seasons(r.get('Tenure', '')) or (seasons if r is row else [])
+        if ss and (r.get('First Game') or r.get('Last Game')):
+            if r.get('First Game'): cuts.setdefault(ss[0], [None, None])[0] = iso(r['First Game'])
+            if r.get('Last Game'): cuts.setdefault(ss[-1], [None, None])[1] = iso(r['Last Game'])
     vs = {}
     for school, y in seasons:
-        rec = partial(row['Name'], school, y)
+        rec = by_dates(school, y, *cuts[(school, y)]) if (school, y) in cuts else partial(row['Name'], school, y)
         if rec is None:
             rec = fb['seasons'].get(str(y), {}).get('teams', {}).get(school, {})
         for conf, (w, l, t) in rec.items():
