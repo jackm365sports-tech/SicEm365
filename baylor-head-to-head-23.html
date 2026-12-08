@@ -131,7 +131,7 @@ html, body { margin: 0; }
   The gold tag on a coach's card shows the Tenure column (blank = "Career").
 
   Example:
-    <iframe src="https://jackm365sports-tech.github.io/SicEm365/baylor-head-to-head-22.html?a=dave-aranda&b=jeff-traylor"
+    <iframe src="https://jackm365sports-tech.github.io/SicEm365/baylor-head-to-head-23.html?a=dave-aranda&b=jeff-traylor"
             style="width:100%;aspect-ratio:2/1;border:0" title="Head-to-Head"></iframe>
 -->
 <div class="s365 s365--card" id="h2h">
@@ -148,7 +148,7 @@ html, body { margin: 0; }
 (() => {
 // ---- Settings ----------------------------------------------------------
 // Increase the build number every time this file changes.
-const APP_BUILD = '1.0.22';
+const APP_BUILD = '1.0.23';
 // "Head to Head" tab of the portal tracker sheet, published to the web as CSV.
 const SHEET_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSLYutPLmXzuAGDxJrLFkQARiYvIVZgVShebS7htpENK4XRKxPNQ0cXOwM5nWqIYhcwBRCTsBiyHeOl/pub?single=true&output=csv&gid=3';
 const ESPN_STATS = id => `https://site.web.api.espn.com/apis/common/v3/sports/football/college-football/athletes/${id}/stats`;
@@ -342,9 +342,12 @@ function coachRows(a, b, h2h) {
     row('Win %', wp(a), wp(b), fmtPct(wp(a)), fmtPct(wp(b))),
     row('Conf. Record', cp(a), cp(b), rec(n(a, 'Conf Wins'), n(a, 'Conf Losses')), rec(n(b, 'Conf Wins'), n(b, 'Conf Losses'))),
     simple('Conf. Titles', 'Conference Titles'),
-    (() => { const r = ((h2h || {})[a.ID] || {})[b.ID] || [0, 0, 0];
+    // Head-to-head when they've met (bars = each side's share of those games); Bowl Wins when they haven't.
+    (() => { const r = ((h2h || {})[a.ID] || {})[b.ID] || [0, 0, 0], n = r[0] + r[1] + r[2];
+      if (!n) return simple('Bowl Wins', 'Bowl Wins');
       const t = (w, l) => `${w}–${l}` + (r[2] ? `–${r[2]}` : '');
-      return row('Head-to-Head', r[0], r[1], t(r[0], r[1]), t(r[1], r[0])); })(),
+      return row('Head-to-Head', r[0], r[1], t(r[0], r[1]), t(r[1], r[0]), false, false,
+        { fa: r[0] / n, fb: r[1] / n, aLead: r[0] > r[1], bLead: r[1] > r[0] }); })(),
     simple('CFP Appearances', 'CFP Appearances'),
     simple('10-Win Seasons', '10-Win Seasons'),
     simple('Seasons', 'Seasons')
