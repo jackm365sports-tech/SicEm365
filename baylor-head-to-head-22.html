@@ -35,7 +35,7 @@ html, body { margin: 0; }
 #h2h .hh-card.side-a, #h2h .hh-card.side-b { border-color: var(--main); }
 #h2h .hh-card .hh-photo { box-shadow: 0 0 0 calc(3 * var(--u)) var(--accent); }
 #h2h .hh-card .hh-initials { color: var(--text); }
-#h2h .hh-card .hh-span { background: var(--main); color: var(--on); }
+#h2h .hh-card .hh-span { background: var(--main); color: var(--on); border: calc(2 * var(--u)) solid var(--accent); }
 #h2h .hh-card::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--tc, var(--s365-green)); opacity: .25; }
 #h2h .hh-name, #h2h .hh-role, #h2h .hh-season span { text-shadow: 0 0 calc(3 * var(--u)) #fff, 0 0 calc(6 * var(--u)) #fff, 0 0 calc(10 * var(--u)) #fff; }
 #h2h .hh-photo { width: calc(82 * var(--u)); height: calc(82 * var(--u)); border-radius: 50%; overflow: hidden; flex: none;
@@ -131,7 +131,7 @@ html, body { margin: 0; }
   The gold tag on a coach's card shows the Tenure column (blank = "Career").
 
   Example:
-    <iframe src="https://jackm365sports-tech.github.io/SicEm365/baylor-head-to-head-21.html?a=dave-aranda&b=jeff-traylor"
+    <iframe src="https://jackm365sports-tech.github.io/SicEm365/baylor-head-to-head-22.html?a=dave-aranda&b=jeff-traylor"
             style="width:100%;aspect-ratio:2/1;border:0" title="Head-to-Head"></iframe>
 -->
 <div class="s365 s365--card" id="h2h">
@@ -148,7 +148,7 @@ html, body { margin: 0; }
 (() => {
 // ---- Settings ----------------------------------------------------------
 // Increase the build number every time this file changes.
-const APP_BUILD = '1.0.21';
+const APP_BUILD = '1.0.22';
 // "Head to Head" tab of the portal tracker sheet, published to the web as CSV.
 const SHEET_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSLYutPLmXzuAGDxJrLFkQARiYvIVZgVShebS7htpENK4XRKxPNQ0cXOwM5nWqIYhcwBRCTsBiyHeOl/pub?single=true&output=csv&gid=3';
 const ESPN_STATS = id => `https://site.web.api.espn.com/apis/common/v3/sports/football/college-football/athletes/${id}/stats`;
@@ -325,7 +325,11 @@ function row(label, a, b, ta, tb, lowGood, noBars, fixed) {
 }
 
 // ---- Coaches: career numbers from the sheet ---------------------------
-function coachRows(a, b) {
+// Coach vs. coach: games where both coached, on opposite sidelines (conferences/coaches-football.json, daily job).
+let COACHES = null;
+const loadCoaches = () => COACHES || (COACHES = fetch('conferences/coaches-football.json', { cache: 'no-cache' })
+  .then(r => r.ok ? r.json() : {}).catch(() => ({})));
+function coachRows(a, b, h2h) {
   const n = (p, k) => num(p[k]);
   const pct = (w, l) => (w != null && l != null && w + l > 0) ? w / (w + l) : null;
   const rec = (w, l) => w == null && l == null ? '—' : `${w == null ? 0 : w}–${l == null ? 0 : l}`;
@@ -338,7 +342,9 @@ function coachRows(a, b) {
     row('Win %', wp(a), wp(b), fmtPct(wp(a)), fmtPct(wp(b))),
     row('Conf. Record', cp(a), cp(b), rec(n(a, 'Conf Wins'), n(a, 'Conf Losses')), rec(n(b, 'Conf Wins'), n(b, 'Conf Losses'))),
     simple('Conf. Titles', 'Conference Titles'),
-    simple('Bowl Wins', 'Bowl Wins'),
+    (() => { const r = ((h2h || {})[a.ID] || {})[b.ID] || [0, 0, 0];
+      const t = (w, l) => `${w}–${l}` + (r[2] ? `–${r[2]}` : '');
+      return row('Head-to-Head', r[0], r[1], t(r[0], r[1]), t(r[1], r[0])); })(),
     simple('CFP Appearances', 'CFP Appearances'),
     simple('10-Win Seasons', '10-Win Seasons'),
     simple('Seasons', 'Seasons')
@@ -464,7 +470,7 @@ async function render(rows) {
     // or "Career"); the line above it shows the team logo and name.
     sa = blank(a.Tenure) ? 'Career' : a.Tenure; sb = blank(b.Tenure) ? 'Career' : b.Tenure;
     ta = a.Team || ''; tb = b.Team || '';
-    html = coachRows(a, b);
+    html = coachRows(a, b, ((await loadCoaches()) || {}).h2h);
     root.querySelector('[data-meta]').textContent = 'Head coaching records';
   } else {
     const r = await playerRows(a, b);
