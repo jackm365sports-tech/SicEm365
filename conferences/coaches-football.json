@@ -1,0 +1,360 @@
+{
+ "updated": "2026-12-08T01:42Z",
+ "names": {
+  "fbs-independents": "FBS Independents",
+  "eastern-intercollegiate-football": "Eastern Intercollegiate Football",
+  "pennsylvania-intercollegiate-football": "Pennsylvania Intercollegiate Football",
+  "indiana-intercollegiate-athletic": "Indiana Intercollegiate Athletic",
+  "intercollegiate-athletic-association-of-the-northwest": "Intercollegiate Athletic Association of the Northwest",
+  "western-interstate-university-football": "Western Interstate University Football",
+  "triangular-football-league": "Triangular Football League",
+  "middle-states-intercollegiate-football": "Middle States Intercollegiate Football",
+  "western": "Western",
+  "siaa": "SIAA",
+  "eastern-virginia-intercollegiate-athletic": "Eastern Virginia Intercollegiate Athletic",
+  "colorado-football": "Colorado Football",
+  "virginia-intercollegiate-athletic": "Virginia Intercollegiate Athletic",
+  "missouri-valley": "Missouri Valley",
+  "south-atlantic-intercollegiate-athletic": "South Atlantic Intercollegiate Athletic",
+  "northwest-historical": "Northwest (historical)",
+  "rocky-mountain": "Rocky Mountain",
+  "texas-intercollegiate-athletic": "Texas Intercollegiate Athletic",
+  "southwest": "Southwest",
+  "pacific": "Pacific",
+  "socon": "Southern",
+  "virginia-conference": "Virginia Conference",
+  "big-6": "Big 6",
+  "tri-state": "Tri-State",
+  "border": "Border",
+  "big-five": "Big Five",
+  "sec": "SEC",
+  "mountain-state": "Mountain State",
+  "middle-three": "Middle Three",
+  "yankee": "Yankee",
+  "mac": "Mid-American",
+  "skyline": "Skyline",
+  "big-7": "Big 7",
+  "ovc": "OVC",
+  "acc": "ACC",
+  "big-ten": "Big Ten",
+  "ivy-league": "Ivy",
+  "big-8": "Big 8",
+  "middle-atlantic-university": "Middle Atlantic University",
+  "aawu": "AAWU",
+  "wac": "Western Athletic",
+  "big-sky": "Big Sky",
+  "southland": "Southland",
+  "pac-8": "Pac-8",
+  "pcaa": "PCAA",
+  "swac": "SWAC",
+  "pac-10": "Pac-10",
+  "fcs-independents": "FCS Independents",
+  "mid-continent": "Mid-Continent",
+  "meac": "MEAC",
+  "gulf-star": "Gulf Star",
+  "mvfc": "MVFC",
+  "gateway-collegiate-athletic": "Gateway Collegiate Athletic",
+  "caa": "Colonial",
+  "big-west": "Big West",
+  "patriot-league": "Patriot",
+  "big-east": "Big East",
+  "gateway-football": "Gateway Football",
+  "american-west": "American West",
+  "big-12": "Big 12",
+  "conference-usa": "Conference USA",
+  "atlantic-10": "Atlantic 10",
+  "mountain-west": "Mountain West",
+  "sun-belt": "Sun Belt",
+  "big-south": "Big South",
+  "pioneer": "Pioneer",
+  "nec": "NEC",
+  "metro-atlantic-athletic": "Metro Atlantic Athletic",
+  "great-west": "Great West",
+  "pac-12": "Pac-12",
+  "american": "American Athletic",
+  "awc": "AWC",
+  "atlantic-sun": "Atlantic Sun",
+  "uac": "UAC",
+  "coastal-athletic": "Coastal Athletic",
+  "big-south-ovc": "Big South-OVC",
+  "ovc-big-south": "OVC-Big South"
+ },
+ "coaches": {
+  "dave-aranda": {
+   "name": "Dave Aranda",
+   "seasons": [
+    [
+     "Baylor",
+     2020
+    ],
+    [
+     "Baylor",
+     2021
+    ],
+    [
+     "Baylor",
+     2022
+    ],
+    [
+     "Baylor",
+     2023
+    ],
+    [
+     "Baylor",
+     2024
+    ],
+    [
+     "Baylor",
+     2025
+    ],
+    [
+     "Baylor",
+     2026
+    ]
+   ],
+   "vs": {
+    "big-12": [
+     29,
+     36,
+     0
+    ],
+    "sun-belt": [
+     3,
+     1,
+     0
+    ],
+    "sec": [
+     1,
+     3,
+     0
+    ],
+    "swac": [
+     2,
+     0,
+     0
+    ],
+    "fbs-independents": [
+     1,
+     1,
+     0
+    ],
+    "mountain-west": [
+     1,
+     1,
+     0
+    ],
+    "caa": [
+     1,
+     0,
+     0
+    ],
+    "pac-12": [
+     0,
+     1,
+     0
+    ],
+    "nec": [
+     1,
+     0,
+     0
+    ],
+    "uac": [
+     1,
+     0,
+     0
+    ],
+    "acc": [
+     1,
+     0,
+     0
+    ],
+    "socon": [
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  "jeff-traylor": {
+   "name": "Jeff Traylor",
+   "seasons": [
+    [
+     "UTSA",
+     2020
+    ],
+    [
+     "UTSA",
+     2021
+    ],
+    [
+     "UTSA",
+     2022
+    ],
+    [
+     "UTSA",
+     2023
+    ],
+    [
+     "UTSA",
+     2024
+    ],
+    [
+     "UTSA",
+     2025
+    ]
+   ],
+   "vs": {
+    "conference-usa": [
+     24,
+     3,
+     0
+    ],
+    "american": [
+     16,
+     10,
+     0
+    ],
+    "sun-belt": [
+     4,
+     4,
+     0
+    ],
+    "fbs-independents": [
+     1,
+     3,
+     0
+    ],
+    "southland": [
+     3,
+     0,
+     0
+    ],
+    "mountain-west": [
+     2,
+     1,
+     0
+    ],
+    "sec": [
+     0,
+     3,
+     0
+    ],
+    "big-12": [
+     0,
+     2,
+     0
+    ],
+    "big-ten": [
+     1,
+     0,
+     0
+    ],
+    "wac": [
+     1,
+     0,
+     0
+    ],
+    "swac": [
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  "jeff-traylor-utsa": {
+   "name": "Jeff Traylor",
+   "seasons": [
+    [
+     "UTSA",
+     2020
+    ],
+    [
+     "UTSA",
+     2021
+    ],
+    [
+     "UTSA",
+     2022
+    ],
+    [
+     "UTSA",
+     2023
+    ],
+    [
+     "UTSA",
+     2024
+    ],
+    [
+     "UTSA",
+     2025
+    ],
+    [
+     "UTSA",
+     2026
+    ]
+   ],
+   "vs": {
+    "american": [
+     24,
+     11,
+     0
+    ],
+    "conference-usa": [
+     24,
+     3,
+     0
+    ],
+    "sun-belt": [
+     4,
+     4,
+     0
+    ],
+    "southland": [
+     4,
+     0,
+     0
+    ],
+    "fbs-independents": [
+     1,
+     3,
+     0
+    ],
+    "sec": [
+     0,
+     4,
+     0
+    ],
+    "mountain-west": [
+     2,
+     1,
+     0
+    ],
+    "big-12": [
+     0,
+     2,
+     0
+    ],
+    "pac-12": [
+     2,
+     0,
+     0
+    ],
+    "big-ten": [
+     1,
+     0,
+     0
+    ],
+    "wac": [
+     1,
+     0,
+     0
+    ],
+    "swac": [
+     1,
+     0,
+     0
+    ]
+   }
+  }
+ }
+}
