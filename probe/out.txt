@@ -1,0 +1,25 @@
+20230617: 2 events; keys ['leagues', 'events', 'provider', 'eventsDate'] 
+   id=401553519 type=5 notes=["Men's College World Series - Double Elimination Round"] teams=[('97', 'Wake Forest', '3'), ('64', 'Stanford', '2')] status=True
+   id=401553520 type=5 notes=["Men's College World Series - Double Elimination Round"] teams=[('85', 'LSU', '6'), ('199', 'Tennessee', '3')] status=True
+20230617&groups=26: 2 events; keys ['leagues', 'groups', 'events', 'provider', 'eventsDate'] 
+   id=401553519 type=5 notes=["Men's College World Series - Double Elimination Round"] teams=[('97', 'Wake Forest', '3'), ('64', 'Stanford', '2')] status=True
+   id=401553520 type=5 notes=["Men's College World Series - Double Elimination Round"] teams=[('85', 'LSU', '6'), ('199', 'Tennessee', '3')] status=True
+20230610: 8 events; keys ['leagues', 'events', 'provider', 'eventsDate'] 
+   id=401552634 type=4 notes=['NCAA Baseball Championship - Winston-Salem Super Regional - Game 1'] teams=[('97', 'Wake Forest', '5'), ('148', 'Alabama', '4')] status=True
+   id=401552626 type=4 notes=['NCAA Baseball Championship - Gainesville Super Regional - Game 2'] teams=[('193', 'South Carolina', '0'), ('75', 'Florida', '4')] status=True
+   id=401552614 type=4 notes=['NCAA Baseball Championship - Baton Rouge Super Regional - Game 1'] teams=[('85', 'LSU', '14'), ('82', 'Kentucky', '0')] status=True
+   id=401552615 type=4 notes=['NCAA Baseball Championship - Charlottesville Super Regional - Game 2'] teams=[('93', 'Duke', '4'), ('131', 'Virginia', '14')] status=True
+   id=401552629 type=4 notes=['NCAA Baseball Championship - Stanford Super Regional - Game 1'] teams=[('64', 'Stanford', '5'), ('126', 'Texas', '7')] status=True
+   id=401552623 type=4 notes=['NCAA Baseball Championship - Fort Worth Super Regional - Game 2'] teams=[('198', 'TCU', '6'), ('308', 'Indiana State', '4')] status=True
+20230610&groups=26: 7 events; keys ['leagues', 'groups', 'events', 'provider', 'eventsDate'] 
+   id=401552615 type=4 notes=['NCAA Baseball Championship - Charlottesville Super Regional - Game 2'] teams=[('93', 'Duke', '4'), ('131', 'Virginia', '14')] status=True
+   id=401552634 type=4 notes=['NCAA Baseball Championship - Winston-Salem Super Regional - Game 1'] teams=[('97', 'Wake Forest', '5'), ('148', 'Alabama', '4')] status=True
+   id=401552626 type=4 notes=['NCAA Baseball Championship - Gainesville Super Regional - Game 2'] teams=[('193', 'South Carolina', '0'), ('75', 'Florida', '4')] status=True
+   id=401552629 type=4 notes=['NCAA Baseball Championship - Stanford Super Regional - Game 1'] teams=[('64', 'Stanford', '5'), ('126', 'Texas', '7')] status=True
+   id=401552623 type=4 notes=['NCAA Baseball Championship - Fort Worth Super Regional - Game 2'] teams=[('198', 'TCU', '6'), ('308', 'Indiana State', '4')] status=True
+   id=401552621 type=4 notes=['NCAA Baseball Championship - Eugene Super Regional - Game 2'] teams=[('111', 'Oral Roberts', '8'), ('273', 'Oregon', '7')] status=True
+20230623: 0 events; keys ['leagues', 'events', 'provider', 'eventsDate'] 
+20230623&groups=26: 0 events; keys ['leagues', 'groups', 'events', 'provider', 'eventsDate'] 
+TCU team: [('198', 'TCU Horned Frogs')]
+sched: 63 events, last dates ['2023-06-03', '2023-06-04', '2023-06-04', '2023-06-05']
+sched&seasontype=3: 4 events, last dates ['2023-06-03', '2023-06-04', '2023-06-04', '2023-06-05']
