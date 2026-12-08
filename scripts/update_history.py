@@ -95,9 +95,14 @@ def conferences():
 if __name__ == '__main__':
     if os.environ.get('CFBD_API_KEY'): football()
     conferences()
-    fb = sorted(int(f[:-5]) for f in os.listdir(f'{OUT}/football') if f[:-5].isdigit()) if os.path.isdir(f'{OUT}/football') else []
+    def stored(sport):
+        d = f'{OUT}/{sport}'
+        return sorted(int(f[:-5]) for f in os.listdir(d) if f[:-5].isdigit()) if os.path.isdir(d) else []
+    fb = stored('football')
     idx = {'updated': NOW.strftime('%Y-%m-%dT%H:%MZ'), 'first': FIRST,
            'football_games': [fb[0], fb[-1]] if fb else None,
+           # seasons with every game saved, per sport (program comparisons)
+           'games': {s: [g[0], g[-1]] for s in SPORTS if (g := stored(s))},
            'conferences': {s: sorted(json.load(open(f'{OUT}/{s}/conferences.json'))['seasons'])[::max(1, 999)][:1] +
                            sorted(json.load(open(f'{OUT}/{s}/conferences.json'))['seasons'])[-1:]
                            for s in SPORTS if os.path.exists(f'{OUT}/{s}/conferences.json')}}
