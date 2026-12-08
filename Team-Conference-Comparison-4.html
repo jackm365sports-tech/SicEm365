@@ -145,7 +145,7 @@ html, body { margin: 0; }
   (Conference, Conference Tournament) counts in Conf. Titles.
 
   Example:
-    <iframe src="https://jackm365sports-tech.github.io/SicEm365/Team-Conference-Comparison-3.html?type=program&a=baylor&b=tcu&from=2010"
+    <iframe src="https://jackm365sports-tech.github.io/SicEm365/Team-Conference-Comparison-4.html?type=program&a=baylor&b=tcu&from=2010"
             style="width:100%;aspect-ratio:2/1;border:0" title="Head-to-Head"></iframe>
 -->
 <div class="s365 s365--card" id="h2h">
@@ -162,7 +162,7 @@ html, body { margin: 0; }
 (() => {
 // ---- Settings ----------------------------------------------------------
 // Increase the build number every time this file changes.
-const APP_BUILD = '1.0.3';
+const APP_BUILD = '1.0.4';
 // "Titles" tab of the portal tracker sheet, published to the web as CSV.
 const TITLES_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSLYutPLmXzuAGDxJrLFkQARiYvIVZgVShebS7htpENK4XRKxPNQ0cXOwM5nWqIYhcwBRCTsBiyHeOl/pub?single=true&output=csv&gid=5';
 const FIRST = 1996;   // nothing older is used
@@ -247,7 +247,10 @@ function row(label, a, b, ta, tb, lowGood, noBars, fixed) {
 const rec = r => `${r[0]}–${r[1]}` + (r[2] ? `–${r[2]}` : '');
 const pct = r => (r[0] + r[1] + r[2]) ? (r[0] + r[2] / 2) / (r[0] + r[1] + r[2]) : null;
 const fmtPct = v => v == null ? '—' : (v >= 1 ? '1.000' : v.toFixed(3).replace(/^0/, ''));
-const recRow = (label, ra, rb) => row(label, pct(ra), pct(rb), ra[0] + ra[1] + ra[2] ? rec(ra) : '—', rb[0] + rb[1] + rb[2] ? rec(rb) : '—');
+// A side with no games shows 0–0 (no bar) while the other side has games; both empty = dashes.
+const recRow = (label, ra, rb) => { const na = ra[0] + ra[1] + ra[2], nb = rb[0] + rb[1] + rb[2];
+  if (!na && !nb) return row(label, null, null, '—', '—', false, true);
+  return row(label, na ? pct(ra) : 0, nb ? pct(rb) : 0, rec(ra), rec(rb)); };
 const pctRow = (label, ra, rb) => row(label, pct(ra), pct(rb), fmtPct(pct(ra)), fmtPct(pct(rb)));
 const countRow = (label, a, b) => row(label, a, b, String(a), String(b));
 function shareRow(label, r) {   // a vs. b: each side's share of the games
