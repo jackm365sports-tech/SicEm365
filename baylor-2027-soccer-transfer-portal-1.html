@@ -161,11 +161,11 @@
 (() => {
 // ---- Settings ----------------------------------------------------------
 // Increase the build number every time this file changes.
-const APP_BUILD = '1.1.02';
+const APP_BUILD = '1.1.03';
 // The tracker reads three tabs of the SOCCER tracker sheet that are "Published to web" as CSV. The spreadsheet itself stays private:
 //   Public  = ticked rows of the Players tab only (built by a formula), Schools = school name -> logo file,
 //   Roster  = current Baylor soccer roster (used for "Remaining at Pos." and player card details).
-const PUBLISHED_CSV = ''; // paste the soccer sheet's published CSV link here, ending in &gid=
+const PUBLISHED_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vR0R8lx5Pg856ntScY0tbqNhyXCU0nY9nUdkR-0-i9gBMiFXmVobuMU-4IvmYWdybhE0-Fy6_p2Gw6l/pub?single=true&output=csv&gid=';
 const PUBLIC_GID = '2';       // "Public" tab
 const SCHOOLS_GID = '1';      // "Schools" tab
 const LOGO_BASE = 'logos/';   // folder in the GitHub repo that holds the school logos
