@@ -1,0 +1,18 @@
+name: Fetch conference logos (one-time)
+on:
+  push:
+    branches: [conf-logos]
+    paths: [scripts/fetch_conf_logos.sh]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/fetch_conf_logos.sh
+      - run: |
+          git add logos
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Add conference logos" && git push
