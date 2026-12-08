@@ -43,7 +43,7 @@ jobs:
         continue-on-error: true
         env: { SPORT: wbb }
 
-      - name: Baseball (ESPN, 2021-)
+      - name: Baseball (ESPN, 2022-)
         run: python3 scripts/update_conf_espn.py
         continue-on-error: true
         env: { SPORT: base }
