@@ -18,7 +18,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
 
@@ -26,6 +26,26 @@ jobs:
         run: python3 scripts/update_conf_football.py
         env:
           CFBD_API_KEY: ${{ secrets.CFBD_API_KEY }}
+
+      - name: Men's basketball (ESPN, 2002-)
+        run: python3 scripts/update_conf_espn.py
+        continue-on-error: true
+        env: { SPORT: mbb }
+
+      - name: Women's basketball (ESPN, 2002-)
+        run: python3 scripts/update_conf_espn.py
+        continue-on-error: true
+        env: { SPORT: wbb }
+
+      - name: Baseball (ESPN, 2021-)
+        run: python3 scripts/update_conf_espn.py
+        continue-on-error: true
+        env: { SPORT: base }
+
+      - name: Women's soccer (ESPN, 2023-)
+        run: python3 scripts/update_conf_espn.py
+        continue-on-error: true
+        env: { SPORT: soc }
 
       - name: Coach records vs. conferences
         run: python3 scripts/update_coach_conf.py
