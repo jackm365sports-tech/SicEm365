@@ -1,3 +1,4 @@
+# Also saves FBS national stat leaders by season (leaders/football.json).
 # Counts pass targets (from CollegeFootballData play-by-play) for the WRs, TEs and RBs on the
 # "Head to Head" sheet tab and saves them to targets/players.json for the head-to-head embed.
 # Runs once a day. After adding a receiver to the sheet, start it by hand:
@@ -24,7 +25,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
 
@@ -34,9 +35,13 @@ jobs:
           CFBD_API_KEY: ${{ secrets.CFBD_API_KEY }}
           EXTRA_IDS: ${{ github.event.inputs.ids }}
 
+      - name: National leaders (for head-to-head bars)
+        run: python3 scripts/update_leaders.py
+        continue-on-error: true
+
       - name: Save them if anything changed
         run: |
-          git add targets
+          git add targets leaders
           if git diff --cached --quiet; then
             echo "No changes."
             exit 0
