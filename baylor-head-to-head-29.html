@@ -27,8 +27,8 @@ html, body { margin: 0; }
 /* Person cards */
 #h2h .hh-card { min-width: 0; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: calc(4 * var(--u));
   color: var(--s365-ink); border: calc(2 * var(--u)) solid var(--s365-gold); border-radius: calc(12 * var(--u)); padding: calc(10 * var(--u)) calc(8 * var(--u)); overflow: hidden;
-  /* Team secondary logo at 140% of the card's width, centered (edges cropped), with the team's primary color over it at 25%. */
-  position: relative; isolation: isolate; background: #fff var(--logo, none) center / 140% auto no-repeat; }
+  /* Team secondary logo at 50% opacity, 140% of the card's width, centered (edges cropped), with the team's primary color over it at 25%. */
+  position: relative; isolation: isolate; background: #fff; }
 /* Team colors for each side: border, photo ring, initials, season tag. */
 #h2h .hh-card.side-a { --main: var(--a-main); --accent: var(--a-accent); --on: var(--a-on); --text: var(--a-text); }
 #h2h .hh-card.side-b { --main: var(--b-main); --accent: var(--b-accent); --on: var(--b-on); --text: var(--b-text); }
@@ -36,6 +36,7 @@ html, body { margin: 0; }
 #h2h .hh-card .hh-photo { box-shadow: 0 0 0 calc(3 * var(--u)) var(--accent); }
 #h2h .hh-card .hh-initials { color: var(--text); }
 #h2h .hh-card .hh-span { background: var(--main); color: var(--on); border: calc(2 * var(--u)) solid var(--accent); }
+#h2h .hh-card::after { content: ''; position: absolute; inset: 0; z-index: -2; background: var(--logo, none) center / 140% auto no-repeat; opacity: .5; }
 #h2h .hh-card::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--tc, var(--s365-green)); opacity: .25; }
 #h2h .hh-name, #h2h .hh-role, #h2h .hh-season span { text-shadow: 0 0 calc(3 * var(--u)) #fff, 0 0 calc(6 * var(--u)) #fff, 0 0 calc(10 * var(--u)) #fff; }
 #h2h .hh-photo { width: calc(82 * var(--u)); height: calc(82 * var(--u)); border-radius: 50%; overflow: hidden; flex: none;
@@ -136,7 +137,7 @@ html, body { margin: 0; }
   The gold tag on a coach's card shows the Tenure column (blank = "Career").
 
   Example:
-    <iframe src="https://jackm365sports-tech.github.io/SicEm365/baylor-head-to-head-28.html?a=dave-aranda&b=jeff-traylor"
+    <iframe src="https://jackm365sports-tech.github.io/SicEm365/baylor-head-to-head-29.html?a=dave-aranda&b=jeff-traylor"
             style="width:100%;aspect-ratio:2/1;border:0" title="Head-to-Head"></iframe>
 -->
 <div class="s365 s365--card" id="h2h">
@@ -153,7 +154,7 @@ html, body { margin: 0; }
 (() => {
 // ---- Settings ----------------------------------------------------------
 // Increase the build number every time this file changes.
-const APP_BUILD = '1.0.28';
+const APP_BUILD = '1.0.29';
 // "Head to Head" tab of the portal tracker sheet, published to the web as CSV.
 const SHEET_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSLYutPLmXzuAGDxJrLFkQARiYvIVZgVShebS7htpENK4XRKxPNQ0cXOwM5nWqIYhcwBRCTsBiyHeOl/pub?single=true&output=csv&gid=3';
 const ESPN_STATS = id => `https://site.web.api.espn.com/apis/common/v3/sports/football/college-football/athletes/${id}/stats`;
