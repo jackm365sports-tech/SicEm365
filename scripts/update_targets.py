@@ -28,15 +28,20 @@ EXTRA_IDS = [x for x in re.split(r'[\s,]+', os.environ.get('EXTRA_IDS', '')) if 
 
 def get(url, headers=None):
     req = urllib.request.Request(url, headers={'User-Agent': 'SicEm365-targets', 'Accept': 'application/json', **(headers or {})})
-    for attempt in range(3):
+    for attempt in range(8):
         try:
             with urllib.request.urlopen(req, timeout=60) as r:
                 return r.read().decode('utf-8')
-        except Exception as e:
-            if attempt == 2: raise
+        except urllib.error.HTTPError as e:
+            # 429 = too many calls this minute: wait longer each time and try again
+            if attempt == 7 or (e.code != 429 and attempt >= 2): raise
+            time.sleep(20 * (attempt + 1) if e.code == 429 else 3)
+        except Exception:
+            if attempt >= 2: raise
             time.sleep(3)
 
 def cfbd(path, **params):
+    time.sleep(0.5)   # stay under CollegeFootballData's per-minute limit
     return json.loads(get(CFBD + path + '?' + urllib.parse.urlencode(params), {'Authorization': 'Bearer ' + KEY}))
 
 def players_from_sheet():
@@ -102,6 +107,9 @@ for pid, name in players_from_sheet().items():
     p['name'] = name or p.get('name', '')
     for y in years:
         if y in p['seasons'] and y != years[-1]:
+            continue
+        # Current season: recount only when ESPN shows new catches (saves the monthly call allowance).
+        if y in p['seasons'] and p['seasons'][y].get('catches') == espn_rec.get(y, 0) and not os.environ.get('RECOUNT'):
             continue
         n = len(games)
         incomplete, r, charted = count_season(pid, y)
