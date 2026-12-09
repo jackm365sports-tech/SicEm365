@@ -48,8 +48,9 @@ KEYS = {'american athletic conference': 'american', 'american conference': 'amer
         'united athletic conference': 'uac', 'division i independents': 'independents'}
 def is_post(stype):
     # ESPN season types: 2 regular season, 3 postseason; baseball also uses 4 (super regionals) and 5 (College World Series).
-    try: return int(stype) >= 3
-    except (TypeError, ValueError): return False
+    # (Soccer uses other numbers for its regular season, so only baseball reads 4 and 5 as postseason.)
+    t = str(stype)
+    return t == '3' or (SPORT == 'base' and t in ('4', '5'))
 
 def ckey(name):
     n = (name or '').strip()
