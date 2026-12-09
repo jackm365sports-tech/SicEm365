@@ -11,6 +11,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 probe/probe.py
+        env:
+          CFBD_API_KEY: ${{ secrets.CFBD_API_KEY }}
       - run: |
           git add probe
           git config user.name "github-actions[bot]"
