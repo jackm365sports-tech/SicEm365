@@ -196,7 +196,7 @@ for y in todo:
             home, away = (side[1], side[0]) if side[0][3] == 'away' else (side[0], side[1])
             hs, as_ = (s2, s1) if side[0][3] == 'away' else (s1, s2)
             hk, ak = (k2, k1) if side[0][3] == 'away' else (k1, k2)
-            fl = ('c' if k1 == k2 and k1 != 'independents' else '') + ('s' if is_post(stype) else '') + ('p' if ncaa else '')
+            fl = ('c' if k1 == k2 and k1 != 'independents' and not ncaa else '') + ('s' if is_post(stype) else '') + ('p' if ncaa else '')
             num = lambda v: int(v) if float(v).is_integer() else v
             hist.append([day, home[0], away[0], hk, ak, num(hs), num(as_), fl])
         if is_post(stype):
