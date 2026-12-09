@@ -41,7 +41,9 @@ html, body { margin: 0; }
 #h2h .hh-name, #h2h .hh-role, #h2h .hh-season span { text-shadow: 0 0 calc(3 * var(--u)) #fff, 0 0 calc(6 * var(--u)) #fff, 0 0 calc(10 * var(--u)) #fff; }
 #h2h .hh-photo { width: calc(82 * var(--u)); height: calc(82 * var(--u)); border-radius: 50%; overflow: hidden; flex: none;
   background: #fff; box-shadow: 0 0 0 calc(3 * var(--u)) var(--s365-gold); display: grid; place-items: center; margin-bottom: calc(4 * var(--u)); }
-#h2h .hh-photo img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+/* The picture is pinned to the circle's edges (iPhone Safari sized it from the top and pushed it low). */
+#h2h .hh-photo { position: relative; }
+#h2h .hh-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
 #h2h .hh-initials { font: 800 calc(28 * var(--u))/1 var(--s365-font); color: var(--s365-green); }
 #h2h .hh-name { font-size: calc(16 * var(--u)); font-weight: 800; line-height: 1.15; max-width: 100%; }
 #h2h .hh-role { font-size: calc(10.5 * var(--u)); color: var(--s365-ink); line-height: 1.25; max-width: 100%; }
@@ -137,7 +139,7 @@ html, body { margin: 0; }
   The gold tag on a coach's card shows the Tenure column (blank = "Career").
 
   Example:
-    <iframe src="https://jackm365sports-tech.github.io/SicEm365/Player-Coach-Comparison-29.html?a=dave-aranda&b=jeff-traylor"
+    <iframe src="https://jackm365sports-tech.github.io/SicEm365/Player-Coach-Comparison-30.html?a=dave-aranda&b=jeff-traylor"
             style="width:100%;aspect-ratio:2/1;border:0" title="Head-to-Head"></iframe>
 -->
 <div class="s365 s365--card" id="h2h">
@@ -154,7 +156,7 @@ html, body { margin: 0; }
 (() => {
 // ---- Settings ----------------------------------------------------------
 // Increase the build number every time this file changes.
-const APP_BUILD = '1.0.29';
+const APP_BUILD = '1.0.30';
 // "Head to Head" tab of the portal tracker sheet, published to the web as CSV.
 const SHEET_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSLYutPLmXzuAGDxJrLFkQARiYvIVZgVShebS7htpENK4XRKxPNQ0cXOwM5nWqIYhcwBRCTsBiyHeOl/pub?single=true&output=csv&gid=3';
 const ESPN_STATS = id => `https://site.web.api.espn.com/apis/common/v3/sports/football/college-football/athletes/${id}/stats`;
