@@ -1,17 +1,17 @@
 import asyncio
 from playwright.async_api import async_playwright
-BASE = 'https://jackm365sports-tech.github.io/SicEm365/Team-Conference-Comparison-5.html'
+BASE = 'https://jackm365sports-tech.github.io/SicEm365/Team-Conference-Comparison-6.html'
 CASES = [('team-bsb', '?type=program&a=baylor&b=tcu&sport=bsb'), ('team-soc', '?type=program&a=baylor&b=colorado&sport=soc&year=2026'), ('player-coach', 'PC')]
 WIDTHS = [('desktop', 720), ('phone', 390)]
 async def main():
     async with async_playwright() as p:
-        b = await p.chromium.launch()
+        b = await p.webkit.launch()
         for wname, w in WIDTHS:
             ctx = await b.new_context(viewport={'width': w + 32, 'height': 800}, device_scale_factor=2)
             pg = await ctx.new_page()
             for name, q in CASES:
                 html = f'<body style="margin:0;padding:16px;background:#f4f4f4;font-family:sans-serif"><div style="width:{w}px">' \
-                       f'<iframe id="f" src="{(BASE + q) if q != 'PC' else 'https://jackm365sports-tech.github.io/SicEm365/Player-Coach-Comparison-29.html?a=sonny-dykes-tcu&b=dave-aranda'}" style="width:100%;aspect-ratio:2/1;border:0;display:block"></iframe></div></body>'
+                       f'<iframe id="f" src="{(BASE + q) if q != 'PC' else 'https://jackm365sports-tech.github.io/SicEm365/Player-Coach-Comparison-30.html?a=sonny-dykes-tcu&b=dave-aranda'}" style="width:100%;aspect-ratio:2/1;border:0;display:block"></iframe></div></body>'
                 await pg.set_content(html)
                 await pg.wait_for_timeout(6000)
                 await (await pg.query_selector('#f')).screenshot(path=f'previews/{wname}-{name}.png')
