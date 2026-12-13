@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T03:42Z",
+ "updated": "2026-12-13T02:14Z",
  "names": {
   "fbs-independents": "FBS Independents",
   "eastern-intercollegiate-football": "Eastern Intercollegiate Football",
@@ -1345,6 +1345,11 @@
      2,
      0
     ],
+    "meac": [
+     1,
+     1,
+     0
+    ],
     "american": [
      0,
      1,
@@ -1353,11 +1358,6 @@
     "independent-dii": [
      1,
      0,
-     0
-    ],
-    "meac": [
-     0,
-     1,
      0
     ],
     "uac": [
