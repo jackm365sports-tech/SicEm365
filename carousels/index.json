@@ -1,5 +1,10 @@
 {
  "carousels": {
+  "12-15-2026-fb-gavin-freeman": {
+   "name": "Photo Gallery: 12-15-2026 FB Gavin Freeman Carousel",
+   "seen": "2026-12-15",
+   "tag": 56252
+  },
   "12-6-2026-fb-dj-lagway": {
    "name": "Photo Gallery: 12-6-2026 FB DJ Lagway Carousel",
    "seen": "2026-12-07",
@@ -52,7 +57,11 @@
   "56214": {
    "name": "Photo Gallery: 12-9-2026 MBB",
    "seen": "2026-12-10"
+  },
+  "56252": {
+   "name": "Photo Gallery: 12-15-2026 FB Gavin Freeman Carousel",
+   "seen": "2026-12-15"
   }
  },
- "lastTag": 56214
+ "lastTag": 56252
 }
