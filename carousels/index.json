@@ -1,9 +1,34 @@
 {
  "carousels": {
+  "12-15-2026-fb-devon-jordan": {
+   "name": "Photo Gallery: 12-15-2026 FB Devon Jordan Carousel",
+   "seen": "2026-12-15",
+   "tag": 56257
+  },
   "12-15-2026-fb-gavin-freeman": {
    "name": "Photo Gallery: 12-15-2026 FB Gavin Freeman Carousel",
    "seen": "2026-12-15",
    "tag": 56252
+  },
+  "12-15-2026-fb-kaleb-burns": {
+   "name": "Photo Gallery: 12-15-2026 FB Kaleb Burns Carousel",
+   "seen": "2026-12-15",
+   "tag": 56256
+  },
+  "12-15-2026-fb-micah-gifford": {
+   "name": "Photo Gallery: 12-15-2026 FB Micah Gifford Carousel",
+   "seen": "2026-12-15",
+   "tag": 56254
+  },
+  "12-15-2026-fb-ryelan-morris": {
+   "name": "Photo Gallery: 12-15-2026 FB Ryelan Morris Carousel",
+   "seen": "2026-12-15",
+   "tag": 56255
+  },
+  "12-15-2026-fb-traevon-mitchell": {
+   "name": "Photo Gallery: 12-15-2026 FB Traevon Mitchell Carousel",
+   "seen": "2026-12-15",
+   "tag": 56253
   },
   "12-6-2026-fb-dj-lagway": {
    "name": "Photo Gallery: 12-6-2026 FB DJ Lagway Carousel",
@@ -61,7 +86,27 @@
   "56252": {
    "name": "Photo Gallery: 12-15-2026 FB Gavin Freeman Carousel",
    "seen": "2026-12-15"
+  },
+  "56253": {
+   "name": "Photo Gallery: 12-15-2026 FB Traevon Mitchell Carousel",
+   "seen": "2026-12-15"
+  },
+  "56254": {
+   "name": "Photo Gallery: 12-15-2026 FB Micah Gifford Carousel",
+   "seen": "2026-12-15"
+  },
+  "56255": {
+   "name": "Photo Gallery: 12-15-2026 FB Ryelan Morris Carousel",
+   "seen": "2026-12-15"
+  },
+  "56256": {
+   "name": "Photo Gallery: 12-15-2026 FB Kaleb Burns Carousel",
+   "seen": "2026-12-15"
+  },
+  "56257": {
+   "name": "Photo Gallery: 12-15-2026 FB Devon Jordan Carousel",
+   "seen": "2026-12-15"
   }
  },
- "lastTag": 56252
+ "lastTag": 56257
 }
