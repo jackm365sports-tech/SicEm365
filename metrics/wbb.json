@@ -1,22 +1,22 @@
 {
  "sources": {
   "net": {
-   "asof": "2026-12-13",
+   "asof": "2026-12-14",
    "teams": {
     "Arizona": {
-     "r": 79
+     "r": 78
     },
     "Arizona State": {
-     "r": 31
+     "r": 32
     },
     "BYU": {
-     "r": 38
+     "r": 37
     },
     "Baylor": {
      "r": 27
     },
     "Cincinnati": {
-     "r": 134
+     "r": 135
     },
     "Colorado": {
      "r": 48
@@ -46,13 +46,13 @@
      "r": 154
     },
     "Utah": {
-     "r": 52
+     "r": 53
     },
     "West Virginia": {
      "r": 28
     }
    },
-   "updated": "2026-12-14T21:11Z"
+   "updated": "2026-12-15T19:40Z"
   }
  }
 }
