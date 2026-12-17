@@ -197,6 +197,7 @@
 #tp27 .lu-art{position:absolute;left:28%;right:0;top:0;bottom:27%;overflow:hidden}
 #tp27 .lu-bg{position:absolute;inset:0;pointer-events:none}
 #tp27 .lu-bg img{width:100%;height:100%;object-fit:cover}
+#tp27 .lu-bg img.fitw{object-fit:contain}
 #tp27 .lu-face{position:absolute;inset:4% 0 0;display:flex;align-items:flex-end;justify-content:center}
 #tp27 .lu-face img{width:100%;height:100%;object-fit:cover;object-position:top}
 #tp27 .lu-sil{width:70%;aspect-ratio:1;border-radius:50% 50% 0 0;background:radial-gradient(circle at 50% 28%,rgba(21,71,52,.3) 0 22%,transparent 23%),radial-gradient(ellipse at 50% 110%,rgba(21,71,52,.3) 0 55%,transparent 56%)}
@@ -237,7 +238,7 @@
 (() => {
 // ---- Settings ----------------------------------------------------------
 // Increase the build number every time this file changes.
-const APP_BUILD = '1.1.14';
+const APP_BUILD = '1.1.15';
 // The tracker reads three tabs of the SOCCER tracker sheet that are "Published to web" as CSV. The spreadsheet itself stays private:
 //   Public  = ticked rows of the Players tab plus every Returning row (built by a formula), Schools = school name -> logo file.
 //   Returning rows never show in the list; they only feed "On Roster" and "Remaining at Pos.".
@@ -583,11 +584,13 @@ const logoOf = name => name && logos[name.toLowerCase()] ? LOGO_BASE + logos[nam
 const prevLogo = p => isHS(p) ? null : logoOf(p.school);
 // Card background: previous school's logo, or Baylor's for high school signees.
 const cardLogo = p => isHS(p) ? logoOf('Baylor') : prevLogo(p);
+// The BU logo is fitted to the full width instead of filling (and cropping) the space like other schools' logos.
+const isBU = src => !!src && src === logoOf('Baylor');
 const SIL = `onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'lu-sil'}))"`;
 function fifaCard(p, label, extra) {
   const num = p.num || '', lg = cardLogo(p);
   return `<div class="lu-card${extra || ''}">
-    <div class="lu-art"><div class="lu-bg">${lg ? `<img src="${esc(lg)}" alt="" draggable="false" onerror="this.remove()">` : ''}</div>
+    <div class="lu-art"><div class="lu-bg">${lg ? `<img${isBU(lg) ? ' class="fitw"' : ''} src="${esc(lg)}" alt=""" draggable="false" onerror="this.remove()">` : ''}</div>
       <div class="lu-face"><img src="${esc(headshotSrc(p))}" alt="" draggable="false" ${SIL}></div></div>
     <div class="lu-top"><b class="lu-num">${esc(num || '–')}</b><span class="lu-pos">${esc(label || p.pos)}</span></div>
     <div class="lu-name">${p.last ? `<span>${esc(p.first)}</span>` : ''}<b>${esc((p.last || p.first).toUpperCase())}</b></div>
@@ -750,7 +753,8 @@ async function saveLineup() {
     const cover = (im, rx, ry, rw, rh, top) => { const k = Math.max(rw / im.width, rh / im.height), w = im.width * k, h = im.height * k; g.drawImage(im, rx + (rw - w) / 2, top ? ry : ry + (rh - h) / 2, w, h); };
     g.save(); rr(x, y, cw, ch, 16); g.clip();
     g.save(); g.beginPath(); g.rect(ax, y, aw, ah); g.clip();
-    if (bgs[i]) cover(bgs[i], ax, y, aw, ah);
+    if (bgs[i] && isBU(cardLogo(p))) { const b = bgs[i], k = aw / b.width; g.drawImage(b, ax, y + (ah - b.height * k) / 2, aw, b.height * k); }
+    else if (bgs[i]) cover(bgs[i], ax, y, aw, ah);
     if (imgs[i]) cover(imgs[i], ax, y + ah * 0.04, aw, ah * 0.96, true);
     else { g.fillStyle = 'rgba(21,71,52,.35)'; g.beginPath(); g.arc(ax + aw / 2, y + ah * 0.42, aw * 0.18, 0, Math.PI * 2); g.fill(); g.beginPath(); g.ellipse(ax + aw / 2, y + ah + 2, aw * 0.36, ah * 0.36, 0, Math.PI, 0); g.fill(); }
     g.restore();
