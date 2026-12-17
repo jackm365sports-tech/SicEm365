@@ -169,7 +169,7 @@
 #tp27 .lu-bar button[disabled]{opacity:.45;cursor:default}
 #tp27 .lu-help{margin:0 0 10px;font-size:12.5px;color:#666}
 #tp27 .lu-help.pick{background:#fff4d6;border:1px solid #ffb81c;border-radius:6px;padding:6px 10px;color:#154734;position:sticky;top:0;z-index:3}
-#tp27 .tp-lu{display:grid;grid-template-columns:minmax(190px,240px) minmax(0,1fr) minmax(96px,130px);grid-template-areas:"pool pitch subs";gap:14px;align-items:stretch}
+#tp27 .tp-lu{display:grid;grid-template-columns:minmax(200px,260px) minmax(0,1fr) minmax(96px,130px);grid-template-areas:"pool pitch subs";gap:14px;align-items:stretch}
 #tp27 .lu-pool{grid-area:pool}#tp27 .lu-pitch{grid-area:pitch}#tp27 .lu-subs{grid-area:subs}
 @container (max-width:720px){#tp27 .tp-lu{grid-template-columns:1fr;grid-template-areas:"pitch" "subs" "pool"}#tp27 .lu-pool{height:380px}
   #tp27 .lu-subs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#tp27 .lu-subs h3{grid-column:1/-1}}
@@ -194,6 +194,9 @@
 #tp27 .lu-top{position:absolute;left:5%;top:5%;display:flex;flex-direction:column;align-items:center;z-index:2;line-height:1}
 #tp27 .lu-num{font-weight:800;font-size:clamp(12px,4.6cqw,26px)}
 #tp27 .lu-pos{font-weight:800;font-size:clamp(7px,2.3cqw,13px);margin-top:2px}
+#tp27 .lu-bg{position:absolute;left:32%;right:5%;top:8%;bottom:30%;display:flex;align-items:center;justify-content:center;opacity:.3;pointer-events:none}
+#tp27 .lu-bg img{max-width:100%;max-height:100%;object-fit:contain}
+#tp27 .lu-bg b{font-weight:800;color:#154734;font-size:clamp(14px,7cqw,40px)}
 #tp27 .lu-face{position:absolute;left:30%;right:6%;top:6%;bottom:27%;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
 #tp27 .lu-face img{width:100%;height:100%;object-fit:cover;object-position:top}
 #tp27 .lu-sil{width:70%;aspect-ratio:1;border-radius:50% 50% 0 0;background:radial-gradient(circle at 50% 28%,rgba(21,71,52,.3) 0 22%,transparent 23%),radial-gradient(ellipse at 50% 110%,rgba(21,71,52,.3) 0 55%,transparent 56%)}
@@ -204,14 +207,21 @@
 #tp27 .lu-pool small{color:#777;font-weight:600}
 #tp27 .lu-group h4{margin:10px 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#154734;border-bottom:2px solid #ffb81c;padding-bottom:3px}
 #tp27 .lu-badge.dragging,#tp27 .lu-slot.dragging{opacity:.3}
-#tp27 .lu-badge{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #d9dfda;border-left:4px solid #ffb81c;border-radius:7px;padding:5px 8px 5px 5px;margin-bottom:6px;cursor:grab;user-select:none;touch-action:manipulation}
+#tp27 .lu-badge{display:flex;align-items:stretch;gap:0;background:#fff;border:1px solid #d9dfda;border-radius:7px;margin-bottom:6px;cursor:pointer;user-select:none;touch-action:manipulation;overflow:hidden;height:44px}
+@media (hover:hover){#tp27 .lu-badge{cursor:grab}}
 #tp27 .lu-badge:hover{border-color:#154734;border-left-color:#ffb81c}
-#tp27 .lu-badge b{flex:none;width:32px;height:32px;border-radius:6px;background:linear-gradient(150deg,#ffe28a,#ffb81c 55%,#c98d06);color:#154734;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
-#tp27 .lu-badge span{display:flex;flex-direction:column;min-width:0;line-height:1.2}
 #tp27 .lu-badge strong{font-size:13px;color:#1f3328;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #tp27 .lu-badge small{font-size:11px;color:#6b776f}
-#tp27 .lu-badge i{margin-left:auto;font-style:normal;color:#154734;font-weight:800}
-#tp27 .lu-badge.used{opacity:.5;border-left-color:#c8cfc9}
+#tp27 .lu-badge .lb-logo{flex:none;width:44px;display:flex;align-items:center;justify-content:center;background:#f4f6f3;border-right:1px solid #e1e6e2;padding:5px}
+#tp27 .lu-badge .lb-logo img{max-width:100%;max-height:100%;object-fit:contain}
+#tp27 .lu-badge .lb-logo em{font-style:normal;font-weight:800;color:#154734;font-size:14px}
+#tp27 .lu-badge .lb-face{flex:none;width:40px;display:flex;align-items:flex-end;justify-content:center;background:linear-gradient(160deg,#ffe28a,#ffb81c 60%,#c98d06);border-right:1px solid #e1e6e2;overflow:hidden}
+#tp27 .lu-badge .lb-face img{width:100%;height:100%;object-fit:cover;object-position:top}
+#tp27 .lu-badge .lb-face .lu-sil{width:80%}
+#tp27 .lu-badge .lb-info{flex:1;display:flex;flex-direction:column;justify-content:center;min-width:0;line-height:1.2;padding:0 8px}
+#tp27 .lu-badge .lb-num{flex:none;min-width:34px;display:flex;align-items:center;justify-content:center;background:#154734;color:#ffb81c;font-weight:800;font-size:14px;padding:0 6px}
+#tp27 .lu-badge.used{opacity:.45}
+#tp27 .lu-badge.used .lb-info strong::after{content:' ✓';color:#154734}
 #tp27 .lu-badge.sel{outline:3px solid #154734;outline-offset:1px}
 #tp27 .lu-subs{display:flex;flex-direction:column;gap:10px;background:#f4f6f3;border:1px solid #d9dfda;border-radius:10px;padding:10px;container-type:inline-size}
 #tp27 .lu-subs h3{margin:0;font-size:12px;color:#154734;text-transform:uppercase;letter-spacing:.05em;text-align:center;border-bottom:2px solid #ffb81c;padding-bottom:4px}
@@ -228,7 +238,7 @@
 (() => {
 // ---- Settings ----------------------------------------------------------
 // Increase the build number every time this file changes.
-const APP_BUILD = '1.1.11';
+const APP_BUILD = '1.1.12';
 // The tracker reads three tabs of the SOCCER tracker sheet that are "Published to web" as CSV. The spreadsheet itself stays private:
 //   Public  = ticked rows of the Players tab plus every Returning row (built by a formula), Schools = school name -> logo file.
 //   Returning rows never show in the list; they only feed "On Roster" and "Remaining at Pos.".
@@ -319,7 +329,7 @@ const isReturning = r => /^returning$/i.test(txt(r['Direction']));
 function buildPlayers(resp) {
   const rows = tableRows(resp);
   // Returning players: counted for the roster, never listed.
-  returners = rows.filter(isReturning).map(r => ({ first: txt(r['First Name']), last: txt(r['Last Name']), pos: txt(r['Position']).toUpperCase(), num: txt(r['Number']), cls: txt(r['Class']), headshot: txt(r['Headshot']) })).filter(p => p.first || p.last);
+  returners = rows.filter(isReturning).map(r => ({ first: txt(r['First Name']), last: txt(r['Last Name']), pos: txt(r['Position']).toUpperCase(), num: txt(r['Number']), cls: txt(r['Class']), headshot: txt(r['Headshot']), school: txt(r['Previous School']) })).filter(p => p.first || p.last);
   return rows.filter(r => !isReturning(r) && showRow(r)).map(r => ({
     first: txt(r['First Name']),
     last: txt(r['Last Name']),
@@ -567,9 +577,15 @@ function lineupRoster() {
     .sort((a, b) => (a.last + a.first).localeCompare(b.last + b.first));
 }
 const lineupPlayer = k => lineupRoster().find(p => pkey(p) === k);
+// Brand mark for the JPEG export (not a link). Drop the file into logos/ to use it; until then the text "SicEm365" is drawn.
+const BRAND_LOGO = LOGO_BASE + 'sicem365-logo.png';
+// Previous school's logo (Baylor for returning players); null for high school signees.
+const prevLogo = p => isHS(p) || !p.school ? null : (logos[p.school.toLowerCase()] ? LOGO_BASE + logos[p.school.toLowerCase()] : null);
+const SIL = `onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'lu-sil'}))"`;
 function fifaCard(p, label, extra) {
-  const num = p.num || '';
+  const num = p.num || '', lg = prevLogo(p);
   return `<div class="lu-card${extra || ''}">
+    <div class="lu-bg">${lg ? `<img src="${esc(lg)}" alt="" draggable="false" onerror="this.remove()">` : isHS(p) ? '<b>HS</b>' : ''}</div>
     <div class="lu-top"><b class="lu-num">${esc(num || '–')}</b><span class="lu-pos">${esc(label || p.pos)}</span></div>
     <div class="lu-face"><img src="${esc(headshotSrc(p))}" alt="" draggable="false" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'lu-sil'}))"></div>
     <div class="lu-name">${esc((p.last || p.first).toUpperCase())}</div>
@@ -591,7 +607,12 @@ function lineupView() {
     if (!g.length) return '';
     return `<div class="lu-group"><h4>${name} <small>${g.length}</small></h4>${g.map(p => {
       const k = pkey(p), sel = lineup.pick && lineup.pick.key === k && lineup.pick.slot == null ? ' sel' : '';
-      return `<div class="lu-badge${placed.has(k) ? ' used' : ''}${sel}" data-lp="${esc(k)}"><b>${esc(p.num || '–')}</b><span><strong>${esc(p.first)} ${esc(p.last)}</strong><small>${esc([p.pos, p.cls].filter(Boolean).join(' · '))}</small></span>${placed.has(k) ? '<i>✓</i>' : ''}</div>`;
+      const lg = prevLogo(p);
+      return `<div class="lu-badge${placed.has(k) ? ' used' : ''}${sel}" data-lp="${esc(k)}" title="${esc(p.first + ' ' + p.last + (p.school ? ' · ' + (isHS(p) ? 'High school signee' : p.school) : ''))}">
+        <span class="lb-logo">${lg ? `<img src="${esc(lg)}" alt="" draggable="false" onerror="this.remove()">` : isHS(p) ? '<em>HS</em>' : ''}</span>
+        <span class="lb-face"><img src="${esc(headshotSrc(p))}" alt="" draggable="false" ${SIL}></span>
+        <span class="lb-info"><strong>${esc(p.last || p.first)}</strong><small>${esc([p.last ? p.first : '', p.pos, p.cls].filter(Boolean).join(' · '))}</small></span>
+        <b class="lb-num">${esc(p.num || '–')}</b></div>`;
     }).join('')}</div>`;
   }).join('');
   const subs = SUBS.map((lab, j) => {
@@ -677,7 +698,10 @@ function luClick(e) {
   return false;
 }
 // ---- Save as JPEG (drawn on a canvas so it works without any outside library) ----
-function loadImg(src) { return new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; }); }
+function loadImg(src) { return new Promise(res => { const i = new Image();
+  // Images from other sites must allow CORS or they would block the JPEG export; those fall back to the silhouette.
+  try { if (new URL(src, location.href).origin !== location.origin) i.crossOrigin = 'anonymous'; } catch (e) {}
+  i.onload = () => res(i); i.onerror = () => res(null); i.src = src; }); }
 async function saveLineup() {
   const W = 1080, H = 1350, f = FORMATIONS[lineup.formation];
   const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
@@ -688,8 +712,9 @@ async function saveLineup() {
   g.fillStyle = '#ffb81c'; g.fillRect(0, 150, W, 8);
   g.fillStyle = '#fff'; g.font = font(800, 46); g.fillText('2027 Baylor Soccer Lineup', 48, 78);
   g.fillStyle = '#ffb81c'; g.font = font(700, 30); g.fillText(lineup.formation, 48, 122);
-  g.textAlign = 'right'; g.fillStyle = '#fff'; g.font = font(800, 30); g.fillText('SicEm365', W - 48, 78);
-  g.fillStyle = '#cfe0d4'; g.font = font(600, 22); g.fillText('sicem365.com', W - 48, 116); g.textAlign = 'left';
+  const brand = await loadImg(BRAND_LOGO);
+  if (brand) { const bh = 96, bw = Math.min(320, brand.width * bh / brand.height); g.drawImage(brand, W - 48 - bw, 27 + (96 - bw * brand.height / brand.width) / 2, bw, bw * brand.height / brand.width); }
+  else { g.textAlign = 'right'; g.fillStyle = '#fff'; g.font = font(800, 34); g.fillText('SicEm365', W - 48, 92); g.textAlign = 'left'; }
   // Pitch
   const px = 40, py = 190, pw = 830, ph = H - py - 40;
   for (let i = 0; i < 10; i++) { g.fillStyle = i % 2 ? '#2f7d4a' : '#2a7343'; g.fillRect(px, py + i * ph / 10, pw, ph / 10 + 1); }
@@ -708,6 +733,7 @@ async function saveLineup() {
   SUBS.forEach((lab, j) => spots.push([lab, sx0 + sw / 2, py + 60 + 92 + j * 232]));
   const players = spots.map((s, i) => lineup.slots[i] && lineupPlayer(lineup.slots[i]));
   const imgs = await Promise.all(players.map(p => p ? loadImg(headshotSrc(p)) : null));
+  const bgs = await Promise.all(players.map(p => p && prevLogo(p) ? loadImg(prevLogo(p)) : null));
   const cw = 130, ch = 172;
   const rr = (x, y, w, h, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
   spots.forEach(([lab, cx, cy], i) => {
@@ -718,6 +744,11 @@ async function saveLineup() {
     const gr = g.createLinearGradient(x, y, x + cw, y + ch); gr.addColorStop(0, '#ffe28a'); gr.addColorStop(.5, '#ffb81c'); gr.addColorStop(1, '#c98d06');
     g.fillStyle = gr; rr(x, y, cw, ch, 16); g.fill(); g.restore();
     g.strokeStyle = '#154734'; g.lineWidth = 3; rr(x, y, cw, ch, 16); g.stroke();
+    // Previous school's logo, faded, behind the headshot
+    g.save(); rr(x, y, cw, ch, 16); g.clip(); g.globalAlpha = .28;
+    if (bgs[i]) { const b = bgs[i], aw = cw - 54, ah = ch - 74, bs = Math.min(aw / b.width, ah / b.height); g.drawImage(b, x + 44 + (aw - b.width * bs) / 2, y + 14 + (ah - b.height * bs) / 2, b.width * bs, b.height * bs); }
+    else if (isHS(p)) { g.fillStyle = '#154734'; g.font = font(800, 46); g.textAlign = 'center'; g.fillText('HS', x + 44 + (cw - 54) / 2, y + 82); g.textAlign = 'left'; }
+    g.restore();
     g.save(); rr(x + 44, y + 12, cw - 54, (ch - 70), 10); g.clip();
     if (imgs[i]) { const im = imgs[i], s = Math.max((cw - 54) / im.width, (ch - 70) / im.height); g.drawImage(im, x + 44 + (cw - 54 - im.width * s) / 2, y + 12, im.width * s, im.height * s); }
     else { g.fillStyle = 'rgba(21,71,52,.25)'; g.beginPath(); g.arc(x + 44 + (cw - 54) / 2, y + 52, 22, 0, Math.PI * 2); g.fill(); g.beginPath(); g.ellipse(x + 44 + (cw - 54) / 2, y + ch - 72, 36, 30, 0, Math.PI, 0); g.fill(); }
