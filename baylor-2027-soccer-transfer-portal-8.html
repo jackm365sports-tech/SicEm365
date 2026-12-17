@@ -169,8 +169,10 @@
 #tp27 .lu-bar button[disabled]{opacity:.45;cursor:default}
 #tp27 .lu-help{margin:0 0 10px;font-size:12.5px;color:#666}
 #tp27 .lu-help.pick{background:#fff4d6;border:1px solid #ffb81c;border-radius:6px;padding:6px 10px;color:#154734;position:sticky;top:0;z-index:3}
-#tp27 .tp-lu{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(240px,1fr);gap:16px;align-items:start}
-@container (max-width:720px){#tp27 .tp-lu{grid-template-columns:1fr}}
+#tp27 .tp-lu{display:grid;grid-template-columns:minmax(190px,240px) minmax(0,1fr) minmax(96px,130px);grid-template-areas:"pool pitch subs";gap:14px;align-items:stretch}
+#tp27 .lu-pool{grid-area:pool}#tp27 .lu-pitch{grid-area:pitch}#tp27 .lu-subs{grid-area:subs}
+@container (max-width:720px){#tp27 .tp-lu{grid-template-columns:1fr;grid-template-areas:"pitch" "subs" "pool"}#tp27 .lu-pool{height:380px}
+  #tp27 .lu-subs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#tp27 .lu-subs h3{grid-column:1/-1}}
 #tp27 .lu-pitch{position:relative;aspect-ratio:68/88;border-radius:10px;overflow:hidden;border:3px solid #154734;container-type:inline-size;
   background:repeating-linear-gradient(180deg,#2a7343 0 10%,#2f7d4a 10% 20%);touch-action:none;user-select:none}
 #tp27 .lu-lines{position:absolute;inset:3%;border:2px solid rgba(255,255,255,.7);pointer-events:none}
@@ -196,18 +198,28 @@
 #tp27 .lu-face img{width:100%;height:100%;object-fit:cover;object-position:top}
 #tp27 .lu-sil{width:70%;aspect-ratio:1;border-radius:50% 50% 0 0;background:radial-gradient(circle at 50% 28%,rgba(21,71,52,.3) 0 22%,transparent 23%),radial-gradient(ellipse at 50% 110%,rgba(21,71,52,.3) 0 55%,transparent 56%)}
 #tp27 .lu-name{position:absolute;left:5%;right:5%;bottom:5%;height:20%;background:#154734;color:#fff;border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:clamp(6px,2.1cqw,12px);letter-spacing:.02em;white-space:nowrap;overflow:hidden;padding:0 3px}
-#tp27 .lu-pool{border:1px solid #d9dfda;border-radius:10px;background:#f4f6f3;padding:10px;max-height:min(80vh,760px);overflow:auto;container-type:inline-size}
+#tp27 .lu-pool{position:relative;border:1px solid #d9dfda;border-radius:10px;background:#f4f6f3;min-height:300px}
+#tp27 .lu-pool-in{position:absolute;inset:0;overflow-y:auto;padding:10px;overscroll-behavior:contain}
 #tp27 .lu-pool h3{margin:0 0 8px;font-size:15px;color:#154734}
 #tp27 .lu-pool small{color:#777;font-weight:600}
 #tp27 .lu-group h4{margin:10px 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#154734;border-bottom:2px solid #ffb81c;padding-bottom:3px}
-#tp27 .lu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:8px}
-@container (max-width:520px){#tp27 .lu-grid{grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px}}
-#tp27 .lu-pc{cursor:grab;container-type:inline-size;touch-action:manipulation;user-select:none}
-#tp27 .lu-pc .lu-card{box-shadow:0 2px 5px rgba(0,0,0,.2)}
-#tp27 .lu-pc .lu-num{font-size:clamp(11px,21cqw,22px)}#tp27 .lu-pc .lu-pos{font-size:clamp(7px,11cqw,11px)}#tp27 .lu-pc .lu-name{font-size:clamp(6px,10cqw,10px)}
-#tp27 .lu-pc.used{opacity:.38}
-#tp27 .lu-pc.sel .lu-card{outline:3px solid #154734;outline-offset:2px}
-#tp27 .lu-pc.dragging,#tp27 .lu-slot.dragging{opacity:.3}
+#tp27 .lu-badge.dragging,#tp27 .lu-slot.dragging{opacity:.3}
+#tp27 .lu-badge{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #d9dfda;border-left:4px solid #ffb81c;border-radius:7px;padding:5px 8px 5px 5px;margin-bottom:6px;cursor:grab;user-select:none;touch-action:manipulation}
+#tp27 .lu-badge:hover{border-color:#154734;border-left-color:#ffb81c}
+#tp27 .lu-badge b{flex:none;width:32px;height:32px;border-radius:6px;background:linear-gradient(150deg,#ffe28a,#ffb81c 55%,#c98d06);color:#154734;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+#tp27 .lu-badge span{display:flex;flex-direction:column;min-width:0;line-height:1.2}
+#tp27 .lu-badge strong{font-size:13px;color:#1f3328;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tp27 .lu-badge small{font-size:11px;color:#6b776f}
+#tp27 .lu-badge i{margin-left:auto;font-style:normal;color:#154734;font-weight:800}
+#tp27 .lu-badge.used{opacity:.5;border-left-color:#c8cfc9}
+#tp27 .lu-badge.sel{outline:3px solid #154734;outline-offset:1px}
+#tp27 .lu-subs{display:flex;flex-direction:column;gap:10px;background:#f4f6f3;border:1px solid #d9dfda;border-radius:10px;padding:10px;container-type:inline-size}
+#tp27 .lu-subs h3{margin:0;font-size:12px;color:#154734;text-transform:uppercase;letter-spacing:.05em;text-align:center;border-bottom:2px solid #ffb81c;padding-bottom:4px}
+#tp27 .lu-sub{position:relative;left:auto!important;top:auto!important;transform:none;width:100%;container-type:inline-size}
+#tp27 .lu-sub .lu-empty{border-color:#9fb3a5;color:#154734;background:#fff}
+#tp27 .lu-sub .lu-num{font-size:clamp(12px,19cqw,24px)}#tp27 .lu-sub .lu-pos{font-size:clamp(8px,10cqw,12px)}#tp27 .lu-sub .lu-name{font-size:clamp(7px,9.5cqw,11px)}
+#tp27 .lu-sub .lu-empty span{font-size:clamp(11px,14cqw,16px)}#tp27 .lu-sub .lu-empty i{font-size:clamp(14px,18cqw,22px)}
+@container (max-width:720px){#tp27 .lu-subs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}}
 #tp27 .lu-ghost{position:fixed;width:84px;z-index:50;pointer-events:none;transform:translate(-50%,-50%) rotate(-4deg);container-type:inline-size}
 #tp27 .lu-ghost .lu-num{font-size:20px}#tp27 .lu-ghost .lu-pos{font-size:10px}#tp27 .lu-ghost .lu-name{font-size:9px}
 #tp27 .lu-slot .lu-card{container-type:normal}
@@ -216,7 +228,7 @@
 (() => {
 // ---- Settings ----------------------------------------------------------
 // Increase the build number every time this file changes.
-const APP_BUILD = '1.1.10';
+const APP_BUILD = '1.1.11';
 // The tracker reads three tabs of the SOCCER tracker sheet that are "Published to web" as CSV. The spreadsheet itself stays private:
 //   Public  = ticked rows of the Players tab plus every Returning row (built by a formula), Schools = school name -> logo file.
 //   Returning rows never show in the list; they only feed "On Roster" and "Remaining at Pos.".
@@ -545,7 +557,9 @@ const FORMATIONS = {
 };
 Object.keys(FORMATIONS).forEach(k => { if (FORMATIONS[k][0][0] !== 'GK') FORMATIONS[k].unshift(['GK',50,90.5]); });
 const POOL_GROUPS = [['GK','Goalkeepers'],['D','Defenders'],['MF','Midfielders'],['F','Forwards']];
-const lineup = { formation: '4-3-3', slots: Array(11).fill(null), pick: null };
+// Slots 0-10 are the starting XI; 11-14 are the substitutes (first-choice backup F, MF, D, GK).
+const SUBS = ['F','MF','D','GK'];
+const lineup = { formation: '4-3-3', slots: Array(15).fill(null), pick: null };
 const pkey = p => slug(p.first + ' ' + p.last);
 function lineupRoster() {
   const seen = new Set();
@@ -575,22 +589,30 @@ function lineupView() {
   const pool = POOL_GROUPS.concat([['', 'Other']]).map(([pos, name]) => {
     const g = roster.filter(p => pos ? p.pos === pos : !POOL_GROUPS.some(([q]) => q === p.pos));
     if (!g.length) return '';
-    return `<div class="lu-group"><h4>${name} <small>${g.length}</small></h4><div class="lu-grid">${g.map(p => {
+    return `<div class="lu-group"><h4>${name} <small>${g.length}</small></h4>${g.map(p => {
       const k = pkey(p), sel = lineup.pick && lineup.pick.key === k && lineup.pick.slot == null ? ' sel' : '';
-      return `<div class="lu-pc${placed.has(k) ? ' used' : ''}${sel}" data-lp="${esc(k)}" title="${esc(p.first + ' ' + p.last)}">${fifaCard(p, p.pos, ' mini')}</div>`;
-    }).join('')}</div></div>`;
+      return `<div class="lu-badge${placed.has(k) ? ' used' : ''}${sel}" data-lp="${esc(k)}"><b>${esc(p.num || '–')}</b><span><strong>${esc(p.first)} ${esc(p.last)}</strong><small>${esc([p.pos, p.cls].filter(Boolean).join(' · '))}</small></span>${placed.has(k) ? '<i>✓</i>' : ''}</div>`;
+    }).join('')}</div>`;
   }).join('');
-  const filled = lineup.slots.filter(Boolean).length;
+  const subs = SUBS.map((lab, j) => {
+    const i = 11 + j, p = lineup.slots[i] && lineupPlayer(lineup.slots[i]);
+    const sel = lineup.pick && lineup.pick.slot === i ? ' sel' : '';
+    return `<div class="lu-slot lu-sub${p ? ' full' : ''}${sel}" data-slot="${i}">${
+      p ? fifaCard(p, lab) + `<button type="button" class="lu-x" data-unslot="${i}" aria-label="Remove ${esc(p.first + ' ' + p.last)}">×</button>`
+        : `<div class="lu-empty"><span>${lab}</span><i>+</i></div>`}</div>`;
+  }).join('');
+  const filled = lineup.slots.slice(0, 11).filter(Boolean).length, subsIn = lineup.slots.slice(11).filter(Boolean).length;
   return `<div class="lu-bar">
       <label>Formation <select data-lu="formation">${Object.keys(FORMATIONS).map(k => `<option${k === lineup.formation ? ' selected' : ''}>${esc(k)}</option>`).join('')}</select></label>
-      <span class="lu-count">${filled}/11 placed</span>
+      <span class="lu-count">${filled}/11 starters · ${subsIn}/4 subs</span>
       <button type="button" class="tp-reset" data-lu-clear>Clear</button>
-      <button type="button" class="tp-xfer on" data-lu-save${filled ? '' : ' disabled'}>Save as JPEG</button>
+      <button type="button" class="tp-xfer on" data-lu-save${filled + subsIn ? '' : ' disabled'}>Save as JPEG</button>
     </div>
-    <p class="lu-help${lineup.pick ? ' pick' : ''}">${lineup.pick ? `<b>${esc((lineupPlayer(lineup.pick.key) || {}).last || '')}</b> selected: tap a spot on the pitch${lineup.pick.slot != null ? ', or tap the roster to take her off' : ''}.` : 'Drag players from the roster onto the pitch, or tap a player and then tap a spot. Drag a player off the pitch (or tap ×) to remove her.'}</p>
+    <p class="lu-help${lineup.pick ? ' pick' : ''}">${lineup.pick ? `<b>${esc((lineupPlayer(lineup.pick.key) || {}).last || '')}</b> selected: tap a spot on the pitch or the bench${lineup.pick.slot != null ? ', or tap the roster to take her off' : ''}.` : 'Drag players from the roster onto the pitch or the bench, or tap a player and then tap a spot. Drag a player back to the roster (or tap ×) to remove her.'}</p>
     <div class="tp-lu">
+      <div class="lu-pool" data-pool><div class="lu-pool-in"><h3>2027 Roster <small>${roster.length}</small></h3>${pool}</div></div>
       <div class="lu-pitch" data-pitch><div class="lu-lines"><i class="l-half"></i><i class="l-circle"></i><i class="l-spot"></i><i class="l-box t"></i><i class="l-six t"></i><i class="l-box b"></i><i class="l-six b"></i></div>${pitch}</div>
-      <div class="lu-pool" data-pool><h3>2027 Roster <small>${roster.length}</small></h3>${pool}</div>
+      <div class="lu-subs"><h3>Substitutes</h3>${subs}</div>
     </div>`;
 }
 function luPlace(key, slot, fromSlot) {
@@ -610,8 +632,8 @@ root.addEventListener('pointermove', e => {
   if (!luDrag || e.pointerId !== luDrag.id) return;
   if (!luDrag.ghost) {
     if (Math.hypot(e.clientX - luDrag.x, e.clientY - luDrag.y) < 6) return;
-    const card = luDrag.src.querySelector('.lu-card');
-    luDrag.ghost = card.cloneNode(true); luDrag.ghost.classList.add('lu-ghost'); luDrag.ghost.classList.remove('mini');
+    const tmp = document.createElement('div'); tmp.innerHTML = fifaCard(lineupPlayer(luDrag.key), luDrag.from != null && luDrag.from > 10 ? SUBS[luDrag.from - 11] : null);
+    luDrag.ghost = tmp.firstElementChild; luDrag.ghost.classList.add('lu-ghost');
     root.appendChild(luDrag.ghost); luDrag.src.classList.add('dragging');
   }
   e.preventDefault();
@@ -629,7 +651,7 @@ function luEnd(e) {
   const t = document.elementFromPoint(e.clientX, e.clientY);
   const slot = t && t.closest('.lu-slot');
   if (slot) luPlace(d.key, +slot.dataset.slot, d.from);
-  else if (d.from != null && !(t && t.closest('[data-pitch]'))) lineup.slots[d.from] = null; // dragged off the pitch
+  else if (d.from != null && !(t && t.closest('[data-pitch], .lu-subs'))) lineup.slots[d.from] = null; // dragged off the pitch
   lineup.pick = null; luJustDragged = true; setTimeout(() => { luJustDragged = false; }, 0);
   render();
 }
@@ -640,7 +662,7 @@ function luClick(e) {
   if (state.dir !== 'Lineup' || luJustDragged) return false;
   const x = e.target.closest('[data-unslot]');
   if (x) { lineup.slots[+x.dataset.unslot] = null; lineup.pick = null; render(); return true; }
-  if (e.target.closest('[data-lu-clear]')) { lineup.slots = Array(11).fill(null); lineup.pick = null; render(); return true; }
+  if (e.target.closest('[data-lu-clear]')) { lineup.slots = Array(15).fill(null); lineup.pick = null; render(); return true; }
   if (e.target.closest('[data-lu-save]')) { saveLineup(); return true; }
   const pc = e.target.closest('[data-lp]');
   if (pc) { const k = pc.dataset.lp; lineup.pick = lineup.pick && lineup.pick.key === k && lineup.pick.slot == null ? null : { key: k, slot: null }; render(); return true; }
@@ -669,7 +691,7 @@ async function saveLineup() {
   g.textAlign = 'right'; g.fillStyle = '#fff'; g.font = font(800, 30); g.fillText('SicEm365', W - 48, 78);
   g.fillStyle = '#cfe0d4'; g.font = font(600, 22); g.fillText('sicem365.com', W - 48, 116); g.textAlign = 'left';
   // Pitch
-  const px = 40, py = 190, pw = W - 80, ph = H - py - 40;
+  const px = 40, py = 190, pw = 830, ph = H - py - 40;
   for (let i = 0; i < 10; i++) { g.fillStyle = i % 2 ? '#2f7d4a' : '#2a7343'; g.fillRect(px, py + i * ph / 10, pw, ph / 10 + 1); }
   g.strokeStyle = 'rgba(255,255,255,.75)'; g.lineWidth = 4;
   g.strokeRect(px, py, pw, ph);
@@ -679,21 +701,26 @@ async function saveLineup() {
     g.strokeRect(px + (pw - bw) / 2, top ? py : py + ph - bh, bw, bh); g.strokeRect(px + (pw - sw) / 2, top ? py : py + ph - sh, sw, sh); };
   box(true); box(false);
   // Cards
-  const players = f.map((s, i) => lineup.slots[i] && lineupPlayer(lineup.slots[i]));
+  const spots = f.map(([lab, sx, sy]) => [lab, px + pw * sx / 100, py + ph * sy / 100]);
+  // Substitutes column to the right of the pitch
+  const sx0 = px + pw + 20, sw = W - 40 - sx0;
+  g.fillStyle = '#ffb81c'; g.font = font(800, 20); g.textAlign = 'center'; g.fillText('SUBSTITUTES', sx0 + sw / 2, py + 22); g.textAlign = 'left';
+  SUBS.forEach((lab, j) => spots.push([lab, sx0 + sw / 2, py + 60 + 92 + j * 232]));
+  const players = spots.map((s, i) => lineup.slots[i] && lineupPlayer(lineup.slots[i]));
   const imgs = await Promise.all(players.map(p => p ? loadImg(headshotSrc(p)) : null));
-  const cw = 140, ch = 184;
+  const cw = 130, ch = 172;
   const rr = (x, y, w, h, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
-  f.forEach(([lab, sx, sy], i) => {
-    const cx = px + pw * sx / 100, cy = py + ph * sy / 100, x = cx - cw / 2, y = cy - ch / 2, p = players[i];
+  spots.forEach(([lab, cx, cy], i) => {
+    const x = cx - cw / 2, y = cy - ch / 2, p = players[i];
     if (!p) { g.setLineDash([10, 8]); g.strokeStyle = 'rgba(255,255,255,.7)'; rr(x + 20, y + 30, cw - 40, ch - 60, 14); g.stroke(); g.setLineDash([]);
       g.fillStyle = '#fff'; g.font = font(800, 26); g.textAlign = 'center'; g.fillText(lab, cx, cy + 9); g.textAlign = 'left'; return; }
     g.save(); g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 14; g.shadowOffsetY = 6;
     const gr = g.createLinearGradient(x, y, x + cw, y + ch); gr.addColorStop(0, '#ffe28a'); gr.addColorStop(.5, '#ffb81c'); gr.addColorStop(1, '#c98d06');
     g.fillStyle = gr; rr(x, y, cw, ch, 16); g.fill(); g.restore();
     g.strokeStyle = '#154734'; g.lineWidth = 3; rr(x, y, cw, ch, 16); g.stroke();
-    g.save(); rr(x + 44, y + 12, cw - 54, 116, 10); g.clip();
-    if (imgs[i]) { const im = imgs[i], s = Math.max((cw - 54) / im.width, 116 / im.height); g.drawImage(im, x + 44 + (cw - 54 - im.width * s) / 2, y + 12, im.width * s, im.height * s); }
-    else { g.fillStyle = 'rgba(21,71,52,.25)'; g.beginPath(); g.arc(x + 44 + (cw - 54) / 2, y + 56, 24, 0, Math.PI * 2); g.fill(); g.beginPath(); g.ellipse(x + 44 + (cw - 54) / 2, y + 120, 40, 34, 0, Math.PI, 0); g.fill(); }
+    g.save(); rr(x + 44, y + 12, cw - 54, (ch - 70), 10); g.clip();
+    if (imgs[i]) { const im = imgs[i], s = Math.max((cw - 54) / im.width, (ch - 70) / im.height); g.drawImage(im, x + 44 + (cw - 54 - im.width * s) / 2, y + 12, im.width * s, im.height * s); }
+    else { g.fillStyle = 'rgba(21,71,52,.25)'; g.beginPath(); g.arc(x + 44 + (cw - 54) / 2, y + 52, 22, 0, Math.PI * 2); g.fill(); g.beginPath(); g.ellipse(x + 44 + (cw - 54) / 2, y + ch - 72, 36, 30, 0, Math.PI, 0); g.fill(); }
     g.restore();
     g.fillStyle = '#154734'; g.textAlign = 'center';
     g.font = font(800, p.num && p.num.length > 1 ? 34 : 40); g.fillText(p.num || '–', x + 25, y + 50);
