@@ -238,7 +238,7 @@
 (() => {
 // ---- Settings ----------------------------------------------------------
 // Increase the build number every time this file changes.
-const APP_BUILD = '1.1.16';
+const APP_BUILD = '1.1.17';
 // The tracker reads three tabs of the SOCCER tracker sheet that are "Published to web" as CSV. The spreadsheet itself stays private:
 //   Public  = ticked rows of the Players tab plus every Returning row (built by a formula), Schools = school name -> logo file.
 //   Returning rows never show in the list; they only feed "On Roster" and "Remaining at Pos.".
@@ -247,7 +247,7 @@ const PUBLIC_GID = '2';       // "Public" tab
 const SCHOOLS_GID = '1';      // "Schools" tab
 const LOGO_BASE = 'logos/';   // folder in the GitHub repo that holds the school logos
 const HEADSHOT_BASE = 'headshots/soccer/'; // folder in the GitHub repo that holds soccer player headshots
-// With the Headshot cell blank, the page looks for headshots/firstname-lastname.jpg (e.g. headshots/soccer/lauren-omholt.jpg).
+// With the Headshot cell blank, the page looks for headshots/soccer/firstname-lastname.png (e.g. headshots/soccer/lauren-omholt.png, a cutout with a transparent background).
 const DEFAULT_DIRECTION = 'Incoming';
 const ROSTER_LIMIT = 28; // NCAA Division I women's soccer roster limit (some exceptions apply)
 // Tracker position -> Roster tab positions it covers.
@@ -305,7 +305,7 @@ function arrows(r) {
 const slug = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/['’.]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 function headshotSrc(p) {
   const v = p.headshot;
-  if (!v) return HEADSHOT_BASE + slug(p.first + ' ' + p.last) + '.jpg';
+  if (!v) return HEADSHOT_BASE + slug(p.first + ' ' + p.last) + '.png';
   return /^(https?:\/\/|data:)/i.test(v) ? v : HEADSHOT_BASE + v;
 }
 
