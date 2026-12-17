@@ -238,7 +238,7 @@
 (() => {
 // ---- Settings ----------------------------------------------------------
 // Increase the build number every time this file changes.
-const APP_BUILD = '1.1.15';
+const APP_BUILD = '1.1.16';
 // The tracker reads three tabs of the SOCCER tracker sheet that are "Published to web" as CSV. The spreadsheet itself stays private:
 //   Public  = ticked rows of the Players tab plus every Returning row (built by a formula), Schools = school name -> logo file.
 //   Returning rows never show in the list; they only feed "On Roster" and "Remaining at Pos.".
@@ -306,7 +306,7 @@ const slug = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '
 function headshotSrc(p) {
   const v = p.headshot;
   if (!v) return HEADSHOT_BASE + slug(p.first + ' ' + p.last) + '.jpg';
-  return /^https?:\/\//i.test(v) ? v : HEADSHOT_BASE + v;
+  return /^(https?:\/\/|data:)/i.test(v) ? v : HEADSHOT_BASE + v;
 }
 
 // Turns a Google Visualization response into an array of objects keyed by header text.
@@ -566,22 +566,26 @@ const FORMATIONS = {
   '5-2-1-2': [...BACK5, ['CM',33,51],['CM',67,51],['CAM',50,37], ['ST',37,17],['ST',63,17]]
 };
 Object.keys(FORMATIONS).forEach(k => { if (FORMATIONS[k][0][0] !== 'GK') FORMATIONS[k].unshift(['GK',50,90.5]); });
-const POOL_GROUPS = [['GK','Goalkeepers'],['D','Defenders'],['MF','Midfielders'],['F','Forwards']];
+// Top to bottom like the pitch: forwards first, keepers last.
+const POOL_GROUPS = [['F','Forwards'],['MF','Midfielders'],['D','Defenders'],['GK','Goalkeepers']];
 // Slots 0-10 are the starting XI; 11-14 are the substitutes (first-choice backup F, MF, D, GK).
 const SUBS = ['F','MF','D','GK'];
 const lineup = { formation: '4-3-3', slots: Array(15).fill(null), pick: null };
-const pkey = p => slug(p.first + ' ' + p.last);
+const pkey = p => p.key || slug(p.first + ' ' + p.last);
+// A blank "New Transfer" badge at each position, for players Baylor hasn't landed yet. Uses logos/ncaa.png.
+const NEW_TRANSFER_LOGO = 'ncaa.png';
+const newTransfers = () => POOL_GROUPS.map(([pos]) => ({ key: 'new-transfer-' + pos.toLowerCase(), first: 'New', last: 'Transfer', pos, num: '', cls: '', placeholder: true, headshot: 'data:image/gif;base64,' }));
 function lineupRoster() {
   const seen = new Set();
   return onRoster().filter(p => { const k = pkey(p); if (seen.has(k)) return false; seen.add(k); return true; })
-    .sort((a, b) => (a.last + a.first).localeCompare(b.last + b.first));
+    .sort((a, b) => (a.last + a.first).localeCompare(b.last + b.first)).concat(newTransfers());
 }
 const lineupPlayer = k => lineupRoster().find(p => pkey(p) === k);
 // Brand mark for the JPEG export (not a link). Drop the file into logos/ to use it; until then the text "SicEm365" is drawn.
 const BRAND_LOGO = LOGO_BASE + 'sicem365-logo.png';
 // Previous school's logo (Baylor for returning players); null for high school signees.
 const logoOf = name => name && logos[name.toLowerCase()] ? LOGO_BASE + logos[name.toLowerCase()] : null;
-const prevLogo = p => isHS(p) ? null : logoOf(p.school);
+const prevLogo = p => p.placeholder ? LOGO_BASE + NEW_TRANSFER_LOGO : isHS(p) ? null : logoOf(p.school);
 // Card background: previous school's logo, or Baylor's for high school signees.
 const cardLogo = p => isHS(p) ? logoOf('Baylor') : prevLogo(p);
 // The BU logo is fitted to the full width instead of filling (and cropping) the space like other schools' logos.
@@ -610,7 +614,7 @@ function lineupView() {
   const pool = POOL_GROUPS.concat([['', 'Other']]).map(([pos, name]) => {
     const g = roster.filter(p => pos ? p.pos === pos : !POOL_GROUPS.some(([q]) => q === p.pos));
     if (!g.length) return '';
-    return `<div class="lu-group"><h4>${name} <small>${g.length}</small></h4>${g.map(p => {
+    return `<div class="lu-group"><h4>${name} <small>${g.filter(p => !p.placeholder).length}</small></h4>${g.map(p => {
       const k = pkey(p), sel = lineup.pick && lineup.pick.key === k && lineup.pick.slot == null ? ' sel' : '';
       const lg = prevLogo(p);
       return `<div class="lu-badge${placed.has(k) ? ' used' : ''}${sel}" data-lp="${esc(k)}" title="${esc(p.first + ' ' + p.last + (p.school ? ' · ' + (isHS(p) ? 'High school signee' : p.school) : ''))}">
@@ -636,7 +640,7 @@ function lineupView() {
     </div>
     <p class="lu-help${lineup.pick ? ' pick' : ''}">${lineup.pick ? `<b>${esc((lineupPlayer(lineup.pick.key) || {}).last || '')}</b> selected: tap a spot on the pitch or the bench${lineup.pick.slot != null ? ', or tap the roster to take her off' : ''}.` : 'Drag players from the roster onto the pitch or the bench, or tap a player and then tap a spot. Drag a player back to the roster (or tap ×) to remove her.'}</p>
     <div class="tp-lu">
-      <div class="lu-pool" data-pool><div class="lu-pool-in"><h3>2027 Roster <small>${roster.length}</small></h3>${pool}</div></div>
+      <div class="lu-pool" data-pool><div class="lu-pool-in"><h3>2027 Roster <small>${roster.filter(p => !p.placeholder).length}</small></h3>${pool}</div></div>
       <div class="lu-pitch" data-pitch><div class="lu-lines"><i class="l-half"></i><i class="l-circle"></i><i class="l-spot"></i><i class="l-box t"></i><i class="l-six t"></i><i class="l-box b"></i><i class="l-six b"></i></div>${pitch}</div>
       <div class="lu-subs"><h3>First Substitutes</h3>${subs}</div>
     </div>`;
