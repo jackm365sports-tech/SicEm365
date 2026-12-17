@@ -190,17 +190,19 @@
 #tp27 .lu-x{position:absolute;top:-7px;right:-7px;width:20px;height:20px;border-radius:50%;border:2px solid #fff;background:#154734;color:#fff;font:700 13px/14px Arial;padding:0;cursor:pointer;opacity:0}
 #tp27 .lu-slot:hover .lu-x,#tp27 .lu-slot.sel .lu-x{opacity:1}
 @media (hover:none){#tp27 .lu-x{opacity:1}}
-#tp27 .lu-card{position:relative;aspect-ratio:3/4;border-radius:10px;background:linear-gradient(150deg,#ffe28a 0%,#ffb81c 50%,#c98d06 100%);border:2px solid #154734;box-shadow:0 4px 10px rgba(0,0,0,.3);overflow:hidden;color:#154734}
-#tp27 .lu-top{position:absolute;left:5%;top:5%;display:flex;flex-direction:column;align-items:center;z-index:2;line-height:1}
-#tp27 .lu-num{font-weight:800;font-size:clamp(12px,4.6cqw,26px)}
-#tp27 .lu-pos{font-weight:800;font-size:clamp(7px,2.3cqw,13px);margin-top:2px}
-#tp27 .lu-bg{position:absolute;left:32%;right:5%;top:8%;bottom:30%;display:flex;align-items:center;justify-content:center;pointer-events:none}
-#tp27 .lu-bg img{max-width:100%;max-height:100%;object-fit:contain}
-#tp27 .lu-bg b{font-weight:800;color:#154734;font-size:clamp(14px,7cqw,40px)}
-#tp27 .lu-face{position:absolute;left:30%;right:6%;top:6%;bottom:27%;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+#tp27 .lu-card{position:relative;aspect-ratio:3/4;border-radius:10px;background:linear-gradient(150deg,#ffe28a 0%,#ffb81c 50%,#c98d06 100%);border:2px solid #154734;box-shadow:0 4px 10px rgba(0,0,0,.3);overflow:hidden;color:#154734;container-type:inline-size}
+#tp27 .lu-top{position:absolute;left:0;top:0;width:28%;bottom:27%;display:flex;flex-direction:column;align-items:center;padding-top:9%;box-sizing:border-box;line-height:1}
+#tp27 .lu-num{font-weight:800;font-size:max(10px,20cqw)}
+#tp27 .lu-pos{font-weight:800;font-size:max(6.5px,10cqw);margin-top:3%}
+#tp27 .lu-art{position:absolute;left:28%;right:0;top:0;bottom:27%;overflow:hidden}
+#tp27 .lu-bg{position:absolute;inset:0;pointer-events:none}
+#tp27 .lu-bg img{width:100%;height:100%;object-fit:cover}
+#tp27 .lu-face{position:absolute;inset:4% 0 0;display:flex;align-items:flex-end;justify-content:center}
 #tp27 .lu-face img{width:100%;height:100%;object-fit:cover;object-position:top}
 #tp27 .lu-sil{width:70%;aspect-ratio:1;border-radius:50% 50% 0 0;background:radial-gradient(circle at 50% 28%,rgba(21,71,52,.3) 0 22%,transparent 23%),radial-gradient(ellipse at 50% 110%,rgba(21,71,52,.3) 0 55%,transparent 56%)}
-#tp27 .lu-name{position:absolute;left:5%;right:5%;bottom:5%;height:20%;background:#154734;color:#fff;border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:clamp(6px,2.1cqw,12px);letter-spacing:.02em;white-space:nowrap;overflow:hidden;padding:0 3px}
+#tp27 .lu-name{position:absolute;left:0;right:0;bottom:0;height:27%;background:#154734;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;padding:0 4%;box-sizing:border-box;white-space:nowrap;overflow:hidden}
+#tp27 .lu-name span{font-weight:400;font-size:max(6px,10cqw);max-width:100%;overflow:hidden;text-overflow:ellipsis}
+#tp27 .lu-name b{font-weight:800;font-size:max(7px,12.5cqw);letter-spacing:.02em;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 #tp27 .lu-pool{position:relative;border:1px solid #d9dfda;border-radius:10px;background:#f4f6f3;min-height:300px}
 #tp27 .lu-pool-in{position:absolute;inset:0;overflow-y:auto;padding:10px;overscroll-behavior:contain}
 #tp27 .lu-pool h3{margin:0 0 8px;font-size:15px;color:#154734}
@@ -227,18 +229,15 @@
 #tp27 .lu-subs h3{margin:0;font-size:12px;color:#154734;text-transform:uppercase;letter-spacing:.05em;text-align:center;border-bottom:2px solid #ffb81c;padding-bottom:4px}
 #tp27 .lu-sub{position:relative;left:auto!important;top:auto!important;transform:none;width:100%;container-type:inline-size}
 #tp27 .lu-sub .lu-empty{border-color:#9fb3a5;color:#154734;background:#fff}
-#tp27 .lu-sub .lu-num{font-size:clamp(12px,19cqw,24px)}#tp27 .lu-sub .lu-pos{font-size:clamp(8px,10cqw,12px)}#tp27 .lu-sub .lu-name{font-size:clamp(7px,9.5cqw,11px)}
 #tp27 .lu-sub .lu-empty span{font-size:clamp(11px,14cqw,16px)}#tp27 .lu-sub .lu-empty i{font-size:clamp(14px,18cqw,22px)}
 @container (max-width:720px){#tp27 .lu-subs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}}
 #tp27 .lu-ghost{position:fixed;width:84px;z-index:50;pointer-events:none;transform:translate(-50%,-50%) rotate(-4deg);container-type:inline-size}
-#tp27 .lu-ghost .lu-num{font-size:20px}#tp27 .lu-ghost .lu-pos{font-size:10px}#tp27 .lu-ghost .lu-name{font-size:9px}
-#tp27 .lu-slot .lu-card{container-type:normal}
 </style>
 <script>
 (() => {
 // ---- Settings ----------------------------------------------------------
 // Increase the build number every time this file changes.
-const APP_BUILD = '1.1.13';
+const APP_BUILD = '1.1.14';
 // The tracker reads three tabs of the SOCCER tracker sheet that are "Published to web" as CSV. The spreadsheet itself stays private:
 //   Public  = ticked rows of the Players tab plus every Returning row (built by a formula), Schools = school name -> logo file.
 //   Returning rows never show in the list; they only feed "On Roster" and "Remaining at Pos.".
@@ -588,10 +587,10 @@ const SIL = `onerror="this.replaceWith(Object.assign(document.createElement('spa
 function fifaCard(p, label, extra) {
   const num = p.num || '', lg = cardLogo(p);
   return `<div class="lu-card${extra || ''}">
-    <div class="lu-bg">${lg ? `<img src="${esc(lg)}" alt="" draggable="false" onerror="this.remove()">` : ''}</div>
+    <div class="lu-art"><div class="lu-bg">${lg ? `<img src="${esc(lg)}" alt="" draggable="false" onerror="this.remove()">` : ''}</div>
+      <div class="lu-face"><img src="${esc(headshotSrc(p))}" alt="" draggable="false" ${SIL}></div></div>
     <div class="lu-top"><b class="lu-num">${esc(num || '–')}</b><span class="lu-pos">${esc(label || p.pos)}</span></div>
-    <div class="lu-face"><img src="${esc(headshotSrc(p))}" alt="" draggable="false" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'lu-sil'}))"></div>
-    <div class="lu-name">${esc((p.last || p.first).toUpperCase())}</div>
+    <div class="lu-name">${p.last ? `<span>${esc(p.first)}</span>` : ''}<b>${esc((p.last || p.first).toUpperCase())}</b></div>
   </div>`;
 }
 function lineupView() {
@@ -636,7 +635,7 @@ function lineupView() {
     <div class="tp-lu">
       <div class="lu-pool" data-pool><div class="lu-pool-in"><h3>2027 Roster <small>${roster.length}</small></h3>${pool}</div></div>
       <div class="lu-pitch" data-pitch><div class="lu-lines"><i class="l-half"></i><i class="l-circle"></i><i class="l-spot"></i><i class="l-box t"></i><i class="l-six t"></i><i class="l-box b"></i><i class="l-six b"></i></div>${pitch}</div>
-      <div class="lu-subs"><h3>Substitutes</h3>${subs}</div>
+      <div class="lu-subs"><h3>First Substitutes</h3>${subs}</div>
     </div>`;
 }
 function luPlace(key, slot, fromSlot) {
@@ -732,7 +731,7 @@ async function saveLineup() {
   const spots = f.map(([lab, sx, sy]) => [lab, px + pw * sx / 100, py + ph * sy / 100]);
   // Substitutes column to the right of the pitch
   const sx0 = px + pw + 20, sw = W - 40 - sx0;
-  g.fillStyle = '#ffb81c'; g.font = font(800, 20); g.textAlign = 'center'; g.fillText('SUBSTITUTES', sx0 + sw / 2, py + 22); g.textAlign = 'left';
+  g.fillStyle = '#ffb81c'; g.font = font(800, 20); g.textAlign = 'center'; g.fillText('FIRST', sx0 + sw / 2, py + 4); g.fillText('SUBSTITUTES', sx0 + sw / 2, py + 28); g.textAlign = 'left';
   SUBS.forEach((lab, j) => spots.push([lab, sx0 + sw / 2, py + 60 + 92 + j * 232]));
   const players = spots.map((s, i) => lineup.slots[i] && lineupPlayer(lineup.slots[i]));
   const imgs = await Promise.all(players.map(p => p ? loadImg(headshotSrc(p)) : null));
@@ -746,22 +745,26 @@ async function saveLineup() {
     g.save(); g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 14; g.shadowOffsetY = 6;
     const gr = g.createLinearGradient(x, y, x + cw, y + ch); gr.addColorStop(0, '#ffe28a'); gr.addColorStop(.5, '#ffb81c'); gr.addColorStop(1, '#c98d06');
     g.fillStyle = gr; rr(x, y, cw, ch, 16); g.fill(); g.restore();
-    g.strokeStyle = '#154734'; g.lineWidth = 3; rr(x, y, cw, ch, 16); g.stroke();
-    // Previous school's logo, faded, behind the headshot
+    // Same layout as the on-screen card: number/position column | art (logo + headshot) above a full-width name band.
+    const lw = cw * 0.28, bandH = ch * 0.27, ax = x + lw, aw = cw - lw, ah = ch - bandH;
+    const cover = (im, rx, ry, rw, rh, top) => { const k = Math.max(rw / im.width, rh / im.height), w = im.width * k, h = im.height * k; g.drawImage(im, rx + (rw - w) / 2, top ? ry : ry + (rh - h) / 2, w, h); };
     g.save(); rr(x, y, cw, ch, 16); g.clip();
-    if (bgs[i]) { const b = bgs[i], aw = cw - 54, ah = ch - 74, bs = Math.min(aw / b.width, ah / b.height); g.drawImage(b, x + 44 + (aw - b.width * bs) / 2, y + 14 + (ah - b.height * bs) / 2, b.width * bs, b.height * bs); }
+    g.save(); g.beginPath(); g.rect(ax, y, aw, ah); g.clip();
+    if (bgs[i]) cover(bgs[i], ax, y, aw, ah);
+    if (imgs[i]) cover(imgs[i], ax, y + ah * 0.04, aw, ah * 0.96, true);
+    else { g.fillStyle = 'rgba(21,71,52,.35)'; g.beginPath(); g.arc(ax + aw / 2, y + ah * 0.42, aw * 0.18, 0, Math.PI * 2); g.fill(); g.beginPath(); g.ellipse(ax + aw / 2, y + ah + 2, aw * 0.36, ah * 0.36, 0, Math.PI, 0); g.fill(); }
     g.restore();
-    g.save(); rr(x + 44, y + 12, cw - 54, (ch - 70), 10); g.clip();
-    if (imgs[i]) { const im = imgs[i], s = Math.max((cw - 54) / im.width, (ch - 70) / im.height); g.drawImage(im, x + 44 + (cw - 54 - im.width * s) / 2, y + 12, im.width * s, im.height * s); }
-    else { g.fillStyle = 'rgba(21,71,52,.25)'; g.beginPath(); g.arc(x + 44 + (cw - 54) / 2, y + 52, 22, 0, Math.PI * 2); g.fill(); g.beginPath(); g.ellipse(x + 44 + (cw - 54) / 2, y + ch - 72, 36, 30, 0, Math.PI, 0); g.fill(); }
+    g.fillStyle = '#154734'; g.fillRect(x, y + ah, cw, bandH);
     g.restore();
+    g.strokeStyle = '#154734'; g.lineWidth = 3; rr(x, y, cw, ch, 16); g.stroke();
     g.fillStyle = '#154734'; g.textAlign = 'center';
-    g.font = font(800, p.num && p.num.length > 1 ? 34 : 40); g.fillText(p.num || '–', x + 25, y + 50);
-    g.font = font(800, 20); g.fillText(lab, x + 25, y + 78);
-    g.fillStyle = '#154734'; rr(x + 8, y + ch - 56, cw - 16, 44, 9); g.fill();
-    let name = (p.last || p.first).toUpperCase(), size = 22; g.font = font(800, size);
-    while (g.measureText(name).width > cw - 26 && size > 13) g.font = font(800, --size);
-    g.fillStyle = '#fff'; g.fillText(name, cx, y + ch - 27); g.textAlign = 'left';
+    g.font = font(800, p.num && p.num.length > 1 ? 30 : 34); g.fillText(p.num || '–', x + lw / 2, y + 42);
+    g.font = font(800, 16); g.fillText(lab, x + lw / 2, y + 64);
+    const fit = (t, w, sz, min) => { g.font = font(w, sz); while (g.measureText(t).width > cw - 16 && sz > min) g.font = font(w, --sz); };
+    g.fillStyle = '#fff';
+    if (p.last) { fit(p.first, 400, 15, 10); g.fillText(p.first, cx, y + ah + bandH * 0.38); fit(p.last.toUpperCase(), 800, 20, 11); g.fillText(p.last.toUpperCase(), cx, y + ah + bandH * 0.84); }
+    else { fit(p.first.toUpperCase(), 800, 20, 11); g.fillText(p.first.toUpperCase(), cx, y + ah + bandH * 0.62); }
+    g.textAlign = 'left';
   });
   c.toBlob(b => {
     const a = document.createElement('a'); a.href = URL.createObjectURL(b);
