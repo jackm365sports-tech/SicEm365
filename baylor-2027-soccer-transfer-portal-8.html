@@ -194,7 +194,7 @@
 #tp27 .lu-top{position:absolute;left:5%;top:5%;display:flex;flex-direction:column;align-items:center;z-index:2;line-height:1}
 #tp27 .lu-num{font-weight:800;font-size:clamp(12px,4.6cqw,26px)}
 #tp27 .lu-pos{font-weight:800;font-size:clamp(7px,2.3cqw,13px);margin-top:2px}
-#tp27 .lu-bg{position:absolute;left:32%;right:5%;top:8%;bottom:30%;display:flex;align-items:center;justify-content:center;opacity:.3;pointer-events:none}
+#tp27 .lu-bg{position:absolute;left:32%;right:5%;top:8%;bottom:30%;display:flex;align-items:center;justify-content:center;pointer-events:none}
 #tp27 .lu-bg img{max-width:100%;max-height:100%;object-fit:contain}
 #tp27 .lu-bg b{font-weight:800;color:#154734;font-size:clamp(14px,7cqw,40px)}
 #tp27 .lu-face{position:absolute;left:30%;right:6%;top:6%;bottom:27%;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
@@ -238,7 +238,7 @@
 (() => {
 // ---- Settings ----------------------------------------------------------
 // Increase the build number every time this file changes.
-const APP_BUILD = '1.1.12';
+const APP_BUILD = '1.1.13';
 // The tracker reads three tabs of the SOCCER tracker sheet that are "Published to web" as CSV. The spreadsheet itself stays private:
 //   Public  = ticked rows of the Players tab plus every Returning row (built by a formula), Schools = school name -> logo file.
 //   Returning rows never show in the list; they only feed "On Roster" and "Remaining at Pos.".
@@ -580,12 +580,15 @@ const lineupPlayer = k => lineupRoster().find(p => pkey(p) === k);
 // Brand mark for the JPEG export (not a link). Drop the file into logos/ to use it; until then the text "SicEm365" is drawn.
 const BRAND_LOGO = LOGO_BASE + 'sicem365-logo.png';
 // Previous school's logo (Baylor for returning players); null for high school signees.
-const prevLogo = p => isHS(p) || !p.school ? null : (logos[p.school.toLowerCase()] ? LOGO_BASE + logos[p.school.toLowerCase()] : null);
+const logoOf = name => name && logos[name.toLowerCase()] ? LOGO_BASE + logos[name.toLowerCase()] : null;
+const prevLogo = p => isHS(p) ? null : logoOf(p.school);
+// Card background: previous school's logo, or Baylor's for high school signees.
+const cardLogo = p => isHS(p) ? logoOf('Baylor') : prevLogo(p);
 const SIL = `onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'lu-sil'}))"`;
 function fifaCard(p, label, extra) {
-  const num = p.num || '', lg = prevLogo(p);
+  const num = p.num || '', lg = cardLogo(p);
   return `<div class="lu-card${extra || ''}">
-    <div class="lu-bg">${lg ? `<img src="${esc(lg)}" alt="" draggable="false" onerror="this.remove()">` : isHS(p) ? '<b>HS</b>' : ''}</div>
+    <div class="lu-bg">${lg ? `<img src="${esc(lg)}" alt="" draggable="false" onerror="this.remove()">` : ''}</div>
     <div class="lu-top"><b class="lu-num">${esc(num || '–')}</b><span class="lu-pos">${esc(label || p.pos)}</span></div>
     <div class="lu-face"><img src="${esc(headshotSrc(p))}" alt="" draggable="false" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'lu-sil'}))"></div>
     <div class="lu-name">${esc((p.last || p.first).toUpperCase())}</div>
@@ -733,7 +736,7 @@ async function saveLineup() {
   SUBS.forEach((lab, j) => spots.push([lab, sx0 + sw / 2, py + 60 + 92 + j * 232]));
   const players = spots.map((s, i) => lineup.slots[i] && lineupPlayer(lineup.slots[i]));
   const imgs = await Promise.all(players.map(p => p ? loadImg(headshotSrc(p)) : null));
-  const bgs = await Promise.all(players.map(p => p && prevLogo(p) ? loadImg(prevLogo(p)) : null));
+  const bgs = await Promise.all(players.map(p => p && cardLogo(p) ? loadImg(cardLogo(p)) : null));
   const cw = 130, ch = 172;
   const rr = (x, y, w, h, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
   spots.forEach(([lab, cx, cy], i) => {
@@ -745,9 +748,8 @@ async function saveLineup() {
     g.fillStyle = gr; rr(x, y, cw, ch, 16); g.fill(); g.restore();
     g.strokeStyle = '#154734'; g.lineWidth = 3; rr(x, y, cw, ch, 16); g.stroke();
     // Previous school's logo, faded, behind the headshot
-    g.save(); rr(x, y, cw, ch, 16); g.clip(); g.globalAlpha = .28;
+    g.save(); rr(x, y, cw, ch, 16); g.clip();
     if (bgs[i]) { const b = bgs[i], aw = cw - 54, ah = ch - 74, bs = Math.min(aw / b.width, ah / b.height); g.drawImage(b, x + 44 + (aw - b.width * bs) / 2, y + 14 + (ah - b.height * bs) / 2, b.width * bs, b.height * bs); }
-    else if (isHS(p)) { g.fillStyle = '#154734'; g.font = font(800, 46); g.textAlign = 'center'; g.fillText('HS', x + 44 + (cw - 54) / 2, y + 82); g.textAlign = 'left'; }
     g.restore();
     g.save(); rr(x + 44, y + 12, cw - 54, (ch - 70), 10); g.clip();
     if (imgs[i]) { const im = imgs[i], s = Math.max((cw - 54) / im.width, (ch - 70) / im.height); g.drawImage(im, x + 44 + (cw - 54 - im.width * s) / 2, y + 12, im.width * s, im.height * s); }
