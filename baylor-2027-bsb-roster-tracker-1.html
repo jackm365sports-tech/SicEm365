@@ -247,11 +247,11 @@
 (() => {
 // ---- Settings ----------------------------------------------------------
 // Increase the build number every time this file changes.
-const APP_BUILD = '1.1.02';
+const APP_BUILD = '1.1.03';
 // The tracker reads two tabs of the BSB tracker sheet ("2027 Baylor Bsb Offseason Roster Tracker") that are "Published to web" as CSV. The spreadsheet itself stays private:
 //   Public  = ticked rows of the Players tab plus every Returning row (built by a formula), Schools = school name -> logo file.
 //   Returning rows never show in the list; they only feed "On Roster" and "Remaining at Pos.".
-const PUBLISHED_CSV = ''; // paste the Public tab's published CSV link here, ending in gid= (see the setup steps)
+const PUBLISHED_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRMRFECRg0rCuSnWNxsG1_Bn1796DJAh5W80qixO3KOb3cCeFVpbIcZ6HcgB3w9Ac4BviNa5dg_Hk6e/pub?single=true&output=csv&gid=';
 const PUBLIC_GID = '2';       // "Public" tab
 const SCHOOLS_GID = '1';      // "Schools" tab
 const LOGO_BASE = 'logos/';   // folder in the GitHub repo that holds the school logos
