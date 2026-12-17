@@ -168,8 +168,8 @@
 #tpb27 .lu-bar button[disabled]{opacity:.45;cursor:default}
 #tpb27 .lu-help{margin:0 0 10px;font-size:12.5px;color:#666}
 #tpb27 .lu-help.pick{background:#fff4d6;border:1px solid #ffb81c;border-radius:6px;padding:6px 10px;color:#154734;position:sticky;top:0;z-index:3}
-#tpb27 .tp-lu{display:grid;grid-template-columns:minmax(200px,250px) minmax(0,1fr) minmax(180px,220px);grid-template-areas:"pool field side";gap:14px;align-items:stretch}
-#tpb27 .lu-pool{grid-area:pool}#tpb27 .lu-field{grid-area:field}#tpb27 .lu-side{grid-area:side}
+#tpb27 .tp-lu{display:grid;grid-template-columns:minmax(200px,240px) minmax(0,1fr) minmax(190px,230px);grid-template-areas:"pool field order" "pool staff staff";gap:14px;align-items:stretch}
+#tpb27 .lu-pool{grid-area:pool}#tpb27 .lu-field{grid-area:field}#tpb27 .lu-staff{grid-area:staff}#tpb27 .lu-order{grid-area:order}
 #tpb27 .lu-field{position:relative;aspect-ratio:1/1;border-radius:10px;overflow:hidden;border:3px solid #154734;container-type:inline-size;background:#2a7343;touch-action:none;user-select:none;align-self:start}
 #tpb27 .lu-diamond{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #tpb27 .lu-slot{position:absolute;width:14.5%;transform:translate(-50%,-50%);cursor:pointer;z-index:1}
@@ -217,16 +217,15 @@
 #tpb27 .lu-badge.used .lb-info strong::after{content:' ✓';color:#154734}
 #tpb27 .lu-badge.sel{outline:3px solid #154734;outline-offset:1px}
 /* Right column: rotation & bullpen cards, then the batting order */
-#tpb27 .lu-side{display:flex;flex-direction:column;gap:12px;min-width:0}
-#tpb27 .lu-order{container-type:inline-size}
+#tpb27 .lu-order{container-type:inline-size;min-width:0;display:flex;flex-direction:column}
 #tpb27 .lu-staff,#tpb27 .lu-order{background:#f4f6f3;border:1px solid #d9dfda;border-radius:10px;padding:10px}
-#tpb27 .lu-side h3{margin:0 0 8px;font-size:12px;color:#154734;text-transform:uppercase;letter-spacing:.05em;text-align:center;border-bottom:2px solid #ffb81c;padding-bottom:4px}
-#tpb27 .lu-staff-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 8px}
+#tpb27 .lu-staff h3,#tpb27 .lu-order h3{margin:0 0 8px;font-size:12px;color:#154734;text-transform:uppercase;letter-spacing:.05em;text-align:center;border-bottom:2px solid #ffb81c;padding-bottom:4px}
+#tpb27 .lu-staff-grid{display:grid;grid-template-columns:repeat(4,minmax(0,130px));justify-content:space-evenly;gap:10px}
 #tpb27 .lu-sub{position:relative;left:auto!important;top:auto!important;transform:none;width:100%;container-type:inline-size}
 #tpb27 .lu-sub .lu-empty{border-color:#9fb3a5;color:#154734;background:#fff}
 #tpb27 .lu-sub .lu-empty span{font-size:clamp(11px,14cqw,16px)}#tpb27 .lu-sub .lu-empty i{font-size:clamp(14px,18cqw,22px)}
-#tpb27 .lu-order ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
-#tpb27 .lu-order li{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid #e1e6e2;border-radius:6px;height:34px;overflow:hidden;font-size:12.5px}
+#tpb27 .lu-order ol{list-style:none;margin:0;padding:0;display:grid;gap:5px;flex:1;grid-auto-rows:minmax(34px,1fr)}
+#tpb27 .lu-order li{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid #e1e6e2;border-radius:6px;overflow:hidden;font-size:12.5px}
 #tpb27 .lu-order .bo-n{flex:none;width:26px;align-self:stretch;display:flex;align-items:center;justify-content:center;background:#154734;color:#ffb81c;font-weight:800}
 #tpb27 .lu-order .bo-name{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#1f3328}
 #tpb27 .lu-order .bo-name b{font-weight:800}
@@ -239,8 +238,8 @@
 @container (max-width:259px){#tpb27 .lu-order .bo-first{display:none}}
 #tpb27 .lu-order p{margin:6px 0 0;font-size:11px;color:#6b776f;text-align:center}
 @container (max-width:720px){
-  #tpb27 .tp-lu{grid-template-columns:1fr;grid-template-areas:"field" "side" "pool"}#tpb27 .lu-pool{height:380px}
-  #tpb27 .lu-staff-grid{grid-template-columns:repeat(4,1fr)}
+  #tpb27 .tp-lu{grid-template-columns:1fr;grid-template-areas:"field" "staff" "order" "pool"}#tpb27 .lu-pool{height:380px}
+  #tpb27 .lu-staff-grid{grid-template-columns:repeat(4,1fr);gap:8px}#tpb27 .lu-order li{height:38px}
 }
 #tpb27 .lu-ghost{position:fixed;width:84px;z-index:50;pointer-events:none;transform:translate(-50%,-50%) rotate(-4deg);container-type:inline-size}
 </style>
@@ -248,7 +247,7 @@
 (() => {
 // ---- Settings ----------------------------------------------------------
 // Increase the build number every time this file changes.
-const APP_BUILD = '1.1.01';
+const APP_BUILD = '1.1.02';
 // The tracker reads two tabs of the BSB tracker sheet ("2027 Baylor Bsb Offseason Roster Tracker") that are "Published to web" as CSV. The spreadsheet itself stays private:
 //   Public  = ticked rows of the Players tab plus every Returning row (built by a formula), Schools = school name -> logo file.
 //   Returning rows never show in the list; they only feed "On Roster" and "Remaining at Pos.".
@@ -563,7 +562,10 @@ const SLOT_LABELS = FIELD.map(s => s[0]).concat(STAFF);
 const NSLOTS = SLOT_LABELS.length;
 const HITTERS = [1,2,3,4,5,6,7,8,9]; // slots that bat (everyone but the pitcher)
 // Field drawing shared by the page (SVG) and the JPEG (canvas), in 0-100 units.
-const GEO = { home: [50,90], first: [71,69], second: [50,48], third: [29,69], mound: [50,69], foulL: [4,44], foulR: [96,44], fenceCtl: [50,-36] };
+const GEO = { home: [50,90], first: [71,69], second: [50,48], third: [29,69], mound: [50,69], foulL: [4,44], foulR: [96,44], fenceTop: 6 };
+// Wall = circle through both foul poles and the deepest point in center field (center sits near second base).
+GEO.fenceCy = (GEO.foulL[0] - 50) ** 2 / (2 * (GEO.foulL[1] - GEO.fenceTop)) + (GEO.foulL[1] + GEO.fenceTop) / 2;
+GEO.fenceR = GEO.fenceCy - GEO.fenceTop;
 // Pool groups, top to bottom. The New Transfer badge in each group uses the group's code as its position.
 const POOL_GROUPS = [['P','Pitchers',['P','RHP','LHP']],['C','Catchers',['C']],['INF','Infielders',['1B','2B','3B','SS','INF']],['OF','Outfielders',['OF']],['UTL','Utility',['UTL']]];
 const lineup = { slots: Array(NSLOTS).fill(null), order: HITTERS.slice(), pick: null };
@@ -601,8 +603,8 @@ function diamondSVG() {
   const base = ([x, y]) => `<rect x="${x - 1.3}" y="${y - 1.3}" width="2.6" height="2.6" fill="#fff" transform="rotate(45 ${x} ${y})"/>`;
   const [hx, hy] = g.home;
   return `<svg class="lu-diamond" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M${pt(g.home)} L${pt(g.foulL)} Q${pt(g.fenceCtl)} ${pt(g.foulR)} Z" fill="#2f7d4a"/>
-    <path d="M${pt(g.foulL)} Q${pt(g.fenceCtl)} ${pt(g.foulR)}" fill="none" stroke="#b5835a" stroke-width="2.2"/>
+    <path d="M${pt(g.home)} L${pt(g.foulL)} A${g.fenceR},${g.fenceR} 0 0 1 ${pt(g.foulR)} Z" fill="#2f7d4a"/>
+    <path d="M${pt(g.foulL)} A${g.fenceR},${g.fenceR} 0 0 1 ${pt(g.foulR)}" fill="none" stroke="#b5835a" stroke-width="2.2"/>
     <path d="M50,95 L23,68 A27,27 0 0 1 77,68 Z" fill="#b5835a"/>
     <polygon points="50,85 66,69 50,53 34,69" fill="#2f7d4a"/>
     <circle cx="${g.mound[0]}" cy="${g.mound[1]}" r="3.4" fill="#b5835a"/><rect x="48.8" y="${g.mound[1] - .3}" width="2.4" height=".6" fill="#fff"/>
@@ -651,8 +653,8 @@ function lineupView() {
     <div class="tp-lu">
       <div class="lu-pool" data-pool><div class="lu-pool-in"><h3>2027 Roster <small>${roster.filter(p => !p.placeholder).length}</small></h3>${pool}</div></div>
       <div class="lu-field" data-pitch>${diamondSVG()}${field}</div>
-      <div class="lu-side"><div class="lu-staff"><h3>Rotation &amp; Bullpen</h3><div class="lu-staff-grid">${staff}</div></div>
-        <div class="lu-order"><h3>Batting Order</h3><ol>${order}</ol></div></div>
+      <div class="lu-order"><h3>Batting Order</h3><ol>${order}</ol></div>
+      <div class="lu-staff"><h3>Rotation &amp; Bullpen</h3><div class="lu-staff-grid">${staff}</div></div>
     </div>`;
 }
 function luPlace(key, slot, fromSlot) {
@@ -740,14 +742,15 @@ async function saveLineup() {
   g.fillStyle = '#fff'; g.fillText('2027 Baylor Baseball Lineup', 48, 78);
   g.fillStyle = '#ffb81c'; g.font = font(700, 30); g.fillText('Projected starters', 48, 122);
   // Field (same drawing as the page, scaled from 0-100 units)
-  const px = 40, py = 190, pw = 830, ph = 830, s = pw / 100;
+  const px = 40, py = 186, pw = 750, ph = 750, s = pw / 100;
   const X = v => px + v * s, Y = v => py + v * s, P = ([x, y]) => [X(x), Y(y)];
   const rr = (x, y, w, h, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
   g.save(); rr(px, py, pw, ph, 14); g.clip();
   g.fillStyle = '#2a7343'; g.fillRect(px, py, pw, ph);
   const G = GEO;
-  g.beginPath(); g.moveTo(...P(G.home)); g.lineTo(...P(G.foulL)); g.quadraticCurveTo(...P(G.fenceCtl), ...P(G.foulR)); g.closePath(); g.fillStyle = '#2f7d4a'; g.fill();
-  g.beginPath(); g.moveTo(...P(G.foulL)); g.quadraticCurveTo(...P(G.fenceCtl), ...P(G.foulR)); g.strokeStyle = '#b5835a'; g.lineWidth = 2.2 * s; g.stroke();
+  const a1 = Math.atan2(G.foulL[1] - G.fenceCy, G.foulL[0] - 50), a2 = Math.atan2(G.foulR[1] - G.fenceCy, G.foulR[0] - 50);
+  g.beginPath(); g.moveTo(...P(G.home)); g.lineTo(...P(G.foulL)); g.arc(X(50), Y(G.fenceCy), G.fenceR * s, a1, a2); g.closePath(); g.fillStyle = '#2f7d4a'; g.fill();
+  g.beginPath(); g.arc(X(50), Y(G.fenceCy), G.fenceR * s, a1, a2); g.strokeStyle = '#b5835a'; g.lineWidth = 2.2 * s; g.stroke();
   // Infield dirt: from behind home out along the baselines, then an arc behind the bases
   g.beginPath(); g.moveTo(X(50), Y(95)); g.lineTo(X(23), Y(68)); g.arc(X(50), Y(68), 27 * s, Math.PI, 0); g.closePath(); g.fillStyle = '#b5835a'; g.fill();
   g.beginPath(); [[50,85],[66,69],[50,53],[34,69]].forEach(([x, y], i) => i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y))); g.closePath(); g.fillStyle = '#2f7d4a'; g.fill();
@@ -756,59 +759,61 @@ async function saveLineup() {
   g.fillStyle = '#fff'; [G.first, G.second, G.third].forEach(([x, y]) => { g.save(); g.translate(X(x), Y(y)); g.rotate(Math.PI / 4); g.fillRect(-1.3 * s, -1.3 * s, 2.6 * s, 2.6 * s); g.restore(); });
   g.restore();
   g.strokeStyle = '#154734'; g.lineWidth = 4; rr(px, py, pw, ph, 14); g.stroke();
-  // Card spots: field, then the rotation & bullpen column on the right
-  const spots = FIELD.map(([lab, sx, sy]) => [lab, X(sx), Y(sy)]);
-  const sx0 = px + pw + 20, sw = W - 40 - sx0;
-  g.fillStyle = '#ffb81c'; g.font = font(800, 19); g.textAlign = 'center'; g.fillText('ROTATION &', sx0 + sw / 2, py + 4); g.fillText('BULLPEN', sx0 + sw / 2, py + 28); g.textAlign = 'left';
-  STAFF.forEach((lab, j) => spots.push([lab, sx0 + sw / 2, py + 56 + 86 + j * 196]));
+  // Card spots: the field, then the rotation & bullpen row under it
+  const spots = FIELD.map(([lab, sx, sy]) => [lab, X(sx), Y(sy), 110, 146]);
+  const ry = py + ph + 30;
+  g.fillStyle = '#ffb81c'; g.font = font(800, 22); g.fillText('ROTATION & BULLPEN', px, ry + 18);
+  const sw = 216, sh = 286, gap = (W - 80 - 4 * sw) / 3;
+  STAFF.forEach((lab, j) => spots.push([lab, px + sw / 2 + j * (sw + gap), ry + 34 + sh / 2, sw, sh]));
   const roster = spots.map((sp, i) => lineup.slots[i] && lineupPlayer(lineup.slots[i]));
   const imgs = await Promise.all(roster.map(p => p ? loadImg(headshotSrc(p)) : null));
   const bgs = await Promise.all(roster.map(p => p && cardLogo(p) ? loadImg(cardLogo(p)) : null));
-  const cw = 124, ch = 164;
-  spots.forEach(([lab, cx, cy], i) => {
-    const x = cx - cw / 2, y = cy - ch / 2, p = roster[i];
-    if (!p) { g.setLineDash([10, 8]); g.strokeStyle = 'rgba(255,255,255,.75)'; g.lineWidth = 3; rr(x + 20, y + 30, cw - 40, ch - 60, 14); g.stroke(); g.setLineDash([]);
-      g.fillStyle = '#fff'; g.font = font(800, 24); g.textAlign = 'center'; g.fillText(lab, cx, cy + 9); g.textAlign = 'left'; return; }
+  spots.forEach(([lab, cx, cy, cw, ch], i) => {
+    const x = cx - cw / 2, y = cy - ch / 2, p = roster[i], k = cw / 124, rad = 16 * k;
+    if (!p) { g.setLineDash([10, 8]); g.strokeStyle = 'rgba(255,255,255,.75)'; g.lineWidth = 3; rr(x + 18 * k, y + 26 * k, cw - 36 * k, ch - 52 * k, 14); g.stroke(); g.setLineDash([]);
+      g.fillStyle = '#fff'; g.font = font(800, 24 * k); g.textAlign = 'center'; g.fillText(lab, cx, cy + 9 * k); g.textAlign = 'left'; return; }
     g.save(); g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 14; g.shadowOffsetY = 6;
     const gr = g.createLinearGradient(x, y, x + cw, y + ch); gr.addColorStop(0, '#ffe28a'); gr.addColorStop(.5, '#ffb81c'); gr.addColorStop(1, '#c98d06');
-    g.fillStyle = gr; rr(x, y, cw, ch, 16); g.fill(); g.restore();
+    g.fillStyle = gr; rr(x, y, cw, ch, rad); g.fill(); g.restore();
     // Same layout as the on-screen card: number/position column | art (logo + headshot) above a full-width name band.
     const lw = cw * 0.28, bandH = ch * 0.27, ax = x + lw, aw = cw - lw, ah = ch - bandH;
-    const cover = (im, rx, ry, rw, rh, top) => { const k = Math.max(rw / im.width, rh / im.height), w = im.width * k, h = im.height * k; g.drawImage(im, rx + (rw - w) / 2, top ? ry : ry + (rh - h) / 2, w, h); };
-    g.save(); rr(x, y, cw, ch, 16); g.clip();
+    const cover = (im, rx, ry2, rw, rh, top) => { const q = Math.max(rw / im.width, rh / im.height), w = im.width * q, h = im.height * q; g.drawImage(im, rx + (rw - w) / 2, top ? ry2 : ry2 + (rh - h) / 2, w, h); };
+    g.save(); rr(x, y, cw, ch, rad); g.clip();
     g.save(); g.beginPath(); g.rect(ax, y, aw, ah); g.clip();
-    if (bgs[i] && isBU(cardLogo(p))) { const b = bgs[i], k = aw / b.width; g.drawImage(b, ax, y + (ah - b.height * k) / 2, aw, b.height * k); }
+    if (bgs[i] && isBU(cardLogo(p))) { const bb = bgs[i], q = aw / bb.width; g.drawImage(bb, ax, y + (ah - bb.height * q) / 2, aw, bb.height * q); }
     else if (bgs[i]) cover(bgs[i], ax, y, aw, ah);
     if (imgs[i]) cover(imgs[i], ax, y + ah * 0.04, aw, ah * 0.96, true);
     else { g.fillStyle = 'rgba(21,71,52,.35)'; g.beginPath(); g.arc(ax + aw / 2, y + ah * 0.42, aw * 0.18, 0, Math.PI * 2); g.fill(); g.beginPath(); g.ellipse(ax + aw / 2, y + ah + 2, aw * 0.36, ah * 0.36, 0, Math.PI, 0); g.fill(); }
     g.restore();
     g.fillStyle = '#154734'; g.fillRect(x, y + ah, cw, bandH);
     g.restore();
-    g.strokeStyle = '#154734'; g.lineWidth = 3; rr(x, y, cw, ch, 16); g.stroke();
+    g.strokeStyle = '#154734'; g.lineWidth = 3; rr(x, y, cw, ch, rad); g.stroke();
     g.fillStyle = '#154734'; g.textAlign = 'center';
-    g.font = font(800, p.num && p.num.length > 1 ? 28 : 32); g.fillText(p.num || '–', x + lw / 2, y + 40);
-    g.font = font(800, 15); g.fillText(lab, x + lw / 2, y + 61);
-    const fit = (t, w, sz, min) => { g.font = font(w, sz); while (g.measureText(t).width > cw - 14 && sz > min) g.font = font(w, --sz); };
+    g.font = font(800, (p.num && p.num.length > 1 ? 28 : 32) * k); g.fillText(p.num || '–', x + lw / 2, y + 40 * k);
+    g.font = font(800, 15 * k); g.fillText(lab, x + lw / 2, y + 61 * k);
+    const fit = (t, w, sz, min) => { g.font = font(w, sz); while (g.measureText(t).width > cw - 14 * k && sz > min) g.font = font(w, --sz); };
     g.fillStyle = '#fff';
-    if (p.last) { fit(p.first, 400, 14, 10); g.fillText(p.first, cx, y + ah + bandH * 0.38); fit(p.last.toUpperCase(), 800, 19, 10); g.fillText(p.last.toUpperCase(), cx, y + ah + bandH * 0.84); }
-    else { fit(p.first.toUpperCase(), 800, 19, 10); g.fillText(p.first.toUpperCase(), cx, y + ah + bandH * 0.62); }
+    if (p.last) { fit(p.first, 400, 14 * k, 10); g.fillText(p.first, cx, y + ah + bandH * 0.38); fit(p.last.toUpperCase(), 800, 19 * k, 10); g.fillText(p.last.toUpperCase(), cx, y + ah + bandH * 0.84); }
+    else { fit(p.first.toUpperCase(), 800, 19 * k, 10); g.fillText(p.first.toUpperCase(), cx, y + ah + bandH * 0.62); }
     g.textAlign = 'left';
   });
-  // Batting order under the field: 1-5 on the left, 6-9 on the right
-  const by = py + ph + 22;
-  g.fillStyle = '#ffb81c'; g.font = font(800, 22); g.fillText('BATTING ORDER', px, by + 20);
-  const colW = (W - 80 - 20) / 2, rowH = 46;
+  // Batting order down the right side of the field
+  const ox = px + pw + 22, ow = W - 40 - ox;
+  g.fillStyle = '#ffb81c'; g.font = font(800, 22); g.textAlign = 'center'; g.fillText('BATTING ORDER', ox + ow / 2, py + 18); g.textAlign = 'left';
+  const rowH = (ph - 36) / 9;
   lineup.order.forEach((slot, j) => {
     const p = lineup.slots[slot] && lineupPlayer(lineup.slots[slot]);
-    const x = px + (j < 5 ? 0 : colW + 20), y = by + 34 + (j % 5) * rowH;
-    g.fillStyle = 'rgba(255,255,255,.07)'; rr(x, y, colW, rowH - 6, 8); g.fill();
-    g.fillStyle = '#154734'; rr(x, y, 44, rowH - 6, 8); g.fill();
-    g.fillStyle = '#ffb81c'; g.font = font(800, 22); g.textAlign = 'center'; g.fillText(String(j + 1), x + 22, y + 28);
-    g.textAlign = 'right'; g.font = font(800, 20); g.fillText(SLOT_LABELS[slot], x + colW - 14, y + 28); g.textAlign = 'left';
-    g.fillStyle = p ? '#fff' : 'rgba(255,255,255,.4)';
-    const name = p ? (p.last ? p.first + ' ' + p.last : p.first) : '—';
-    let sz = 22; g.font = font(p ? 700 : 400, sz); while (g.measureText(name).width > colW - 120 && sz > 13) g.font = font(p ? 700 : 400, --sz);
-    g.fillText(name, x + 58, y + 28);
+    const y = py + 36 + j * rowH, h = rowH - 8;
+    g.fillStyle = 'rgba(255,255,255,.08)'; rr(ox, y, ow, h, 8); g.fill();
+    g.fillStyle = '#154734'; rr(ox, y, 40, h, 8); g.fill();
+    g.fillStyle = '#ffb81c'; g.font = font(800, 24); g.textAlign = 'center'; g.fillText(String(j + 1), ox + 20, y + h / 2 + 8);
+    g.font = font(800, 17); g.textAlign = 'right'; g.fillText(SLOT_LABELS[slot], ox + ow - 10, y + h / 2 + 6); g.textAlign = 'left';
+    const tw = ow - 40 - 14 - 44;
+    if (p) {
+      const fitL = (t, wt, sz, min) => { g.font = font(wt, sz); while (g.measureText(t).width > tw && sz > min) g.font = font(wt, --sz); };
+      g.fillStyle = '#d9e6dd'; fitL(p.last ? p.first : '', 400, 15, 10); if (p.last) g.fillText(p.first, ox + 52, y + h / 2 - 4);
+      g.fillStyle = '#fff'; fitL((p.last || p.first).toUpperCase(), 800, 20, 11); g.fillText((p.last || p.first).toUpperCase(), ox + 52, y + h / 2 + (p.last ? 18 : 7));
+    } else { g.fillStyle = 'rgba(255,255,255,.4)'; g.font = font(400, 18); g.fillText('—', ox + 52, y + h / 2 + 6); }
   });
   c.toBlob(b => {
     const a = document.createElement('a'); a.href = URL.createObjectURL(b);
