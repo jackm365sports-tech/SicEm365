@@ -399,8 +399,8 @@
      "charted": true
     },
     "2026": {
-     "targets": 44,
-     "catches": 38,
+     "targets": 47,
+     "catches": 39,
      "charted": true
     }
    }
@@ -494,8 +494,8 @@
      "charted": true
     },
     "2026": {
-     "targets": 32,
-     "catches": 28,
+     "targets": 35,
+     "catches": 30,
      "charted": true
     }
    }
@@ -594,8 +594,8 @@
      "charted": true
     },
     "2026": {
-     "targets": 102,
-     "catches": 89,
+     "targets": 117,
+     "catches": 101,
      "charted": true
     }
    }
@@ -754,8 +754,8 @@
    "name": "Rasean Jones",
    "seasons": {
     "2026": {
-     "targets": 98,
-     "catches": 72,
+     "targets": 117,
+     "catches": 79,
      "charted": true
     }
    }
@@ -2793,10 +2793,18 @@
    "incompletions": 10,
    "targets": 10
   },
+  "401874297": {
+   "incompletions": 34,
+   "targets": 34
+  },
+  "401874298": {
+   "incompletions": 30,
+   "targets": 24
+  },
   "401874406": {
    "incompletions": 23,
    "targets": 18
   }
  },
- "updated": "2026-12-19T15:03Z"
+ "updated": "2026-12-20T15:17Z"
 }
