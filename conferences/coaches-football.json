@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T15:35Z",
+ "updated": "2026-12-20T15:48Z",
  "names": {
   "fbs-independents": "FBS Independents",
   "eastern-intercollegiate-football": "Eastern Intercollegiate Football",
@@ -1119,6 +1119,11 @@
      0,
      0
     ],
+    "acc": [
+     0,
+     2,
+     0
+    ],
     "sec": [
      1,
      1,
@@ -1127,11 +1132,6 @@
     "ovc": [
      1,
      0,
-     0
-    ],
-    "acc": [
-     0,
-     1,
      0
     ],
     "mountain-west": [
