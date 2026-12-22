@@ -47,26 +47,6 @@
   }
  },
  "galleryTags": {
-  "56039": {
-   "name": "Photo Gallery: 11-27-2026",
-   "seen": "2026-12-07"
-  },
-  "56059": {
-   "name": "Photo Gallery: 11-30-2026",
-   "seen": "2026-12-07"
-  },
-  "56084": {
-   "name": "Photo Gallery: 11-28-2026",
-   "seen": "2026-12-07"
-  },
-  "56124": {
-   "name": "Photo Gallery: 12-6-2026 FB DJ Lagway Carousel",
-   "seen": "2026-12-07"
-  },
-  "56137": {
-   "name": "Photo Gallery: 12-5-2026",
-   "seen": "2026-12-07"
-  },
   "56140": {
    "name": "Photo Gallery: 12-7-2026 Carousel 1",
    "seen": "2026-12-08"
@@ -108,5 +88,5 @@
    "seen": "2026-12-15"
   }
  },
- "lastTag": 56306
+ "lastTag": 56324
 }
