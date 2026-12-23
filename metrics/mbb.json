@@ -103,58 +103,58 @@
    "updated": "2026-12-23T11:38Z"
   },
   "net": {
-   "asof": "2026-12-21",
+   "asof": "2026-12-22",
    "teams": {
     "Arizona": {
      "r": 7
     },
     "Arizona State": {
-     "r": 59
+     "r": 57
     },
     "BYU": {
      "r": 25
     },
     "Baylor": {
-     "r": 37
+     "r": 36
     },
     "Cincinnati": {
-     "r": 30
+     "r": 34
     },
     "Colorado": {
-     "r": 90
+     "r": 75
     },
     "Houston": {
      "r": 2
     },
     "Iowa State": {
-     "r": 27
+     "r": 29
     },
     "Kansas": {
      "r": 10
     },
     "Kansas State": {
-     "r": 141
+     "r": 138
     },
     "Oklahoma State": {
-     "r": 23
+     "r": 24
     },
     "TCU": {
-     "r": 35
+     "r": 31
     },
     "Texas Tech": {
      "r": 21
     },
     "UCF": {
-     "r": 96
+     "r": 86
     },
     "Utah": {
-     "r": 227
+     "r": 229
     },
     "West Virginia": {
      "r": 11
     }
    },
-   "updated": "2026-12-22T11:47Z"
+   "updated": "2026-12-23T19:09Z"
   },
   "torvik": {
    "season": 2027,
