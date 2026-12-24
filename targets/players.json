@@ -744,8 +744,8 @@
    "name": "Jesse Legree",
    "seasons": {
     "2026": {
-     "targets": 123,
-     "catches": 88,
+     "targets": 127,
+     "catches": 90,
      "charted": true
     }
    }
@@ -2808,7 +2808,11 @@
   "401874408": {
    "incompletions": 21,
    "targets": 20
+  },
+  "401915245": {
+   "incompletions": 18,
+   "targets": 17
   }
  },
- "updated": "2026-12-22T16:53Z"
+ "updated": "2026-12-24T16:35Z"
 }
