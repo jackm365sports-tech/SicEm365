@@ -1,10 +1,10 @@
 {
  "sources": {
   "net": {
-   "asof": "2026-12-30",
+   "asof": "2026-12-31",
    "teams": {
     "Arizona": {
-     "r": 73
+     "r": 76
     },
     "Arizona State": {
      "r": 32
@@ -19,10 +19,10 @@
      "r": 87
     },
     "Colorado": {
-     "r": 63
+     "r": 62
     },
     "Houston": {
-     "r": 89
+     "r": 90
     },
     "Iowa State": {
      "r": 47
@@ -31,7 +31,7 @@
      "r": 68
     },
     "Kansas State": {
-     "r": 48
+     "r": 50
     },
     "Oklahoma State": {
      "r": 27
@@ -43,16 +43,16 @@
      "r": 67
     },
     "UCF": {
-     "r": 154
+     "r": 155
     },
     "Utah": {
-     "r": 44
+     "r": 45
     },
     "West Virginia": {
      "r": 29
     }
    },
-   "updated": "2026-12-31T16:31Z"
+   "updated": "2027-01-01T22:20Z"
   }
  }
 }
