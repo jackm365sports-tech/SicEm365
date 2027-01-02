@@ -103,10 +103,10 @@
    "updated": "2027-01-01T12:57Z"
   },
   "net": {
-   "asof": "2026-12-31",
+   "asof": "2027-01-01",
    "teams": {
     "Arizona": {
-     "r": 9
+     "r": 8
     },
     "Arizona State": {
      "r": 61
@@ -121,7 +121,7 @@
      "r": 31
     },
     "Colorado": {
-     "r": 78
+     "r": 79
     },
     "Houston": {
      "r": 2
@@ -130,7 +130,7 @@
      "r": 25
     },
     "Kansas": {
-     "r": 10
+     "r": 9
     },
     "Kansas State": {
      "r": 129
@@ -151,10 +151,10 @@
      "r": 234
     },
     "West Virginia": {
-     "r": 8
+     "r": 10
     }
    },
-   "updated": "2027-01-01T12:57Z"
+   "updated": "2027-01-02T06:47Z"
   },
   "torvik": {
    "season": 2027,
